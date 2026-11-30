@@ -1,0 +1,691 @@
+<title>Sequence-Space Jacobians and Continuous Time</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, 68ch, numbered parts; same house style as the week 1 setup guide. */
+:root {
+  --bg: #fbf9f7;
+  --surface: #f3efeb;
+  --surface-2: #e9e3dd;
+  --fg: #1f1a18;
+  --fg-muted: #6b625d;
+  --rule: #d9d0c9;
+  --accent: #cc092f;        /* vermell, the course colour */
+  --accent-ink: #ffffff;
+  --link: #0000b2;
+  --code-bg: #f0ebe6;
+  --ok: #1f7a3a;
+  --ok-bg: #e3f2e7;
+  --warn: #8a5a00;
+  --warn-bg: #fbefd4;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171412; --surface: #211d1a; --surface-2: #2b2522; --fg: #ece6e0; --fg-muted: #a69c94;
+    --rule: #3a322d; --accent: #ff4d6d; --accent-ink: #1a0b0f; --link: #8f9bff; --code-bg: #1f1b18;
+    --ok: #7fd49a; --ok-bg: #1b3022; --warn: #f2c56b; --warn-bg: #352a12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171412; --surface: #211d1a; --surface-2: #2b2522; --fg: #ece6e0; --fg-muted: #a69c94;
+  --rule: #3a322d; --accent: #ff4d6d; --accent-ink: #1a0b0f; --link: #8f9bff; --code-bg: #1f1b18;
+  --ok: #7fd49a; --ok-bg: #1b3022; --warn: #f2c56b; --warn-bg: #352a12; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16.5px; line-height: 1.6; margin: 0; }
+.wrap { max-width: 72ch; margin: 0 auto; padding-block: 2.5rem 5rem; padding-inline: 20px; }
+header.masthead { border-bottom: 2px solid var(--accent); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.eyebrow { font-family: var(--body); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--accent); font-weight: 600; margin: 0 0 .5rem; }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 .75rem; text-wrap: balance; letter-spacing: -.01em; }
+.lede { font-size: 1.1rem; color: var(--fg-muted); margin: 0; max-width: 60ch; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; font-size: .9rem; color: var(--fg-muted); }
+.meta b { color: var(--fg); font-weight: 600; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 1.85rem; line-height: 1.15; margin: 3rem 0 .75rem; text-wrap: balance; display: flex; gap: .75rem; align-items: baseline; }
+h2 .num { font-family: var(--body); font-size: .8rem; font-weight: 600; color: var(--accent); letter-spacing: .08em; flex: none; }
+h3 { font-family: var(--body); font-weight: 600; font-size: 1.05rem; margin: 2rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+li { margin-bottom: .35rem; }
+li > ul { margin-top: .35rem; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .1em .35em; border-radius: 3px; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: .85rem 1rem; overflow-x: auto; margin: 0 0 1rem; font-size: .85rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre .c { color: var(--fg-muted); }
+pre .copy { position: absolute; top: .4rem; right: .4rem; font: 600 .7rem var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--fg-muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2rem .5rem; cursor: pointer; }
+pre .copy:hover { color: var(--fg); }
+kbd { font-family: var(--mono); font-size: .8em; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: .05em .4em; background: var(--surface); }
+.toc { background: var(--surface); border-radius: 6px; padding: 1.1rem 1.25rem; margin: 1.5rem 0 0; }
+.toc h3 { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-muted); }
+.toc ol { margin: 0; columns: 2; column-gap: 2rem; font-size: .95rem; }
+.toc li { break-inside: avoid; }
+@media (max-width: 560px) { .toc ol { columns: 1; } }
+.callout { border-left: 3px solid var(--accent); background: var(--surface); padding: .9rem 1.1rem; margin: 0 0 1.25rem; border-radius: 0 6px 6px 0; }
+.callout.ok { border-color: var(--ok); background: var(--ok-bg); }
+.callout.warn { border-color: var(--warn); background: var(--warn-bg); }
+.callout p:last-child { margin: 0; }
+.callout .tag { display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .3rem; color: var(--fg-muted); }
+.callout.ok .tag { color: var(--ok); }
+.callout.warn .tag { color: var(--warn); }
+/* OS tabs */
+.os { border: 1px solid var(--rule); border-radius: 6px; margin: 0 0 1.25rem; overflow: hidden; }
+.os-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.os-tabs button { flex: 1; font: 600 .85rem var(--body); padding: .55rem .5rem; background: none; border: 0; color: var(--fg-muted); cursor: pointer; border-bottom: 2px solid transparent; }
+.os-tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.os-pane { display: none; padding: 1rem 1rem .25rem; }
+.os-pane.active { display: block; }
+.os-pane pre { margin-bottom: .85rem; }
+/* tables */
+.tbl { overflow-x: auto; margin: 0 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--fg-muted); font-weight: 600; }
+td code { white-space: nowrap; }
+/* checklist */
+.check { list-style: none; padding: 0; }
+.check li { display: flex; gap: .7rem; align-items: flex-start; padding: .45rem 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.check input { margin-top: .35rem; accent-color: var(--accent); width: 1rem; height: 1rem; flex: none; }
+.check label { cursor: pointer; }
+.progress { font-size: .85rem; color: var(--fg-muted); margin-top: .5rem; }
+.plan td:first-child { font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
+.compare td:first-child { font-weight: 500; white-space: nowrap; }
+.compare code { white-space: pre; }
+figure { margin: 1.25rem 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; }
+figcaption { font-size: .85rem; color: var(--fg-muted); margin-top: .45rem; }
+.diagram { background: var(--surface); border-radius: 6px; padding: .75rem .75rem .25rem; margin: 1.25rem 0; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram text { fill: var(--fg); font-family: var(--body); font-size: 13px; }
+.diagram .mono { font-family: var(--mono); font-size: 12.5px; }
+.diagram .muted { fill: var(--fg-muted); font-size: 12px; }
+.diagram .small { font-size: 11.5px; }
+.diagram .box { fill: var(--bg); stroke: var(--rule); stroke-width: 1.2; }
+.diagram .accbox { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+.diagram .arrow { stroke: var(--fg-muted); stroke-width: 1.4; fill: none; marker-end: url(#arr); }
+.diagram .accarrow { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#arracc); }
+.diagram .arrhead { fill: var(--fg-muted); }
+.diagram .arrheadacc { fill: var(--accent); }
+.diagram .acctext { fill: var(--accent); font-weight: 600; }
+.term { background: #1b1816; color: #e8e2dc; border-radius: 6px; padding: .85rem 1rem; font-family: var(--mono); font-size: .82rem; line-height: 1.5; overflow-x: auto; margin: 0 0 1rem; white-space: pre; }
+.term .ok { color: #7fd49a; } .term .dim { color: #9c928a; }
+footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: .88rem; color: var(--fg-muted); }
+.small { font-size: .9rem; color: var(--fg-muted); }
+@media (prefers-reduced-motion: no-preference) { .os-pane.active { animation: fade .15s ease; } }
+@keyframes fade { from { opacity: .4 } to { opacity: 1 } }
+mjx-container { color: var(--fg); }
+.tbl mjx-container { font-size: 95%; }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">EC991 Topics in Macroeconomics · Week 8 Lab</p>
+  <h1>Sequence-Space Jacobians and Continuous Time</h1>
+  <p class="lede">Part A solves week 7's MIT shock again, with Jacobians computed once instead of many dampened passes. Part B solves the growth model's HJB equation on a grid, first by many tiny explicit steps, then by a few large implicit ones. Both parts reach the same answer as the slow method, in a fraction of the time.</p>
+  <div class="meta">
+    <span><b>Lecturer</b> Aseem Patel</span>
+    <span><b>Term</b> Autumn 2026</span>
+    <span><b>Assumes</b> the week 7 code guide</span>
+    <span><b>Code</b> <code>week08/lab/EC991Week8</code></span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#pull">Pull the week 8 code</a></li>
+      <li><a href="#idea">What changes from week 7</a></li>
+      <li><a href="#folders">The folders</a></li>
+      <li><a href="#blocks">transition.jl: blocks and H(Z, K)</a></li>
+      <li><a href="#direct">ssj.jl: the Jacobian, directly</a></li>
+      <li><a href="#fakenews">ssj.jl: the fake news algorithm</a></li>
+      <li><a href="#chain">ssj.jl: the chain rule and the linear response</a></li>
+      <li><a href="#race">Shooting against quasi-Newton</a></li>
+      <li><a href="#upwind">hjb.jl: the grid and the upwind scheme</a></li>
+      <li><a href="#explicit">hjb.jl: the explicit method</a></li>
+      <li><a href="#implicit">hjb.jl: the implicit method</a></li>
+      <li><a href="#raceB">Explicit against implicit</a></li>
+      <li><a href="#run">Run it: scripts, the REPL, tests</a></li>
+      <li><a href="#checklist">Checklist and common problems</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- ================= 1 ================= -->
+<h2 id="pull"><span class="num">PART 1</span>Pull the week 8 code</h2>
+<p>In VS Code, open your <code>EC991</code> folder and choose <b>Pull</b> in the Source Control pane, or from a terminal:</p>
+<pre><code>cd EC991          <span class="c"># wherever you cloned it in week 1</span>
+git pull</code></pre>
+<p>A new folder appears:</p>
+<pre><code>EC991/
+└── week08/
+    └── lab/
+        ├── week08_code_guide.html              <span class="c"># this page</span>
+        ├── week08_lab.jl                       <span class="c"># the Pluto notebook</span>
+        └── EC991Week8/                         <span class="c"># the package: all the code</span>
+            ├── Project.toml, Manifest.toml, README.md
+            ├── src/
+            ├── run/
+            └── test/</code></pre>
+<p>Then copy the whole <code>lab</code> folder into your own repository and commit it.</p>
+<div class="os" data-os>
+  <div class="os-tabs" role="tablist">
+    <button role="tab" data-os="mac" aria-selected="true">macOS / Linux</button>
+    <button role="tab" data-os="win" aria-selected="false">Windows (PowerShell)</button>
+  </div>
+  <div class="os-pane active" data-pane="mac">
+<pre><code>cp -R EC991/week08/lab ec991-work/week08</code></pre>
+  </div>
+  <div class="os-pane" data-pane="win">
+<pre><code>Copy-Item -Recurse EC991\week08\lab ec991-work\week08</code></pre>
+  </div>
+</div>
+<div class="callout ok"><span class="tag">You know it worked when</span><p>the folder <code>ec991-work/week08/EC991Week8</code> exists and <code>git log --oneline -1</code> in <code>ec991-work</code> shows your commit.</p></div>
+
+<!-- ================= 2 ================= -->
+<h2 id="idea"><span class="num">PART 2</span>What changes from week 7</h2>
+<p>The economy of Part A is week 7's, and so is the question: the economy is in its steady state when productivity jumps 1%, $\log Z_1 = 0.01$, and then dies out, $\log Z_t = 0.9 \log Z_{t-1}$. What changes is how the path of capital is found.</p>
+<ul>
+<li><strong>Part A, week 7's way: shooting.</strong> Guess the path, let households respond, and move the guess a fifth of the way towards what they supply. Each pass is cheap; it takes 61 of them.</li>
+<li><strong>Part A, this week's way: the sequence-space Jacobian.</strong> Compute, once, how the capital households supply at every date responds to prices at every date: a $T \times T$ matrix (lecture slides 9 to 19). It gives the linear response in one linear solve, and the non-linear path in four Newton steps (slides 20 and 21).</li>
+<li><strong>Part B: continuous time.</strong> The growth model's HJB equation (slides 30 and 31), on a grid of 1,000 capital levels with the upwind scheme (slides 36 to 40). The explicit method updates each value directly and needs a tiny step; the implicit method solves one sparse linear system per step and can take huge ones (slides 43 and 44).</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th></th><th>The slow way</th><th>The fast way</th></tr></thead>
+<tbody>
+<tr><td>Part A: Jacobian</td><td><code>jacobian_direct</code>: one run of the household block per date</td><td><code>jacobian_fake_news</code>: one backward pass</td></tr>
+<tr><td>Part A: transition</td><td><code>solve_shooting</code>: $K \leftarrow K + \omega H$</td><td><code>solve_newton</code>: $K \leftarrow K - H_K^{-1} H$</td></tr>
+<tr><td>Part B: HJB</td><td><code>hjb_explicit</code>: $V^{n+1} = V^n + h R^n$, small $h$</td><td><code>hjb_implicit</code>: one sparse solve, large $h$</td></tr>
+</tbody>
+</table></div>
+<p>One call each:</p>
+<pre><code>ss = solve_steady_state(Economy())              <span class="c"># Part A</span>
+J = ssj_jacobians(ss, 300)                      <span class="c"># the Jacobians, once</span>
+nw = solve_newton(ss, mit_shock_path(300), J)   <span class="c"># the path after a 1% shock</span>
+im = hjb_implicit(Growth())                     <span class="c"># Part B</span></code></pre>
+
+<!-- ================= 3 ================= -->
+<h2 id="folders"><span class="num">PART 3</span>The folders</h2>
+<p>Slide numbers are pages of the week 8 lecture.</p>
+<div class="tbl"><table>
+<thead><tr><th>File</th><th>What it holds</th><th>Slides</th></tr></thead>
+<tbody>
+<tr><td><code>markov.jl</code></td><td>Rouwenhorst and <code>stationary</code>, from week 4</td><td></td></tr>
+<tr><td><code>tools.jl</code></td><td>the asset grid, <code>LinearInterp</code>, marginal utility, Young's lottery and <code>move_assets!</code></td><td></td></tr>
+<tr><td><code>aiyagari.jl</code></td><td>week 7's <code>Economy</code>, <code>prices</code>, <code>income</code>, <code>egm_backward!</code>, <code>solve_steady_state</code>, unchanged</td><td></td></tr>
+<tr><td colspan="3"><b>Part A: sequence space</b></td></tr>
+<tr><td><code>transition.jl</code></td><td><code>household_backward</code>, <code>household_forward</code>, <code>household_block</code>, <code>price_paths</code>, <code>market_clearing</code>, <code>solve_shooting</code>, <code>mit_shock_path</code></td><td>3–8</td></tr>
+<tr><td><code>ssj.jl</code></td><td><code>jacobian_direct</code>, <code>expectation_step</code>, <code>jacobian_fake_news</code>, <code>ssj_jacobians</code>, <code>linear_irf</code>, <code>solve_newton</code></td><td>9–18</td></tr>
+<tr><td colspan="3"><b>Part B: continuous time</b></td></tr>
+<tr><td><code>hjb.jl</code></td><td><code>Growth</code>, <code>capital_grid</code>, <code>upwind</code>, <code>hjb_residual</code>, <code>hjb_explicit</code>, <code>drift_matrix</code>, <code>hjb_implicit</code>, <code>capital_path</code></td><td>24–42</td></tr>
+</tbody>
+</table></div>
+<p>Nothing in <code>src/</code> plots, prints or times. In <code>run/</code>, <code>ssj.jl</code> and <code>hjb_growth.jl</code> time the methods and print the tables on this page, <code>plotting.jl</code> holds the plotting helpers, and <code>make_figures.jl</code> draws the figures below.</p>
+
+<!-- ================= 4 ================= -->
+<h2 id="blocks"><span class="num">PART 4</span>transition.jl: blocks and H(Z, K)</h2>
+<p>The lecture splits the economy into blocks (slide 6). The <strong>firm block</strong> is static: capital and productivity at $t$ give prices at $t$,</p>
+$$r_t = \alpha Z_t \left(\frac{K_t}{N}\right)^{\alpha - 1} - \delta, \qquad w_t = (1-\alpha) Z_t \left(\frac{K_t}{N}\right)^{\alpha} .$$
+<pre><code>function price_paths(K, Z, ss::SteadyState)
+    (; α, δ) = ss.eco
+    pr = prices.(Z, K, ss.s.N, α, δ)
+    return first.(pr), last.(pr)
+end</code></pre>
+<p>The <strong>household block</strong> takes the whole path of prices and returns the path of assets. Households go backwards from the steady state's policy at $T + 1$, one week 7 EGM step per date; the distribution goes forwards from the steady state's at $t = 1$. $A_t = \sum a \lambda_t$ is the capital households bring into $t$, so $A_1$ is fixed by the initial distribution.</p>
+<pre><code>function household_backward(R, w, ss::SteadyState)
+    (; β, γ, τ) = ss.eco
+    (; y, P, N, a) = ss.s
+    T = length(R)
+    c = zeros(length(a), length(y), T)
+    apol = similar(c)
+    <span class="c"># tomorrow at T: the steady state</span>
+    c′, R′ = ss.c, 1 + ss.r
+    for t in T:-1:1
+        @views egm_backward!(c[:, :, t], apol[:, :, t], c′, R′, R[t], income(w[t], τ, y, N), a, P, β, γ)
+        c′, R′ = view(c, :, :, t), R[t]
+    end
+    return (; c, apol)
+end</code></pre>
+<pre><code>function household_forward(apol, ss::SteadyState)
+    (; P, a) = ss.s
+    T = size(apol, 3)
+    λ = zeros(size(apol))
+    λ[:, :, 1] .= ss.λ
+    μ = similar(ss.λ)
+    for t in 1:T-1
+        @views move_assets!(μ, λ[:, :, t], apol[:, :, t], a)
+        @views mul!(λ[:, :, t+1], μ, P)
+    end
+    A = [sum(a .* view(λ, :, :, t)) for t in 1:T]
+    return A, λ
+end</code></pre>
+<p>An equilibrium path is a $K = (K_1, \ldots, K_T)$ at which the capital households bring into each date is the capital the firms were assumed to use (slide 7):</p>
+$$H(Z, K) = A(Z, K) - K = 0 .$$
+<pre><code>function market_clearing(K, Z, ss::SteadyState)
+    R, w = price_paths(K, Z, ss)
+    return household_block(R, w, ss) .- K
+end</code></pre>
+<p>Differentiate around the steady state: $H_Z\, dZ + H_K\, dK = 0$, so $dK = -H_K^{-1} H_Z\, dZ$ (slide 8). Parts 5 to 7 build $H_K$ and $H_Z$.</p>
+
+<!-- ================= 5 ================= -->
+<h2 id="direct"><span class="num">PART 5</span>ssj.jl: the Jacobian, directly</h2>
+<p>The household block needs two Jacobians, $J^{A,r}_{t,s} = \partial A_t / \partial r_s$ and $J^{A,w}_{t,s} = \partial A_t / \partial w_s$ (slides 9 to 17). The direct way follows the definition: raise $r_s$ by $h = 10^{-4}$, run the whole household block, and read off column $s$.</p>
+<pre><code>function jacobian_direct(ss::SteadyState, T; input = :r, h = 1e-4)
+    R̄, w̄ = fill(1 + ss.r, T), fill(ss.w, T)
+    A0 = household_block(R̄, w̄, ss)
+    J = zeros(T, T)
+    for s in 1:T
+        R, w = copy(R̄), copy(w̄)
+        input === :r ? (R[s] += h) : (w[s] += h)
+        J[:, s] .= (household_block(R, w, ss) .- A0) ./ h
+    end
+    return J
+end</code></pre>
+<p>That is $T$ runs of the household block, each with $T$ EGM steps backwards and $T$ distribution steps forwards: the cost grows with $T^2$. With $T = 300$ it takes about half a minute.</p>
+<figure><img src="week08_code_guide_jacobian.png" alt="Five columns of the household Jacobian, for shocks at s = 1, 26, 51, 76 and 101, over dates 1 to 150. Each line is near zero long before s, rises ever faster as s approaches, jumps at t = s + 1 to between 7 and 14, and then decays slowly."><figcaption>Columns of $J^{A,r}$ (slide 18). A rise in the interest rate at $s$, known at $t = 1$: households save more as $s$ approaches, the extra interest income lifts assets at $s + 1$, and the extra wealth is slowly spent.</figcaption></figure>
+
+<!-- ================= 6 ================= -->
+<h2 id="fakenews"><span class="num">PART 6</span>ssj.jl: the fake news algorithm</h2>
+<p>The idea of slide 19: in the steady state, news that the interest rate will rise in $u$ periods has the same effect on a household whatever today's date is. So <strong>one</strong> backward pass with the news at the last date $T$ gives the effect of news at every distance, $u = 0, 1, \ldots, T-1$: the policy at date $T - u$.</p>
+<ol>
+<li>From that pass: $y_u$, how today's saving moves with news $u$ periods ahead, and $\mathcal{D}_u$, how tomorrow's distribution moves.</li>
+<li>Expectation vectors $\mathcal{E}_k$, from the steady state alone: what a household at each $(a_i, y_j)$ will hold $k$ periods from now. Each comes from the one before by one step of Young's lottery and the income chain:
+$$\mathcal{E}_{k+1}(i, j) = \sum_m P_{jm} \big( p_{ij}\, \mathcal{E}_k(\ell_{ij}, m) + (1 - p_{ij})\, \mathcal{E}_k(\ell_{ij} + 1, m) \big),$$
+where the household at $(a_i, y_j)$ goes to $a_{\ell_{ij}}$ with probability $p_{ij}$ and to $a_{\ell_{ij}+1}$ otherwise.</li>
+<li>The fake news matrix: $F_{0,s} = y_s$ and $F_{t,s} = \mathcal{E}_{t-1} \cdot \mathcal{D}_s$.</li>
+<li>Add up along the diagonals: $J_{t,s} = F_{t,s} + J_{t-1,s-1}$.</li>
+</ol>
+<pre><code>function expectation_step(E, apol, a, P)
+    PE = E * P'                 <span class="c"># PE[i', j] = Σ_m P[j, m] E[i', m]</span>
+    out = similar(E)
+    for j in axes(E, 2), i in axes(E, 1)
+        k, p = young_weights(apol[i, j], a)
+        out[i, j] = p * PE[k, j] + (1 - p) * PE[k+1, j]
+    end
+    return out
+end</code></pre>
+<pre><code>function jacobian_fake_news(ss::SteadyState, T; input = :r, h = 1e-4)
+    (; β, γ, τ) = ss.eco
+    (; y, P, N, a) = ss.s
+    R̄, w̄ = 1 + ss.r, ss.w
+    n = length(ss.λ)
+    <span class="c"># the steady-state policy, from the EGM step the shocked pass uses</span>
+    c0, apol0 = similar(ss.c), similar(ss.c)
+    egm_backward!(c0, apol0, ss.c, R̄, R̄, income(w̄, τ, y, N), a, P, β, γ)
+    μ0 = similar(ss.λ)
+    move_assets!(μ0, ss.λ, apol0, a)
+
+    <span class="c"># step 1: one backward pass, news at the last date</span>
+    R, w = fill(R̄, T), fill(w̄, T)
+    input === :r ? (R[T] += h) : (w[T] += h)
+    apol = household_backward(R, w, ss).apol
+    yu = zeros(T)
+    D = zeros(n, T)
+    μ = similar(ss.λ)
+    for u in 0:T-1
+        g = view(apol, :, :, T - u)
+        yu[u+1] = sum((g .- apol0) .* ss.λ) / h
+        move_assets!(μ, ss.λ, g, a)
+        D[:, u+1] .= vec(((μ .- μ0) * P) ./ h)
+    end
+
+    <span class="c"># step 2: expectation vectors</span>
+    E = zeros(n, T - 1)
+    Ek = copy(apol0)
+    E[:, 1] .= vec(Ek)
+    for k in 2:T-1
+        Ek = expectation_step(Ek, apol0, a, P)
+        E[:, k] .= vec(Ek)
+    end
+
+    <span class="c"># step 3: the fake news matrix</span>
+    F = zeros(T, T)
+    F[1, :] .= yu
+    F[2:T, :] .= E' * D
+
+    <span class="c"># step 4: add up along the diagonals</span>
+    JY = copy(F)
+    for s in 2:T, t in 2:T
+        JY[t, s] += JY[t-1, s-1]
+    end
+
+    <span class="c"># assets brought into t + 1 are end-of-period assets at t</span>
+    J = zeros(T, T)
+    J[2:T, :] .= JY[1:T-1, :]
+    return J
+end</code></pre>
+<div class="callout"><span class="tag">One row down</span><p>Steps 1 to 4 give the response of <em>end-of-period</em> assets, what households carry out of date $t$. The capital they bring into $t + 1$ is the same number, so the last lines shift the matrix down one row and leave the first row zero: nothing moves $A_1$.</p></div>
+<p>The two ways agree to about $5 \times 10^{-5}$ of the largest entry; what is left is the step $h$ of the numerical derivative. With $T = 300$:</p>
+<div class="tbl"><table>
+<thead><tr><th>Method</th><th>What it runs</th><th>Seconds</th></tr></thead>
+<tbody>
+<tr><td><code>jacobian_direct</code></td><td>300 household blocks</td><td>26.5</td></tr>
+<tr><td><code>jacobian_fake_news</code></td><td>one backward pass, 300 expectation vectors, one matrix product</td><td>0.31</td></tr>
+</tbody>
+</table></div>
+<p class="small">Seconds are from one laptop and will differ on yours; the ratio will not.</p>
+
+<!-- ================= 7 ================= -->
+<h2 id="chain"><span class="num">PART 7</span>ssj.jl: the chain rule and the linear response</h2>
+<p>The firm block is static, so its Jacobians are diagonal. With $k = K/N$ at the steady state,</p>
+$$\frac{\partial r_t}{\partial K_t} = \frac{\alpha(\alpha-1) k^{\alpha-2}}{N}, \quad \frac{\partial w_t}{\partial K_t} = \frac{(1-\alpha)\alpha k^{\alpha-1}}{N}, \quad \frac{\partial r_t}{\partial Z_t} = \alpha k^{\alpha-1}, \quad \frac{\partial w_t}{\partial Z_t} = (1-\alpha) k^{\alpha},$$
+<p>and the chain rule through the graph is two matrix sums (slides 9 to 14):</p>
+$$H_K = J^{A,r} J^{r,K} + J^{A,w} J^{w,K} - I, \qquad H_Z = J^{A,r} J^{r,Z} + J^{A,w} J^{w,Z} .$$
+<pre><code>function ssj_jacobians(ss::SteadyState, T; method = :fake_news)
+    (; α) = ss.eco
+    N = ss.s.N
+    k = ss.K / N
+    jac = method === :direct ? jacobian_direct : jacobian_fake_news
+    JAr = jac(ss, T; input = :r)
+    JAw = jac(ss, T; input = :w)
+    drdK, dwdK = α * (α - 1) * k^(α - 2) / N, (1 - α) * α * k^(α - 1) / N
+    drdZ, dwdZ = α * k^(α - 1), (1 - α) * k^α
+    HK = drdK .* JAr .+ dwdK .* JAw - I
+    HZ = drdZ .* JAr .+ dwdZ .* JAw
+    return SSJ(JAr, JAw, HK, HZ)
+end</code></pre>
+<p>To first order the shock is $dZ_t = \log Z_t$, and the response of capital is one linear solve (slide 20):</p>
+<pre><code>linear_irf(J::SSJ, dZ) = -(J.HK \ (J.HZ * dZ))</code></pre>
+
+<!-- ================= 8 ================= -->
+<h2 id="race"><span class="num">PART 8</span>Shooting against quasi-Newton</h2>
+<p>Both methods solve $H(Z, K) = 0$ for the same shock, start from the steady state, and stop when $\max_t |A_t - K_t| < 10^{-8}$. Shooting is week 7's update. The quasi-Newton method uses the steady state's $H_K$ at every step (slide 21):</p>
+$$\text{shooting:}\;\; K \leftarrow K + \omega H(Z, K), \qquad \text{quasi-Newton:}\;\; K \leftarrow K - H_K^{-1} H(Z, K) .$$
+<pre><code>function solve_shooting(ss::SteadyState, Z; ω = 0.2, tol = 1e-8, maxiter = 2_000)
+    K = fill(ss.Ea, length(Z))
+    history = Float64[]
+    for n in 1:maxiter
+        H = market_clearing(K, Z, ss)
+        push!(history, maximum(abs, H))
+        history[end] &lt; tol &amp;&amp; return (; K, iterations = n, history)
+        K .+= ω .* H
+    end
+    error("the shooting algorithm did not converge in $maxiter iterations")
+end</code></pre>
+<pre><code>function solve_newton(ss::SteadyState, Z, J::SSJ; tol = 1e-8, maxiter = 50)
+    K = fill(ss.Ea, length(Z))
+    HKf = lu(J.HK)
+    history = Float64[]
+    for n in 1:maxiter
+        H = market_clearing(K, Z, ss)
+        push!(history, maximum(abs, H))
+        history[end] &lt; tol &amp;&amp; return (; K, iterations = n, history)
+        K .-= HKf \ H
+    end
+    error("the quasi-Newton method did not converge in $maxiter iterations")
+end</code></pre>
+<p>Each iteration of either method is one run of the household block. Shooting closes a fixed share of the gap each time; Newton's distance falls from $0.14$ to $7 \times 10^{-4}$, $2 \times 10^{-6}$ and $2 \times 10^{-9}$.</p>
+<div class="tbl"><table>
+<thead><tr><th>Method</th><th>Iterations</th><th>Seconds</th></tr></thead>
+<tbody>
+<tr><td>shooting (week 7, $\omega = 0.2$)</td><td>61</td><td>5.5</td></tr>
+<tr><td>Jacobians $H_K$ and $H_Z$, once</td><td></td><td>0.2</td></tr>
+<tr><td>linear response</td><td></td><td>0.002</td></tr>
+<tr><td>quasi-Newton</td><td>4</td><td>0.5</td></tr>
+</tbody>
+</table></div>
+<p>The two non-linear paths differ by less than $10^{-8}$: the same solution.</p>
+<figure><img src="week08_code_guide_transition.png" alt="Two panels over 100 years. Left: productivity jumps 1% at t = 1 and decays to zero by about t = 50. Right: capital, shooting as a line, quasi-Newton as dots on the line, linear as a dashed line on top of both; it rises from zero to a peak of 0.8% at t = 13 and falls back."><figcaption>The MIT shock, three ways. Capital peaks 0.805% above the steady state at $t = 13$, as in week 7.</figcaption></figure>
+<p>Once $J$ exists, any other shock to $Z$ costs one linear solve, or a few Newton steps. For larger shocks the linear answer drifts away from the non-linear one, but slowly: its error is 0.2% of the peak at $\varepsilon = 0.01$, 1.0% at $0.05$ and 2.0% at $0.10$.</p>
+<figure><img src="week08_code_guide_nonlinear.png" alt="Capital after shocks of size 0.01, 0.05 and 0.10, each divided by its size, with the linear response as a dashed line. The three non-linear lines peak at about 0.80, 0.82 and 0.85; the 0.01 line lies on the dashed one."><figcaption>Non-linear paths divided by $\varepsilon$ (solid) against the linear response to a unit shock (dashed). In a linear economy all lines would coincide.</figcaption></figure>
+
+<!-- ================= 9 ================= -->
+<h2 id="upwind"><span class="num">PART 9</span>hjb.jl: the grid and the upwind scheme</h2>
+<p>Part B is the neoclassical growth model in continuous time (slides 28 and 31):</p>
+$$\rho V(k) = \max_c \; u(c) + V'(k) \big( F(k) - \delta k - c \big), \qquad u(c) = \frac{c^{1-\gamma}}{1-\gamma}, \quad F(k) = A k^{\alpha},$$
+<p>with $\gamma = 2$, $\alpha = 0.3$, $\delta = 0.05$, $\rho = 0.05$ and $A = 1$. The steady state has $F'(k^*) = \rho + \delta$, so $k^* = (\alpha A/(\rho + \delta))^{1/(1-\alpha)} = 4.8040$. The grid has $I = 1{,}000$ equally spaced points from $0.001 k^*$ to $2 k^*$, with $\Delta k = 0.0096$ (slide 36).</p>
+<pre><code>Base.@kwdef struct Growth
+    γ::Float64 = 2.0
+    α::Float64 = 0.3
+    δ::Float64 = 0.05
+    ρ::Float64 = 0.05
+    A::Float64 = 1.0
+    I::Int = 1000
+    kmin_share::Float64 = 0.001
+    kmax_share::Float64 = 2.0
+end</code></pre>
+<pre><code>function capital_grid(m::Growth)
+    k̄ = steady_state_capital(m)
+    k = collect(range(m.kmin_share * k̄, m.kmax_share * k̄; length = m.I))
+    return k, k[2] - k[1]
+end</code></pre>
+<p>The upwind scheme (slides 36 to 40). The forward and backward differences of $V$ each give a consumption from the first-order condition $u'(c) = V'(k)$, so $c = (V')^{-1/\gamma}$, and a saving $s = F(k) - \delta k - c$. Use the forward difference where saving is positive (capital moves up the grid), the backward one where it is negative, and zero saving where neither applies. At the two ends the missing difference is replaced by the value of zero saving, which keeps capital on the grid.</p>
+<pre><code>function upwind(V, k, Δk, m::Growth)
+    (; γ, α, δ, A) = m
+    I = length(k)
+    y = A .* k .^ α .- δ .* k          <span class="c"># net output: consumption at zero saving</span>
+    dVF, dVB = similar(V), similar(V)
+    dVF[1:I-1] .= diff(V) ./ Δk
+    dVB[2:I] .= diff(V) ./ Δk
+    dVF[I] = y[I]^(-γ)
+    dVB[1] = y[1]^(-γ)
+    <span class="c"># V' &gt; 0 in the solution; a guess can break that, and c = (V')^(-1/γ) needs it</span>
+    dVF .= max.(dVF, 1e-10)
+    dVB .= max.(dVB, 1e-10)
+    sF = y .- dVF .^ (-1 / γ)
+    sB = y .- dVB .^ (-1 / γ)
+    sF[I], sB[1] = 0.0, 0.0             <span class="c"># exactly zero, not a rounding error away</span>
+    iF = sF .&gt; 0
+    iB = (sB .&lt; 0) .&amp; .!iF
+    dV0 = y .^ (-γ)
+    dV = ifelse.(iF, dVF, ifelse.(iB, dVB, dV0))
+    c = dV .^ (-1 / γ)
+    return (; c, s = y .- c, dV, sF, sB, iF, iB)
+end</code></pre>
+<div class="callout warn"><span class="tag">Two details that matter</span><p>At the ends of the grid, saving in the outward direction is set to exactly zero, not computed: a rounding error of $10^{-16}$ would otherwise make the last point look like it saves upwards, and capital would stick there. And a bad guess can give a negative difference of $V$, which $c = (V')^{-1/\gamma}$ cannot take, so differences are kept above $10^{-10}$.</p></div>
+
+<!-- ================= 10 ================= -->
+<h2 id="explicit"><span class="num">PART 10</span>hjb.jl: the explicit method</h2>
+<p>Slide 43. Start from a guess, the value of keeping capital where it is for ever, $V_i^0 = u(F(k_i) - \delta k_i)/\rho$. At each iteration: the policy from $\mathbf{V}^n$, the HJB discrepancy at each grid point, and a direct update,</p>
+$$R_i^n = u(c_i^n) + (V^n)'(k_i)\, s_i^n - \rho V_i^n, \qquad V_i^{n+1} = V_i^n + h R_i^n,$$
+<p>until the largest $|R_i^n|$ is below $10^{-6}$.</p>
+<pre><code>function hjb_residual(V, k, Δk, m::Growth)
+    p = upwind(V, k, Δk, m)
+    return utility.(p.c, m.γ) .+ p.dV .* p.s .- m.ρ .* V, p
+end</code></pre>
+<pre><code>function hjb_explicit(m::Growth; h = cfl_step(m), tol = 1e-6, maxiter = 1_000_000)
+    k, Δk = capital_grid(m)
+    V = initial_guess(k, m)
+    history = Float64[]
+    for n in 1:maxiter
+        R, p = hjb_residual(V, k, Δk, m)
+        d = maximum(abs, R)
+        push!(history, d)
+        if d &lt; tol || !isfinite(d) || d &gt; 1e10
+            return HJBSolution(k, V, p.c, p.s, n, history, h, d &lt; tol)
+        end
+        V .+= h .* R
+    end
+    R, p = hjb_residual(V, k, Δk, m)
+    return HJBSolution(k, V, p.c, p.s, maxiter, history, h, false)
+end</code></pre>
+<p>The step must be small. Information travels one grid point per step, so the step must satisfy the CFL condition, roughly $h \le \Delta k / \max_i |s_i|$. The default is 0.9 times that bound at the initial guess, $h = 0.0054$:</p>
+<pre><code>function cfl_step(m::Growth; safety = 0.9)
+    k, Δk = capital_grid(m)
+    p = upwind(initial_guess(k, m), k, Δk, m)
+    return safety * Δk / maximum(abs, p.s)
+end</code></pre>
+<p>With that step the explicit method converges in 11,225 iterations. With three times the step it still converges, in 3,738; with five times it blows up after 38.</p>
+
+<!-- ================= 11 ================= -->
+<h2 id="implicit"><span class="num">PART 11</span>hjb.jl: the implicit method</h2>
+<p>Slide 44. Hold the policy from $\mathbf{V}^n$ fixed, and put the <em>new</em> values on the right of the update:</p>
+$$\frac{\mathbf{V}^{n+1} - \mathbf{V}^n}{h} = \mathbf{u}^n + \mathbf{A}^n \mathbf{V}^{n+1} - \rho \mathbf{V}^{n+1} \quad\Longleftrightarrow\quad \Big[ \Big(\rho + \frac{1}{h}\Big) \mathbf{I} - \mathbf{A}^n \Big] \mathbf{V}^{n+1} = \mathbf{u}^n + \frac{1}{h} \mathbf{V}^n .$$
+<p>$\mathbf{A}^n$ is the upwind derivative times saving, written as a matrix (slides 41 and 42). Row $i$ has the drift to the point below, $X_i = -\min(s_{i,B}, 0)/\Delta k$, the drift to the point above, $Z_i = \max(s_{i,F}, 0)/\Delta k$, and $-X_i - Z_i$ on the diagonal. Every row sums to zero, and only three diagonals are non-zero, so <code>B \ b</code> on a sparse matrix is fast.</p>
+<pre><code>function drift_matrix(p, Δk)
+    X = -min.(p.sB, 0) .* p.iB ./ Δk
+    Z = max.(p.sF, 0) .* p.iF ./ Δk
+    Y = -X .- Z
+    I = length(Y)
+    return spdiagm(-1 =&gt; X[2:I], 0 =&gt; Y, 1 =&gt; Z[1:I-1])
+end</code></pre>
+<pre><code>function hjb_implicit(m::Growth; h = 1_000.0, tol = 1e-6, maxiter = 1_000)
+    k, Δk = capital_grid(m)
+    V = initial_guess(k, m)
+    history = Float64[]
+    for n in 1:maxiter
+        R, p = hjb_residual(V, k, Δk, m)
+        d = maximum(abs, R)
+        push!(history, d)
+        d &lt; tol &amp;&amp; return HJBSolution(k, V, p.c, p.s, n, history, h, true)
+        A = drift_matrix(p, Δk)
+        B = (m.ρ + 1 / h) * I - A
+        V = B \ (utility.(p.c, m.γ) .+ V ./ h)
+    end
+    R, p = hjb_residual(V, k, Δk, m)
+    return HJBSolution(k, V, p.c, p.s, maxiter, history, h, false)
+end</code></pre>
+<p>With $h = 1{,}000$, the residual falls from 480 to 25, 2.4, 0.13, $6 \times 10^{-4}$ and $1.5 \times 10^{-7}$: six iterations. A smaller step only slows it down (68 iterations at $h = 1$); there is no upper limit.</p>
+
+<!-- ================= 12 ================= -->
+<h2 id="raceB"><span class="num">PART 12</span>Explicit against implicit</h2>
+<p>Same model, same guess, same stopping rule. On grids of different sizes:</p>
+<div class="tbl"><table>
+<thead><tr><th>Grid points $I$</th><th>Explicit: $h$</th><th>Iterations</th><th>Seconds</th><th>Implicit: iterations</th><th>Seconds</th></tr></thead>
+<tbody>
+<tr><td>250</td><td>0.0217</td><td>2,873</td><td>0.14</td><td>6</td><td>0.0008</td></tr>
+<tr><td>500</td><td>0.0108</td><td>5,660</td><td>0.66</td><td>6</td><td>0.0010</td></tr>
+<tr><td>1,000</td><td>0.0054</td><td>11,225</td><td>1.5</td><td>6</td><td>0.0020</td></tr>
+<tr><td>2,000</td><td>0.0027</td><td>22,352</td><td>6.6</td><td>6</td><td>0.0040</td></tr>
+</tbody>
+</table></div>
+<p>Halving $\Delta k$ halves the explicit step and doubles its iterations; each iteration also costs twice as much. The implicit method needs six iterations on every grid. The two solutions differ by at most $5 \times 10^{-6}$ in $V$ and $4 \times 10^{-6}$ in $c$, which is what a stopping rule of $10^{-6}$ on the residual allows.</p>
+<figure><img src="week08_code_guide_hjb.png" alt="Three panels against capital from 0 to 9.6. The value rises steeply then flattens. Consumption rises from 0.1 to 1.88. Saving rises to 0.25 near k = 0.7, then falls in a straight-looking line through zero at k* = 4.8 to -0.39 at the top. In each panel the implicit dots lie on the explicit line, and a dotted vertical line marks k*."><figcaption>The solution, explicit (line) and implicit (dots). Saving is positive below $k^*$ and negative above; at $k^*$ consumption is $F(k^*) - \delta k^* = 1.3610$.</figcaption></figure>
+<figure><img src="week08_code_guide_convergence.png" alt="Largest residual against iteration, both on log scales. The implicit line falls from about 480 to below 1e-6 in six iterations. The explicit line stays near 480 for about ten iterations, falls slowly, and crosses 1e-6 at about 11,000 iterations."><figcaption>The largest HJB residual at each iteration, both axes on a log scale.</figcaption></figure>
+<p>The saving policy is the law of motion, $\dot{k} = s(k)$. Following it from a quarter and from seven quarters of $k^*$ gives the familiar convergence:</p>
+<pre><code>function capital_path(sol::HJBSolution, k0; t_max = 100.0, dt = 0.05)
+    s = LinearInterp(sol.k, sol.s)
+    t = collect(0.0:dt:t_max)
+    k = similar(t)
+    k[1] = k0
+    for n in 2:length(t)
+        k[n] = k[n-1] + dt * s(k[n-1])
+    end
+    return t, k
+end</code></pre>
+<figure><img src="week08_code_guide_path.png" alt="Capital over 100 years from 1.2 and from 8.4. Both paths approach the dotted line at k* = 4.8, quickly at first, and are close to it by t = 60."><figcaption>Capital over time from $0.25 k^*$ and $1.75 k^*$.</figcaption></figure>
+
+<!-- ================= 13 ================= -->
+<h2 id="run"><span class="num">PART 13</span>Run it: scripts, the REPL, tests</h2>
+<p>From inside <code>ec991-work/week08/EC991Week8</code>:</p>
+<pre><code>julia --project=. -e "using Pkg; Pkg.instantiate()"   <span class="c"># once</span>
+julia --project=. run/ssj.jl                          <span class="c"># Part A: the Jacobians and the MIT shock, timed</span>
+julia --project=. run/ssj.jl 100                      <span class="c"># the same with T = 100</span>
+julia --project=. run/hjb_growth.jl                   <span class="c"># Part B: explicit against implicit, timed</span>
+julia --project=. -e "using Pkg; Pkg.test()"          <span class="c"># the checks</span></code></pre>
+<div class="callout warn"><span class="tag">Be patient</span><p><code>run/ssj.jl</code> builds the direct Jacobian on purpose, and that is slow. <code>run/hjb_growth.jl</code> runs the explicit method on four grids. Both scripts print as they go.</p></div>
+<p>The notebook <code>week08_lab.jl</code> runs the same code, section by section, with the source next to the maths. Open it in Pluto, not as a script.</p>
+<h3>In the REPL</h3>
+<pre><code>using EC991Week8
+ss = solve_steady_state(Economy())
+J = ssj_jacobians(ss, 300)
+Z = mit_shock_path(300; ε = 0.05, ρ_Z = 0.95)         <span class="c"># any shock</span>
+dK = linear_irf(J, log.(Z))                           <span class="c"># first order</span>
+nw = solve_newton(ss, Z, J)                           <span class="c"># non-linear</span>
+dZ = [zeros(9); 0.01 .* 0.9 .^ (0:290)]               <span class="c"># news: the shock arrives in 10 years</span>
+linear_irf(J, dZ)
+
+m = Growth(γ = 5.0, I = 500)                          <span class="c"># any parameter by name</span>
+im = hjb_implicit(m)
+ex = hjb_explicit(m; h = 3cfl_step(m))
+t, k = capital_path(im, 1.0)</code></pre>
+<h3>What the numbers should be</h3>
+<div class="tbl"><table>
+<thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>steady state of Part A, $r$ and $K$</td><td>0.037659, 7.42486</td></tr>
+<tr><td>largest entry of $J^{A,r}$</td><td>13.88</td></tr>
+<tr><td>MIT shock: peak of $K$</td><td>0.805% at $t = 13$ (linear: 0.800%)</td></tr>
+<tr><td>iterations: shooting, quasi-Newton</td><td>61, 4</td></tr>
+<tr><td>Part B: $k^*$ and $c(k^*)$</td><td>4.8040, 1.3610</td></tr>
+<tr><td>iterations with $I = 1{,}000$: explicit, implicit</td><td>11,225, 6</td></tr>
+</tbody>
+</table></div>
+<h3>The tests</h3>
+<pre><code>julia --project=. -e "using Pkg; Pkg.test()"</code></pre>
+<p>For Part A they check that the household block at steady-state prices returns the steady state, that the fake news and direct Jacobians agree for both $r$ and $w$ with a zero first row, and that shooting, quasi-Newton and the linear response give the same path, with Newton needing far fewer iterations. For Part B: that every row of the drift matrix sums to zero and that $\mathbf{A} \mathbf{V}$ is $V' s$, that explicit and implicit reach the same $V$ and $c$, that saving changes sign once at $k^*$ and consumption rises with capital, and that the explicit method blows up with five times its step. The last line should say <code>tests passed</code>.</p>
+
+<!-- ================= 14 ================= -->
+<h2 id="checklist"><span class="num">PART 14</span>Checklist and common problems</h2>
+<ul class="check" id="checklist-items">
+  <li><input type="checkbox" id="w8-pull"><label for="w8-pull">Pulled the course repository; <code>week08/lab/EC991Week8</code> exists</label></li>
+  <li><input type="checkbox" id="w8-copy"><label for="w8-copy">Copied the lab folder into <code>ec991-work</code> and committed it</label></li>
+  <li><input type="checkbox" id="w8-inst"><label for="w8-inst"><code>Pkg.instantiate()</code> finished without errors</label></li>
+  <li><input type="checkbox" id="w8-jac"><label for="w8-jac"><code>run/ssj.jl</code> shows the two Jacobians agreeing, with the fake news one far faster</label></li>
+  <li><input type="checkbox" id="w8-mit"><label for="w8-mit"><code>run/ssj.jl</code> shows shooting in 61 iterations and quasi-Newton in 4, on the same path</label></li>
+  <li><input type="checkbox" id="w8-hjb"><label for="w8-hjb"><code>run/hjb_growth.jl</code> shows six implicit iterations on every grid, and the explicit method blowing up at five times its step</label></li>
+  <li><input type="checkbox" id="w8-nb"><label for="w8-nb">The notebook <code>week08_lab.jl</code> runs in Pluto</label></li>
+  <li><input type="checkbox" id="w8-test"><label for="w8-test"><code>Pkg.test()</code> ends with "tests passed"</label></li>
+</ul>
+<p class="progress" id="progress"></p>
+<h3>Common problems</h3>
+<div class="tbl"><table>
+<thead><tr><th>You see</th><th>Cause and fix</th></tr></thead>
+<tbody>
+<tr><td>Your timings are not the ones on this page</td><td>Expected: they depend on the machine. Compare the ratios, and the iteration counts, which should match exactly.</td></tr>
+<tr><td>The first run is much slower than the second</td><td>Julia compiles on first use. The scripts and the notebook run each method once on a tiny problem before timing it; do the same in the REPL.</td></tr>
+<tr><td>The explicit method never stops, or returns <code>converged = false</code></td><td>The step is too large, or the grid finer than the step allows. Use <code>cfl_step(m)</code>, which shrinks with $\Delta k$.</td></tr>
+<tr><td>The implicit method takes dozens of iterations</td><td>The step is small: with $h = 1$ it needs 68. Use $h$ of 100 or more.</td></tr>
+<tr><td>Quasi-Newton needs more iterations for a large shock</td><td>Expected: the steady state's Jacobian is a worse guide far from the steady state. It takes 4 iterations at $\varepsilon = 0.01$ and 7 at $0.10$. If it stops at 50, raise the limit: <code>solve_newton(ss, Z, J; maxiter = 200)</code>.</td></tr>
+<tr><td>The Jacobian has a non-zero first row</td><td>You built it for end-of-period assets. The capital brought into $t = 1$ is fixed: shift down one row (Part 6).</td></tr>
+<tr><td>The run scripts are slow on a many-core machine</td><td>Small matrices and many BLAS threads. The scripts call <code>BLAS.set_num_threads(1)</code>; do the same in the REPL.</td></tr>
+<tr><td><code>Package EC991Week8 not found</code></td><td>Julia is in your default environment. Run from inside <code>EC991Week8/</code> with <code>--project=.</code>.</td></tr>
+</tbody>
+</table></div>
+</div>
+
+<script>
+(function () {
+  // OS tabs.
+  function setOS(os) {
+    document.querySelectorAll('.os').forEach(function (box) {
+      box.querySelectorAll('.os-tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.os === os ? 'true' : 'false'); });
+      box.querySelectorAll('.os-pane').forEach(function (p) { p.classList.toggle('active', p.dataset.pane === os); });
+    });
+    try { localStorage.setItem('ec991-os', os); } catch (e) {}
+  }
+  document.querySelectorAll('.os-tabs button').forEach(function (b) { b.addEventListener('click', function () { setOS(b.dataset.os); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('ec991-os'); } catch (e) {}
+  if (saved !== 'mac' && saved !== 'win') saved = /Windows/.test(navigator.userAgent || '') ? 'win' : 'mac';
+  setOS(saved);
+
+  // Copy buttons on code blocks.
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function () {
+      var text = pre.querySelector('code').innerText.replace(/[ \t]+#.*$/gm, '').replace(/\n{2,}/g, '\n').trim();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { selectText(pre); });
+      } else { selectText(pre); }
+    });
+    pre.appendChild(btn);
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el.querySelector('code'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+
+  // Checklist, remembered in this browser only.
+  var boxes = document.querySelectorAll('#checklist-items input');
+  var prog = document.getElementById('progress');
+  function update() {
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+    prog.textContent = n === boxes.length ? 'All ' + n + ' done.' : n + ' of ' + boxes.length + ' done.';
+  }
+  boxes.forEach(function (b) {
+    try { b.checked = localStorage.getItem('ec991-' + b.id) === '1'; } catch (e) {}
+    b.addEventListener('change', function () {
+      try { localStorage.setItem('ec991-' + b.id, b.checked ? '1' : '0'); } catch (e) {}
+      update();
+    });
+  });
+  update();
+})();
+</script>
