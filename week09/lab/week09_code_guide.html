@@ -1,0 +1,629 @@
+<title>Heterogeneous Agents in Continuous Time</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, 68ch, numbered parts; same house style as the week 1 setup guide. */
+:root {
+  --bg: #fbf9f7;
+  --surface: #f3efeb;
+  --surface-2: #e9e3dd;
+  --fg: #1f1a18;
+  --fg-muted: #6b625d;
+  --rule: #d9d0c9;
+  --accent: #cc092f;        /* vermell, the course colour */
+  --accent-ink: #ffffff;
+  --link: #0000b2;
+  --code-bg: #f0ebe6;
+  --ok: #1f7a3a;
+  --ok-bg: #e3f2e7;
+  --warn: #8a5a00;
+  --warn-bg: #fbefd4;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171412; --surface: #211d1a; --surface-2: #2b2522; --fg: #ece6e0; --fg-muted: #a69c94;
+    --rule: #3a322d; --accent: #ff4d6d; --accent-ink: #1a0b0f; --link: #8f9bff; --code-bg: #1f1b18;
+    --ok: #7fd49a; --ok-bg: #1b3022; --warn: #f2c56b; --warn-bg: #352a12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171412; --surface: #211d1a; --surface-2: #2b2522; --fg: #ece6e0; --fg-muted: #a69c94;
+  --rule: #3a322d; --accent: #ff4d6d; --accent-ink: #1a0b0f; --link: #8f9bff; --code-bg: #1f1b18;
+  --ok: #7fd49a; --ok-bg: #1b3022; --warn: #f2c56b; --warn-bg: #352a12; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16.5px; line-height: 1.6; margin: 0; }
+.wrap { max-width: 72ch; margin: 0 auto; padding-block: 2.5rem 5rem; padding-inline: 20px; }
+header.masthead { border-bottom: 2px solid var(--accent); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.eyebrow { font-family: var(--body); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--accent); font-weight: 600; margin: 0 0 .5rem; }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 .75rem; text-wrap: balance; letter-spacing: -.01em; }
+.lede { font-size: 1.1rem; color: var(--fg-muted); margin: 0; max-width: 60ch; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; font-size: .9rem; color: var(--fg-muted); }
+.meta b { color: var(--fg); font-weight: 600; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 1.85rem; line-height: 1.15; margin: 3rem 0 .75rem; text-wrap: balance; display: flex; gap: .75rem; align-items: baseline; }
+h2 .num { font-family: var(--body); font-size: .8rem; font-weight: 600; color: var(--accent); letter-spacing: .08em; flex: none; }
+h3 { font-family: var(--body); font-weight: 600; font-size: 1.05rem; margin: 2rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+li { margin-bottom: .35rem; }
+li > ul { margin-top: .35rem; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .1em .35em; border-radius: 3px; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: .85rem 1rem; overflow-x: auto; margin: 0 0 1rem; font-size: .85rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre .c { color: var(--fg-muted); }
+pre .copy { position: absolute; top: .4rem; right: .4rem; font: 600 .7rem var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--fg-muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2rem .5rem; cursor: pointer; }
+pre .copy:hover { color: var(--fg); }
+kbd { font-family: var(--mono); font-size: .8em; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: .05em .4em; background: var(--surface); }
+.toc { background: var(--surface); border-radius: 6px; padding: 1.1rem 1.25rem; margin: 1.5rem 0 0; }
+.toc h3 { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-muted); }
+.toc ol { margin: 0; columns: 2; column-gap: 2rem; font-size: .95rem; }
+.toc li { break-inside: avoid; }
+@media (max-width: 560px) { .toc ol { columns: 1; } }
+.callout { border-left: 3px solid var(--accent); background: var(--surface); padding: .9rem 1.1rem; margin: 0 0 1.25rem; border-radius: 0 6px 6px 0; }
+.callout.ok { border-color: var(--ok); background: var(--ok-bg); }
+.callout.warn { border-color: var(--warn); background: var(--warn-bg); }
+.callout p:last-child { margin: 0; }
+.callout .tag { display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .3rem; color: var(--fg-muted); }
+.callout.ok .tag { color: var(--ok); }
+.callout.warn .tag { color: var(--warn); }
+/* OS tabs */
+.os { border: 1px solid var(--rule); border-radius: 6px; margin: 0 0 1.25rem; overflow: hidden; }
+.os-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.os-tabs button { flex: 1; font: 600 .85rem var(--body); padding: .55rem .5rem; background: none; border: 0; color: var(--fg-muted); cursor: pointer; border-bottom: 2px solid transparent; }
+.os-tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.os-pane { display: none; padding: 1rem 1rem .25rem; }
+.os-pane.active { display: block; }
+.os-pane pre { margin-bottom: .85rem; }
+/* tables */
+.tbl { overflow-x: auto; margin: 0 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--fg-muted); font-weight: 600; }
+td code { white-space: nowrap; }
+/* checklist */
+.check { list-style: none; padding: 0; }
+.check li { display: flex; gap: .7rem; align-items: flex-start; padding: .45rem 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.check input { margin-top: .35rem; accent-color: var(--accent); width: 1rem; height: 1rem; flex: none; }
+.check label { cursor: pointer; }
+.progress { font-size: .85rem; color: var(--fg-muted); margin-top: .5rem; }
+.plan td:first-child { font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
+.compare td:first-child { font-weight: 500; white-space: nowrap; }
+.compare code { white-space: pre; }
+figure { margin: 1.25rem 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; }
+figcaption { font-size: .85rem; color: var(--fg-muted); margin-top: .45rem; }
+.diagram { background: var(--surface); border-radius: 6px; padding: .75rem .75rem .25rem; margin: 1.25rem 0; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram text { fill: var(--fg); font-family: var(--body); font-size: 13px; }
+.diagram .mono { font-family: var(--mono); font-size: 12.5px; }
+.diagram .muted { fill: var(--fg-muted); font-size: 12px; }
+.diagram .small { font-size: 11.5px; }
+.diagram .box { fill: var(--bg); stroke: var(--rule); stroke-width: 1.2; }
+.diagram .accbox { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+.diagram .arrow { stroke: var(--fg-muted); stroke-width: 1.4; fill: none; marker-end: url(#arr); }
+.diagram .accarrow { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#arracc); }
+.diagram .arrhead { fill: var(--fg-muted); }
+.diagram .arrheadacc { fill: var(--accent); }
+.diagram .acctext { fill: var(--accent); font-weight: 600; }
+.term { background: #1b1816; color: #e8e2dc; border-radius: 6px; padding: .85rem 1rem; font-family: var(--mono); font-size: .82rem; line-height: 1.5; overflow-x: auto; margin: 0 0 1rem; white-space: pre; }
+.term .ok { color: #7fd49a; } .term .dim { color: #9c928a; }
+footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: .88rem; color: var(--fg-muted); }
+.small { font-size: .9rem; color: var(--fg-muted); }
+@media (prefers-reduced-motion: no-preference) { .os-pane.active { animation: fade .15s ease; } }
+@keyframes fade { from { opacity: .4 } to { opacity: 1 } }
+mjx-container { color: var(--fg); }
+.tbl mjx-container { font-size: 95%; }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">EC991 Topics in Macroeconomics · Week 9 Lab</p>
+  <h1>Heterogeneous Agents in Continuous Time</h1>
+  <p class="lede">Part A simulates randomness in continuous time, one short period at a time: Brownian motion, the Ornstein-Uhlenbeck process and the Poisson process, each checked against its formulas. Part B solves the Huggett model: the household's HJB equation with two income states, the stationary distribution from the transpose of the same matrix, and the interest rate that clears the bond market.</p>
+  <div class="meta">
+    <span><b>Lecturer</b> Aseem Patel</span>
+    <span><b>Term</b> Autumn 2026</span>
+    <span><b>Assumes</b> the week 8 code guide</span>
+    <span><b>Code</b> <code>week09/lab/EC991Week9</code></span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#pull">Pull the week 9 code</a></li>
+      <li><a href="#idea">What this week adds</a></li>
+      <li><a href="#folders">The folders</a></li>
+      <li><a href="#euler">diffusions.jl: the Euler-Maruyama step</a></li>
+      <li><a href="#ou">diffusions.jl: Brownian motion and Ornstein-Uhlenbeck</a></li>
+      <li><a href="#poisson">diffusions.jl: the Poisson process</a></li>
+      <li><a href="#upwind">huggett.jl: the household and the upwind scheme</a></li>
+      <li><a href="#matrix">huggett.jl: the matrix A</a></li>
+      <li><a href="#implicit">huggett.jl: the implicit method</a></li>
+      <li><a href="#kf">distribution.jl: A&#x27;g = 0</a></li>
+      <li><a href="#simulate">distribution.jl: a check by simulation</a></li>
+      <li><a href="#equilibrium">equilibrium.jl: the interest rate</a></li>
+      <li><a href="#diffusion">income_diffusion.jl: a continuum of income types</a></li>
+      <li><a href="#run">Run it: scripts, the REPL, tests</a></li>
+      <li><a href="#checklist">Checklist and common problems</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- ================= 1 ================= -->
+<h2 id="pull"><span class="num">PART 1</span>Pull the week 9 code</h2>
+<p>In VS Code, open your <code>EC991</code> folder and choose <b>Pull</b> in the Source Control pane, or from a terminal:</p>
+<pre><code>cd EC991          <span class="c"># wherever you cloned it in week 1</span>
+git pull</code></pre>
+<p>A new folder appears:</p>
+<pre><code>EC991/
+└── week09/
+    └── lab/
+        ├── week09_code_guide.html              <span class="c"># this page</span>
+        ├── week09_lab.jl                       <span class="c"># the Pluto notebook</span>
+        └── EC991Week9/                         <span class="c"># the package: all the code</span>
+            ├── Project.toml, Manifest.toml, README.md
+            ├── src/
+            ├── run/
+            └── test/</code></pre>
+<p>Then copy the whole <code>lab</code> folder into your own repository and commit it.</p>
+<div class="os" data-os>
+  <div class="os-tabs" role="tablist">
+    <button role="tab" data-os="mac" aria-selected="true">macOS / Linux</button>
+    <button role="tab" data-os="win" aria-selected="false">Windows (PowerShell)</button>
+  </div>
+  <div class="os-pane active" data-pane="mac">
+<pre><code>cp -R EC991/week09/lab ec991-work/week09</code></pre>
+  </div>
+  <div class="os-pane" data-pane="win">
+<pre><code>Copy-Item -Recurse EC991\week09\lab ec991-work\week09</code></pre>
+  </div>
+</div>
+<div class="callout ok"><span class="tag">You know it worked when</span><p>the folder <code>ec991-work/week09/EC991Week9</code> exists and <code>git log --oneline -1</code> in <code>ec991-work</code> shows your commit.</p></div>
+
+<!-- ================= 2 ================= -->
+<h2 id="idea"><span class="num">PART 2</span>What this week adds</h2>
+<p>Week 8 solved one HJB equation with no randomness. This week adds randomness, in two kinds, and then a whole distribution of households.</p>
+<ul>
+<li><strong>Part A: simulating randomness in continuous time.</strong> A diffusion $dx = \mu(x)\, dt + \sigma(x)\, dW$ is built, as in the lecture, from a random walk with a short period $\Delta t$ (slides 5 to 13). The same short step simulates it: the Euler-Maruyama scheme. A Poisson process is an event that arrives with probability $\lambda \Delta t$ in each short period (slides 14 to 16). Each simulator is checked against the means and variances of the lecture.</li>
+<li><strong>Part B: the Huggett model in continuous time.</strong> Households save and their income switches between $y_1$ and $y_2$ at Poisson rates (slides 40 to 48). Week 8's upwind scheme and implicit method solve the HJB equation, now with two income states and a borrowing limit. The stationary distribution comes from the <em>transpose</em> of the same matrix, $\mathbf{A}'\mathbf{g} = 0$, and the interest rate from bisection on asset supply.</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th></th><th>The object</th><th>The check</th></tr></thead>
+<tbody>
+<tr><td>Part A: diffusions</td><td><code>simulate</code>: $x \leftarrow x + \mu(x) \Delta t + \sigma(x) \sqrt{\Delta t}\, \varepsilon$</td><td>$\operatorname{Var} W(t) = t$; Ornstein-Uhlenbeck settles at $\sigma^2/(2\theta)$</td></tr>
+<tr><td>Part A: Poisson</td><td><code>poisson_count</code>, <code>two_state_path</code>: an event with probability $\lambda \Delta t$</td><td>$\mathbb{E}\,N(t) = \lambda t$; time in state 1 is $\lambda_2/(\lambda_1 + \lambda_2)$</td></tr>
+<tr><td>Part B: households</td><td><code>solve_hjb</code>: $\rho \mathbf{V} = \mathbf{u} + \mathbf{A}\mathbf{V}$, implicit</td><td>saving is zero at the borrowing limit with low income</td></tr>
+<tr><td>Part B: distribution</td><td><code>stationary_density</code>: $\mathbf{A}'\mathbf{g} = 0$</td><td>20,000 simulated households have the same quantiles</td></tr>
+<tr><td>Part B: equilibrium</td><td><code>solve_equilibrium</code>: bisection on $S(r) = 0$</td><td>$r^* = 0.0356$, below $\rho = 0.05$</td></tr>
+</tbody>
+</table></div>
+<p>One call each:</p>
+<pre><code>t, X = simulate(ornstein_uhlenbeck(θ = 0.5), 3.0; T = 10, paths = 1000)   <span class="c"># Part A</span>
+m = Huggett()                                                             <span class="c"># Part B</span>
+sol = solve_hjb(m, 0.03)
+g = stationary_density(sol)
+eq = solve_equilibrium(m)</code></pre>
+
+<!-- ================= 3 ================= -->
+<h2 id="folders"><span class="num">PART 3</span>The folders</h2>
+<p>Slide numbers are pages of the week 9 lecture.</p>
+<div class="tbl"><table>
+<thead><tr><th>File</th><th>What it holds</th><th>Slides</th></tr></thead>
+<tbody>
+<tr><td colspan="3"><b>Part A: simulating randomness</b></td></tr>
+<tr><td><code>diffusions.jl</code></td><td><code>Diffusion</code>, <code>brownian_motion</code>, <code>ornstein_uhlenbeck</code>, <code>geometric_brownian_motion</code>, <code>simulate</code>, <code>ou_mean</code>, <code>ou_variance</code>, <code>simulate_ou_exact</code>, <code>poisson_count</code>, <code>two_state_path</code>, <code>time_shares</code></td><td>5–17</td></tr>
+<tr><td colspan="3"><b>Part B: the Huggett model</b></td></tr>
+<tr><td><code>huggett.jl</code></td><td><code>Huggett</code>, <code>asset_grid</code>, <code>upwind</code>, <code>drift_matrix</code>, <code>switching_matrix</code>, <code>transition_matrix</code>, <code>hjb_residual</code>, <code>solve_hjb</code></td><td>40–46</td></tr>
+<tr><td><code>distribution.jl</code></td><td><code>stationary_density</code>, <code>kf_step</code>, <code>kf_path</code>, <code>simulate_households</code></td><td>47, 56–59</td></tr>
+<tr><td><code>equilibrium.jl</code></td><td><code>asset_supply</code>, <code>solve_equilibrium</code></td><td>41, 48</td></tr>
+</tbody>
+</table></div>
+<p>Nothing in <code>src/</code> plots, prints or times. In <code>run/</code>, <code>diffusions.jl</code> and <code>huggett.jl</code> print the tables on this page, <code>plotting.jl</code> holds the plotting helpers, and <code>make_figures.jl</code> draws the figures below.</p>
+
+<!-- ================= 4 ================= -->
+<h2 id="euler"><span class="num">PART 4</span>diffusions.jl: the Euler-Maruyama step</h2>
+<p>Slides 5 to 8 build Brownian motion from a random walk. Let a period last $\Delta t$. For the change over one unit of time to stay $N(0, 1)$, each period's move must have variance $\Delta t$:</p>
+$$W(t + \Delta t) = W(t) + \sqrt{\Delta t}\; \varepsilon_t, \qquad \varepsilon_t \sim N(0, 1).$$
+<p>A diffusion $dx = \mu(x)\, dt + \sigma(x)\, dW$ (slide 11) adds a drift and scales the move. Over one short period, the <strong>Euler-Maruyama</strong> step is</p>
+$$x(t + \Delta t) = x(t) + \mu\big(x(t)\big)\, \Delta t + \sigma\big(x(t)\big) \sqrt{\Delta t}\; \varepsilon_t .$$
+<p>A <code>Diffusion</code> holds the two functions $\mu(x)$ and $\sigma(x)$, so one simulator serves every process:</p>
+<pre><code>struct Diffusion{F,G}
+    μ::F
+    σ::G
+end</code></pre><pre><code>brownian_motion(; μ = 0.0, σ = 1.0) = Diffusion(x -&gt; μ, x -&gt; σ)
+ornstein_uhlenbeck(; θ = 1.0, x̄ = 0.0, σ = 1.0) = Diffusion(x -&gt; θ * (x̄ - x), x -&gt; σ)
+geometric_brownian_motion(; μ = 0.05, σ = 0.2) = Diffusion(x -&gt; μ * x, x -&gt; σ * x)</code></pre><pre><code>function simulate(d::Diffusion, x0; T = 10.0, Δt = 0.01, paths = 1, seed = 1)
+    rng = Xoshiro(seed)
+    n = round(Int, T / Δt)
+    t = collect(range(0, n * Δt; length = n + 1))
+    X = zeros(n + 1, paths)
+    X[1, :] .= x0
+    for p in 1:paths, k in 1:n
+        x = X[k, p]
+        X[k+1, p] = x + d.μ(x) * Δt + d.σ(x) * sqrt(Δt) * randn(rng)
+    end
+    return t, X
+end</code></pre>
+<p>All paths draw their shocks, one after another, from one generator started at <code>seed</code>. So a run gives the same paths every time, and two processes simulated with the same seed get the same shocks $\varepsilon_t$.</p>
+<figure><img src="week09_code_guide_rw_limit.png" alt="One Brownian path over four units of time in light grey, and on top of it three step functions that read the path every 1, every 1/4 and every 1/64 of a unit of time. The step function with period 1 has four flat steps; the one with period 1/64 follows the grey path closely."><figcaption>One Brownian path read every $\Delta t$ (slides 6 to 8). Each random walk is the path seen with a coarser period; as $\Delta t$ falls, the walk fills in the path.</figcaption></figure>
+<p>Across 10,000 paths, <code>run/diffusions.jl</code> finds $\operatorname{Var} W(t)$ = 1.007, 1.995 and 4.026 at $t$ = 1, 2 and 4.</p>
+
+<!-- ================= 5 ================= -->
+<h2 id="ou"><span class="num">PART 5</span>diffusions.jl: Brownian motion and Ornstein-Uhlenbeck</h2>
+<p>Brownian motion is not stationary: its variance $\sigma^2 t$ grows for ever. The Ornstein-Uhlenbeck process (slide 12) pulls $x$ back towards $\bar{x}$, more strongly the further away it is:</p>
+$$dx = \theta (\bar{x} - x)\, dt + \sigma\, dW, \qquad \mathbb{E}[x(t)] = \bar{x} + (x_0 - \bar{x}) e^{-\theta t}, \qquad \operatorname{Var}[x(t)] = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta t}\big).$$
+<p>The mean forgets $x_0$ at rate $\theta$, and the variance settles at $\sigma^2 / (2\theta)$, the variance of the stationary distribution $N(\bar{x}, \sigma^2/(2\theta))$.</p>
+<pre><code>ou_mean(x0, t; θ = 1.0, x̄ = 0.0) = x̄ + (x0 - x̄) * exp(-θ * t)
+ou_variance(t; θ = 1.0, σ = 1.0) = σ^2 * (1 - exp(-2θ * t)) / (2θ)</code></pre><figure><img src="week09_code_guide_bm_ou.png" alt="Two panels over ten units of time with twenty paths each, driven by the same shocks. Left, Brownian motion: the paths spread out, and an orange band at plus and minus two standard deviations widens to about plus and minus 6.3. Right, Ornstein-Uhlenbeck with theta 0.5: the paths stay between about minus 3 and plus 3, and the orange band levels off at plus and minus 2 after about three units of time."><figcaption>The same shocks, two drifts (slide 13). The band is two standard deviations either side of the mean: $\pm 2\sqrt{t}$ on the left, settling at $\pm 2\sigma/\sqrt{2\theta} = \pm 2$ on the right.</figcaption></figure>
+<p><strong>The step matters.</strong> With $\Delta t = 1$, Euler-Maruyama turns Ornstein-Uhlenbeck into the lecture's AR(1), $x_{t+1} = \theta\bar{x} + (1-\theta) x_t + \sigma \varepsilon_t$. Its autocorrelation is $1 - \theta \Delta t$, where the true one is $e^{-\theta\Delta t}$, so its long-run variance is too large:</p>
+$$\operatorname{Var}_{\text{Euler}} = \frac{\sigma^2 \Delta t}{1 - (1 - \theta\Delta t)^2} = \frac{\sigma^2}{\theta\,(2 - \theta\Delta t)} \;>\; \frac{\sigma^2}{2\theta}.$$
+<p>For Ornstein-Uhlenbeck there is also an exact step: given $x(t)$, $x(t + \Delta t)$ is normal with the mean and variance above, with $t$ replaced by $\Delta t$.</p>
+<pre><code>function simulate_ou_exact(x0; θ = 1.0, x̄ = 0.0, σ = 1.0, T = 10.0, Δt = 0.01, paths = 1, seed = 1)
+    rng = Xoshiro(seed)
+    n = round(Int, T / Δt)
+    t = collect(range(0, n * Δt; length = n + 1))
+    κ, s = exp(-θ * Δt), sqrt(ou_variance(Δt; θ, σ))      <span class="c"># autocorrelation, shock size</span>
+    X = zeros(n + 1, paths)
+    X[1, :] .= x0
+    for p in 1:paths, k in 1:n
+        X[k+1, p] = x̄ + κ * (X[k, p] - x̄) + s * randn(rng)
+    end
+    return t, X
+end</code></pre><figure><img src="week09_code_guide_ou_variance.png" alt="The variance across 5,000 paths at each date from 0 to 10, starting at x0 = 3 with theta 0.5 and period 0.5. A dark line, the formula, rises from 0 and levels off at 1. Blue diamonds, the exact step, lie on the line. Orange dots, Euler-Maruyama, lie above it and level off near 1.14."><figcaption>Variance across paths with the period $\Delta t = 0.5$. The exact step stays on the formula; Euler-Maruyama settles near $1/(\theta(2 - \theta\Delta t)) = 1.14$ instead of 1.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>Period $\Delta t$</th><th>Euler-Maruyama</th><th>Exact step</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>0.01</td><td>1.022</td><td>1.019</td><td>1.000</td></tr>
+<tr><td>0.10</td><td>1.012</td><td>0.987</td><td>1.000</td></tr>
+<tr><td>0.50</td><td>1.121</td><td>0.979</td><td>1.000</td></tr>
+<tr><td>1.00</td><td>1.350</td><td>1.007</td><td>1.000</td></tr>
+</tbody>
+</table></div>
+<p>Variance at $t = 10$ across 10,000 paths, from <code>run/diffusions.jl</code>. Differences of about 0.03 are sampling noise.</p>
+
+<!-- ================= 6 ================= -->
+<h2 id="poisson"><span class="num">PART 6</span>diffusions.jl: the Poisson process</h2>
+<p>In each period of length $\Delta t$, an event arrives with probability $\lambda\Delta t$ (slide 14). The count $N(t)$ of events up to $t$ has $\mathbb{E}[N(t)] = \operatorname{Var}[N(t)] = \lambda t$.</p>
+<pre><code>function poisson_count(λ; T = 10.0, Δt = 0.01, paths = 1, seed = 1)
+    rng = Xoshiro(seed)
+    n = round(Int, T / Δt)
+    t = collect(range(0, n * Δt; length = n + 1))
+    N = zeros(Int, n + 1, paths)
+    for p in 1:paths, k in 1:n
+        N[k+1, p] = N[k, p] + (rand(rng) &lt; λ * Δt)
+    end
+    return t, N
+end</code></pre>
+<p>Income in Part B is a state that switches (slide 15): it leaves $y_1$ at rate $\lambda_1$ and $y_2$ at rate $\lambda_2$. In the long run the flows out of the two states balance, $\lambda_1 g_1 = \lambda_2 g_2$, so a household spends a share $\lambda_2/(\lambda_1 + \lambda_2)$ of its time with low income.</p>
+<pre><code>function two_state_path(λ1, λ2; T = 100.0, Δt = 0.01, start = 1, seed = 1)
+    rng = Xoshiro(seed)
+    n = round(Int, T / Δt)
+    t = collect(range(0, n * Δt; length = n + 1))
+    j = zeros(Int, n + 1)
+    j[1] = start
+    for k in 1:n
+        leave = rand(rng) &lt; (j[k] == 1 ? λ1 : λ2) * Δt
+        j[k+1] = leave ? 3 - j[k] : j[k]
+    end
+    return t, j
+end</code></pre><pre><code>time_shares(j) = (count(==(1), j) / length(j), count(==(2), j) / length(j))</code></pre><figure><img src="week09_code_guide_poisson.png" alt="Two panels over 20 units of time. Left: five step-function paths of a Poisson count with rate 0.5, ending between 9 and 14, around a dashed orange line rising from 0 to 10. Right: an income state jumping between low and high about every year."><figcaption>Left: Poisson counts with $\lambda = 0.5$ around their mean $\lambda t$. Right: income with $\lambda_1 = \lambda_2 = 1.2$, the process of Part B.</figcaption></figure>
+<p>With $\lambda = 0.5$, $N(10)$ has mean 5.006 and variance 5.153 across 10,000 paths. With $\lambda_1 = 0.5$ and $\lambda_2 = 1.5$, one path of 10,000 units of time spends 0.745 of it in state 1, against $\lambda_2/(\lambda_1 + \lambda_2) = 0.75$.</p>
+
+<!-- ================= 7 ================= -->
+<h2 id="upwind"><span class="num">PART 7</span>huggett.jl: the household and the upwind scheme</h2>
+<p>Part B is the Huggett model of slides 40 and 41. The HJB equation has one line per income state; the last term is the expected gain from a switch:</p>
+$$\rho V_1(a) = \max_c \; u(c) + V_1'(a)(y_1 + r a - c) + \lambda_1 \big( V_2(a) - V_1(a) \big),$$
+<p>and the same for state 2 with the indices swapped, with $a \ge -\phi$. The defaults are $\gamma = 2$, $\rho = 0.05$, $y = (0.1, 0.2)$, $\lambda = (1.2, 1.2)$ and $\phi = 0.15$, on 1,000 wealth points from $-\phi$ to 1, so $\Delta a = 0.00115$. Almost no household holds more than 0.5, so the top of the grid is far from where the action is.</p>
+<pre><code>Base.@kwdef struct Huggett
+    γ::Float64 = 2.0
+    ρ::Float64 = 0.05
+    y::NTuple{2,Float64} = (0.1, 0.2)
+    λ::NTuple{2,Float64} = (1.2, 1.2)
+    ϕ::Float64 = 0.15
+    amax::Float64 = 1.0
+    I::Int = 1000
+end</code></pre><pre><code>function asset_grid(m::Households)
+    a = collect(range(-m.ϕ, m.amax; length = m.I))
+    return a, a[2] - a[1]
+end</code></pre>
+<p>The upwind scheme is week 8's, run on both columns of $V$ at once. What is new is the borrowing limit. Slide 43: it enters as a <strong>boundary condition</strong>, $V_i'(-\phi) \ge u'(y_i - r\phi)$. The code puts $u'(y_i - r\phi)$ in the missing backward difference at $-\phi$, so backward saving there is exactly zero and no one moves below the limit.</p>
+<pre><code>function upwind(V, a, Δa, r, m::Households)
+    (; γ) = m
+    I, y = length(a), income_grid(m)
+    yy = [y[j] + r * a[i] for i in 1:I, j in eachindex(y)]   <span class="c"># income: consumption at zero saving</span>
+    dVF, dVB = similar(V), similar(V)
+    dVF[1:I-1, :] .= diff(V; dims = 1) ./ Δa
+    dVB[2:I, :] .= diff(V; dims = 1) ./ Δa
+    dVF[I, :] .= yy[I, :] .^ (-γ)
+    dVB[1, :] .= yy[1, :] .^ (-γ)                      <span class="c"># the borrowing limit</span>
+    dVF .= max.(dVF, 1e-10)                            <span class="c"># c = (V')^(-1/γ) needs V' &gt; 0</span>
+    dVB .= max.(dVB, 1e-10)
+    sF = yy .- dVF .^ (-1 / γ)
+    sB = yy .- dVB .^ (-1 / γ)
+    sF[I, :] .= 0.0                                    <span class="c"># exactly zero, not a rounding error away</span>
+    sB[1, :] .= 0.0
+    iF = sF .&gt; 0
+    iB = (sB .&lt; 0) .&amp; .!iF
+    dV = ifelse.(iF, dVF, ifelse.(iB, dVB, yy .^ (-γ)))
+    c = dV .^ (-1 / γ)
+    return (; c, s = yy .- c, dV, sF, sB, iF, iB)
+end</code></pre>
+<div class="callout warn"><span class="tag">Where the borrowing limit is</span><p>Nowhere in the HJB equation: only in <code>dVB[1, :]</code>. With low income the household wants to borrow at $-\phi$, the forward saving is negative, the backward one is zero, so saving is zero: it stays at the limit. With high income it saves 0.068 a year there.</p></div>
+
+<!-- ================= 8 ================= -->
+<h2 id="matrix"><span class="num">PART 8</span>huggett.jl: the matrix A</h2>
+<p>Stack $V_1$ at all $I$ grid points, then $V_2$. The discretised HJB is $\rho \mathbf{V} = \mathbf{u} + \mathbf{A}\mathbf{V}$, with $\mathbf{A}$ a $2I \times 2I$ matrix in two parts (slide 45):</p>
+<ul>
+<li>the <strong>drift</strong>, week 8's tridiagonal matrix once for each state: row $k$ moves to the point below at rate $X_k = -\min(s_{k,B}, 0)/\Delta a$ and to the point above at rate $Z_k = \max(s_{k,F}, 0)/\Delta a$, with $-X_k - Z_k$ on the diagonal</li>
+<li>the <strong>switches</strong>: from state 1 to state 2 at rate $\lambda_1$, at the same wealth, so $I$ entries to the right of the diagonal, and back at rate $\lambda_2$</li>
+</ul>
+<pre><code>function drift_matrix(p, Δa)
+    I = size(p.s, 1)
+    blocks = map(1:size(p.s, 2)) do j
+        X = -min.(p.sB[:, j], 0) .* p.iB[:, j] ./ Δa
+        Z = max.(p.sF[:, j], 0) .* p.iF[:, j] ./ Δa
+        spdiagm(-1 =&gt; X[2:I], 0 =&gt; -X .- Z, 1 =&gt; Z[1:I-1])
+    end
+    return blockdiag(blocks...)
+end</code></pre><pre><code>function switching_matrix(m::Huggett)
+    Id = sparse(1.0I, m.I, m.I)
+    λ1, λ2 = m.λ
+    return [-λ1*Id λ1*Id; λ2*Id -λ2*Id]
+end</code></pre><pre><code>transition_matrix(p, Δa, m::Huggett) = drift_matrix(p, Δa) + switching_matrix(m)</code></pre>
+<p>Every off-diagonal entry is a rate of moving to another point, and every row sums to zero (to $4 \times 10^{-15}$ in <code>run/huggett.jl</code>). With $I = 1{,}000$ the matrix has 4 million entries and 5,998 non-zero ones: four diagonals, as on slide 46.</p>
+
+<!-- ================= 9 ================= -->
+<h2 id="implicit"><span class="num">PART 9</span>huggett.jl: the implicit method</h2>
+<p>$\mathbf{A}$ depends on $\mathbf{V}$ through the saving policy, so the HJB equation is non-linear. Week 8's implicit method holds the policy at $\mathbf{V}^n$ fixed and solves one sparse linear system for all $2I$ values (slide 45):</p>
+$$\Big[ \Big(\rho + \frac{1}{h}\Big) \mathbf{I} - \mathbf{A}^n \Big] \mathbf{V}^{n+1} = \mathbf{u}^n + \frac{1}{h} \mathbf{V}^n .$$
+<pre><code>function hjb_residual(V, a, Δa, r, m::Households)
+    p = upwind(V, a, Δa, r, m)
+    A = transition_matrix(p, Δa, m)
+    R = utility.(p.c, m.γ) .+ reshape(A * vec(V), size(V)) .- m.ρ .* V
+    return R, p, A
+end</code></pre><pre><code>initial_guess(a, r, m::Households) = [utility(y + r * x, m.γ) / m.ρ for x in a, y in income_grid(m)]</code></pre><pre><code>function solve_hjb(m::Households, r; V0 = nothing, h = 1_000.0, tol = 1e-6, maxiter = 500)
+    a, Δa = asset_grid(m)
+    V = V0 === nothing ? initial_guess(a, r, m) : copy(V0)
+    history = Float64[]
+    for n in 1:maxiter
+        R, p, A = hjb_residual(V, a, Δa, r, m)
+        d = maximum(abs, R)
+        push!(history, d)
+        d &lt; tol &amp;&amp; return HJBSolution(r, a, Δa, V, p.c, p.s, A, n, history, true)
+        B = (m.ρ + 1 / h) * I - A
+        V = reshape(B \ (vec(utility.(p.c, m.γ)) .+ vec(V) ./ h), size(V))
+    end
+    R, p, A = hjb_residual(V, a, Δa, r, m)
+    return HJBSolution(r, a, Δa, V, p.c, p.s, A, maxiter, history, false)
+end</code></pre>
+<p>At $r = 0.03$ and $h = 1{,}000$ it takes 14 iterations from $V^0_i(a) = u(y_i + ra)/\rho$. With $h = 1$ it takes 280. Inside the bisection each solve starts from the last one and takes a few iterations only.</p>
+<figure><img src="week09_code_guide_policies.png" alt="Two panels against wealth from -0.15 to 0.4. Left: consumption, rising and concave in both states, with the high-income line above the low-income one; at the borrowing limit the low-income line drops steeply to about 0.095. Right: saving, positive for high income, falling from 0.068 to 0.03; negative for low income, zero at -0.15 and falling steeply to about -0.03 then slowly to -0.065."><figcaption>Consumption and saving at $r^* = 0.0356$. With low income, saving is zero at $-\phi$ and negative above it: the household runs its wealth down towards the limit.</figcaption></figure>
+
+<!-- ================= 10 ================= -->
+<h2 id="kf"><span class="num">PART 10</span>distribution.jl: A&#x27;g = 0</h2>
+<p>The stationary density solves the Kolmogorov forward equation (slide 44),</p>
+$$0 = -\frac{d}{da}\big[ s_1(a) g_1(a) \big] - \lambda_1 g_1(a) + \lambda_2 g_2(a),$$
+<p>and the same for state 2. On the grid it is $\mathbf{A}'\mathbf{g} = 0$: the same matrix, transposed (slide 47). Row $k$ of $\mathbf{A}$ says where mass at point $k$ goes; column $k$ says where mass arriving at $k$ comes from. The toy example in the lecture appendix (slides 56 to 59) builds this transpose by hand on three grid points.</p>
+<p>Every row of $\mathbf{A}$ sums to zero, so $\mathbf{A}'\mathbf{g} = 0$ fixes $\mathbf{g}$ only up to scale. The code replaces the first equation by $\Delta a \sum_k \big( g_1(a_k) + g_2(a_k) \big) = 1$:</p>
+<pre><code>function stationary_density(sol::HJBSolution)
+    M = sparse(transpose(sol.A))
+    n = size(M, 1)
+    M[1, :] .= sol.Δa                  <span class="c"># the normalisation in place of equation 1</span>
+    b = zeros(n)
+    b[1] = 1.0
+    g = M \ b
+    return reshape(g, length(sol.a), :)
+end</code></pre>
+<p>At the equilibrium, half the households have low income, $\lambda_2/(\lambda_1 + \lambda_2) = 0.5$, and 1.4% sit at the borrowing limit.</p>
+<p>Away from the stationary density, the distribution moves by $\dot{\mathbf{g}} = \mathbf{A}'\mathbf{g}$. The implicit step keeps the mass at one and the density non-negative for any $\Delta t$:</p>
+$$(\mathbf{I} - \Delta t\, \mathbf{A}')\, \mathbf{g}^{n+1} = \mathbf{g}^n .$$
+<pre><code>function kf_step(g, A, Δt)
+    gnew = (I - Δt * sparse(transpose(A))) \ vec(g)
+    return reshape(gnew, size(g))
+end</code></pre><pre><code>function kf_path(sol::HJBSolution, g0; Δt = 1.0, steps = 100)
+    path = [copy(g0)]
+    for _ in 1:steps
+        push!(path, kf_step(path[end], sol.A, Δt))
+    end
+    return path
+end</code></pre><figure><img src="week09_code_guide_kf_path.png" alt="The wealth density at four dates and the stationary density, against wealth from -0.15 to 0.4. At t = 0 it is a block of height 10 between 0.2 and 0.3. At t = 2 it is a hump around 0.23; at t = 10 a wide hump around 0.12; at t = 50 it lies almost on the dashed orange stationary density, which peaks near -0.04 and rises at the borrowing limit."><figcaption>Everyone starts with wealth between 0.2 and 0.3. The density moves down and spreads; by $t = 50$ it is close to the stationary density, and by $t = 200$ within $3 \times 10^{-6}$ of it.</figcaption></figure>
+
+<!-- ================= 11 ================= -->
+<h2 id="simulate"><span class="num">PART 11</span>distribution.jl: a check by simulation</h2>
+<p>Part A's steps give an independent check. Draw 20,000 households at $a = 0$ and run each forward: wealth moves by $s_i(a)\Delta t$ and income switches with probability $\lambda_i\Delta t$. After 200 years their wealth should be distributed as $\mathbf{g}$.</p>
+<pre><code>function simulate_households(sol::HJBSolution, m::Huggett; N = 10_000, T = 200.0, Δt = 0.05, seed = 1)
+    rng = Xoshiro(seed)
+    a_grid, Δa = sol.a, sol.Δa
+    function s(x, j)
+        k = clamp(floor(Int, (x - a_grid[1]) / Δa) + 1, 1, length(a_grid) - 1)
+        down, up = sol.s[k+1, j], sol.s[k, j]
+        return down &lt; 0 ? down : (up &gt; 0 ? up : 0.0)
+    end
+    a = zeros(N)
+    j = rand(rng, 1:2, N)
+    for _ in 1:round(Int, T / Δt), n in 1:N
+        a[n] = clamp(a[n] + s(a[n], j[n]) * Δt, -m.ϕ, m.amax)
+        rand(rng) &lt; m.λ[j[n]] * Δt &amp;&amp; (j[n] = 3 - j[n])
+    end
+    return a, j
+end</code></pre>
+<div class="callout warn"><span class="tag">Read saving the upwind way</span><p>Saving goes to zero at $-\phi$ like a square root. Interpolated linearly between grid points, it goes to zero linearly instead, and a simulated household then approaches the limit for ever without reaching it. Reading saving the way $\mathbf{A}$ does, from the point the household moves towards, lets it reach the limit.</p></div>
+<figure><img src="week09_code_guide_density.png" alt="Two panels of densities against wealth from -0.15 to 0.4: low income on the left in blue, high income on the right in orange. In each, bars of simulated households and a line from A&#x27;g = 0 have the same shape. The low-income density peaks near -0.06 at about 2.2 and turns up at the borrowing limit; the high-income density peaks near -0.02 at about 2.1 and falls to 0.3 at the limit. Titles report the mass at the limit: 0.012 simulated and 0.014 from A&#x27;g = 0 for low income, 0 for high income."><figcaption>The stationary density from $\mathbf{A}'\mathbf{g} = 0$ (lines) against 20,000 simulated households (bars). The point mass at $-\phi$ is left out of both and reported in the titles.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>Quantile of wealth</th><th>Simulated</th><th>$\mathbf{A}'\mathbf{g} = 0$</th></tr></thead>
+<tbody>
+<tr><td>10%</td><td>−0.1147</td><td>−0.1155</td></tr>
+<tr><td>25%</td><td>−0.0724</td><td>−0.0729</td></tr>
+<tr><td>50%</td><td>−0.0119</td><td>−0.0119</td></tr>
+<tr><td>75%</td><td>0.0581</td><td>0.0584</td></tr>
+<tr><td>90%</td><td>0.1263</td><td>0.1297</td></tr>
+</tbody>
+</table></div>
+
+<!-- ================= 12 ================= -->
+<h2 id="equilibrium"><span class="num">PART 12</span>equilibrium.jl: the interest rate</h2>
+<p>Bonds are in zero net supply (slide 41): in equilibrium</p>
+$$S(r) = \int_{-\phi}^{\infty} a\, g_1(a)\, da + \int_{-\phi}^{\infty} a\, g_2(a)\, da = 0 .$$
+<pre><code>asset_supply(sol::HJBSolution, g) = sol.Δa * sum(sol.a .* (g[:, 1] .+ g[:, 2]))</code></pre>
+<p>$S(r)$ rises with $r$ and explodes as $r$ approaches $\rho$ (slide 48). Bisection raises $r$ when households want to borrow on net, $S(r) < 0$, and lowers it when they want to lend:</p>
+<pre><code>function solve_equilibrium(m::Huggett; rmin = 0.0, rmax = 0.049, tol = 1e-6, maxiter = 60)
+    lo, hi = rmin, rmax
+    V = nothing
+    history = Tuple{Float64,Float64}[]
+    local sol, g, S, r
+    for _ in 1:maxiter
+        r = (lo + hi) / 2
+        sol = solve_hjb(m, r; V0 = V)
+        g = stationary_density(sol)
+        S = asset_supply(sol, g)
+        push!(history, (r, S))
+        abs(S) &lt; tol &amp;&amp; break
+        S &lt; 0 ? (lo = r) : (hi = r)
+        V = sol.V
+    end
+    return Equilibrium(r, sol, g, S, history)
+end</code></pre><figure><img src="week09_code_guide_supply.png" alt="Asset supply on the horizontal axis against the interest rate on the vertical axis, from r = 0 to 0.048. The curve rises from S = -0.08 at r = 0, crosses zero at the orange dot r* = 0.0356, and bends to the right as r approaches the dotted line at the discount rate 0.05."><figcaption>Asset supply $S(r)$. It crosses zero at $r^* = 0.0356$, below $\rho = 0.05$: with uninsured income risk, households want to save at interest rates below the discount rate.</figcaption></figure>
+<p>Bisection takes 17 steps from $[0, 0.049]$ to $|S(r)| < 10^{-6}$, in under half a second.</p>
+<div class="callout warn"><span class="tag">The answer moves with the grid</span><p>The upwind scheme is accurate to first order in $\Delta a$: halve $\Delta a$ and the error in $r^*$ roughly halves. With $I$ = 250, 500, 1,000, 2,000 and 4,000 points, $r^*$ is 0.03415, 0.03511, 0.03560, 0.03585 and 0.03597. The point mass at $-\phi$ is spread over the first grid cell, so it moves too: from 2.1% to 1.2%.</p></div>
+
+<!-- ================= 13 ================= -->
+<h2 id="diffusion"><span class="num">PART 13</span>income_diffusion.jl: a continuum of income types</h2>
+<p>Income now follows an Ornstein-Uhlenbeck diffusion, $dz = \theta(\bar{z} - z)\, dt + \sigma\, dW$, kept in $[z_{\min}, z_{\max}]$ by reflecting barriers, instead of switching between two values (slides 47 to 49). The HJB equation gains $V_z\, \theta(\bar{z} - z) + \frac{\sigma^2}{2} V_{zz}$. The type <code>IncomeDiffusion</code> has the same fields as <code>Huggett</code> for the household and the wealth grid, plus $\bar{z} = 1$, $\theta = 0.3$, $\sigma = 0.1$ and $J = 40$ income points on $[0.5, 1.5]$. Both are <code>Households</code>, so <code>upwind</code>, <code>solve_hjb</code> and <code>stationary_density</code> work for either: only the matrix of income moves is new.</p>
+<p>On the income grid, $V_z$ is the upwind difference and $V_{zz}$ the three-point difference of slide 28. Together they give a $J \times J$ matrix $\Lambda$: income moves only to a neighbouring point, and every row sums to zero. The reflecting barriers remove the move below $z_1$ and the move above $z_J$:</p>
+<pre><code>function income_generator(m::IncomeDiffusion)
+    z = income_grid(m)
+    Δz = z[2] - z[1]
+    μ = m.θ .* (m.z̄ .- z)
+    down = -min.(μ, 0) ./ Δz .+ m.σ^2 / (2Δz^2)
+    up = max.(μ, 0) ./ Δz .+ m.σ^2 / (2Δz^2)
+    down[1] = 0.0                                    <span class="c"># reflecting barrier at zmin</span>
+    up[end] = 0.0                                    <span class="c"># reflecting barrier at zmax</span>
+    return spdiagm(-1 =&gt; down[2:end], 0 =&gt; -(down .+ up), 1 =&gt; up[1:end-1])
+end</code></pre>
+<p>Stack $\mathbf{V} = (\mathbf{V}_1, \ldots, \mathbf{V}_J)$, each $\mathbf{V}_j$ the $I$ values at income $z_j$. The saving blocks are those of the two-state model, one for each income point; income moves hold wealth fixed, so they are $\Lambda \otimes \mathbf{I}_I$, $I$ entries either side of the diagonal. With two income points and $\Lambda = [-\lambda_1\ \lambda_1;\ \lambda_2\ -\lambda_2]$, this is <code>switching_matrix</code>:</p>
+<pre><code>transition_matrix(p, Δa, m::IncomeDiffusion) = drift_matrix(p, Δa) + kron(income_generator(m), sparse(1.0I, m.I, m.I))</code></pre>
+<p>With $I = 100$ wealth points on $[0, 5]$ and $J = 40$ income points, $\mathbf{A}$ is $4{,}000 \times 4{,}000$ with 15,750 non-zero entries. At $r = 0.04$ the implicit method converges in 8 iterations, in a tenth of a second.</p>
+<figure><img src="week09_code_guide_surfaces.png" alt="Two surfaces over wealth a from 0 to 3 and income z from 0.5 to 1.5. Left, saving: zero at the borrowing limit, negative and falling with wealth at low income, positive at high income. Right, the density: a ridge at the borrowing limit for low income, spreading to higher wealth as income rises."><figcaption>Saving $s(a, z)$ (left) and the stationary density $g(a, z)$ (right) at $r = 0.04$. With low income, households run their wealth down; the density piles up at the borrowing limit there.</figcaption></figure>
+<div class="callout warn"><span class="tag">The income grid matters too</span><p>The income distribution on the grid, from $\Lambda'\pi = 0$, approaches the normal $\mathcal{N}(\bar{z}, \sigma^2/(2\theta))$ as $J$ grows, but the upwind drift adds a little spread. With $J$ = 20, 40, 80 and 160, the variance is 16%, 7.6%, 3.6% and 1.7% too high: the error halves when $\Delta z$ halves.</p></div>
+
+<!-- ================= 14 ================= -->
+<h2 id="run"><span class="num">PART 14</span>Run it: scripts, the REPL, tests</h2>
+<p>From inside <code>ec991-work/week09/EC991Week9</code>:</p>
+<pre><code>julia --project=. -e "using Pkg; Pkg.instantiate()"   <span class="c"># once</span>
+julia --project=. run/diffusions.jl                   <span class="c"># Part A: simulated moments against the formulas</span>
+julia --project=. run/huggett.jl                      <span class="c"># Part B: S(r), r*, the density against simulation, grid sizes</span>
+julia --project=. -e "using Pkg; Pkg.test()"          <span class="c"># the checks</span></code></pre>
+<p>The notebook <code>week09_lab.jl</code> runs the same code, section by section, with the source next to the maths. Open it in Pluto, not as a script.</p>
+<h3>In the REPL</h3>
+<pre><code>using EC991Week9
+d = Diffusion(x -&gt; 0.1 * (1 - x), x -&gt; 0.2 * sqrt(abs(x)))   <span class="c"># any drift and diffusion</span>
+t, X = simulate(d, 1.0; T = 50, paths = 100)
+t, N = poisson_count(2.0; T = 5)
+
+m = Huggett(λ = (0.5, 1.5), ϕ = 0.3)                         <span class="c"># any parameter by name</span>
+eq = solve_equilibrium(m)
+eq.r, eq.sol.Δa * sum(eq.g[1, :])                            <span class="c"># r* and the mass at the limit</span>
+a, j = simulate_households(eq.sol, m; N = 5_000)</code></pre>
+<h3>What the numbers should be</h3>
+<div class="tbl"><table>
+<thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Ornstein-Uhlenbeck, $\theta = 0.5$, $\sigma = 1$: stationary variance</td><td>1 (Euler-Maruyama with $\Delta t = 1$: 1.33)</td></tr>
+<tr><td>HJB at $r = 0.03$: iterations with $h = 1{,}000$</td><td>14</td></tr>
+<tr><td>asset supply at $r = 0$ and $r = 0.04$</td><td>−0.0806, 0.0359</td></tr>
+<tr><td>equilibrium $r^*$; bisection steps</td><td>0.03560; 17</td></tr>
+<tr><td>share with low income; share at the borrowing limit</td><td>0.500; 0.0143</td></tr>
+<tr><td>median wealth: $\mathbf{A}'\mathbf{g} = 0$, simulated</td><td>−0.0119, −0.0119</td></tr>
+</tbody>
+</table></div>
+<h3>The tests</h3>
+<pre><code>julia --project=. -e "using Pkg; Pkg.test()"</code></pre>
+<p>For Part A they check that simulated Brownian motion has variance $t$, that Ornstein-Uhlenbeck's simulated mean and variance match the formulas, that the exact step is right with a coarse period where Euler-Maruyama is not, that a Poisson count has mean $\lambda t$, and that a switching state spends $\lambda_2/(\lambda_1 + \lambda_2)$ of its time in state 1. For Part B: that $\mathbf{A}$ is $2I \times 2I$ with rows summing to zero and non-negative rates off the diagonal, that $\mathbf{A}\mathbf{V}$ is $V' s$ plus the switches, that saving is zero at the limit with low income only, that $\mathbf{A}'\mathbf{g} = 0$ with $\mathbf{g} \ge 0$ and mass one, that the forward equation in time ends at the same density, that $S(r^*) = 0$, and that simulated households have the same median. With income that follows a diffusion: that $\mathbf{A}$ is $IJ \times IJ$ with rows summing to zero, that the density has mass one and its income marginal is the income distribution from $\Lambda'\pi = 0$, and that the variance error falls as $J$ grows. The last line should say <code>tests passed</code>.</p>
+
+<!-- ================= 15 ================= -->
+<h2 id="checklist"><span class="num">PART 15</span>Checklist and common problems</h2>
+<ul class="check" id="checklist-items">
+  <li><input type="checkbox" id="w9-pull"><label for="w9-pull">Pulled the course repository; <code>week09/lab/EC991Week9</code> exists</label></li>
+  <li><input type="checkbox" id="w9-copy"><label for="w9-copy">Copied the lab folder into <code>ec991-work</code> and committed it</label></li>
+  <li><input type="checkbox" id="w9-inst"><label for="w9-inst"><code>Pkg.instantiate()</code> finished without errors</label></li>
+  <li><input type="checkbox" id="w9-diff"><label for="w9-diff"><code>run/diffusions.jl</code> shows the simulated moments on the formulas, and Euler-Maruyama off them with a coarse period</label></li>
+  <li><input type="checkbox" id="w9-hug"><label for="w9-hug"><code>run/huggett.jl</code> shows $r^* = 0.03560$ and the simulated quantiles on the ones from $\mathbf{A}'\mathbf{g} = 0$</label></li>
+  <li><input type="checkbox" id="w9-nb"><label for="w9-nb">The notebook <code>week09_lab.jl</code> runs in Pluto</label></li>
+  <li><input type="checkbox" id="w9-test"><label for="w9-test"><code>Pkg.test()</code> ends with "tests passed"</label></li>
+</ul>
+<p class="progress" id="progress"></p>
+<h3>Common problems</h3>
+<div class="tbl"><table>
+<thead><tr><th>You see</th><th>Cause and fix</th></tr></thead>
+<tbody>
+<tr><td>Your simulated moments differ from this page in the third decimal</td><td>Sampling noise, if you changed the number of paths or the seed. With the defaults and the same Julia version they match exactly.</td></tr>
+<tr><td>The HJB residual jumps up in the first few iterations, then falls</td><td>Expected on fine grids: near the borrowing limit the early guesses of $V$ are not concave, and one iteration overshoots. The method still converges; on the default grid it takes 14 iterations.</td></tr>
+<tr><td>Saving with high income is positive right up to the top of the grid</td><td>The top of the grid keeps households on it by setting saving to zero there. Make sure almost no one is near it: the mass above 0.5 is below $10^{-4}$.</td></tr>
+<tr><td><code>stationary_density</code> returns negative numbers or NaN</td><td>$\mathbf{A}$ is from a solution that did not converge. Check <code>sol.converged</code>.</td></tr>
+<tr><td>The bisection ends at the top of its interval</td><td>Asset supply explodes as $r \to \rho$. Keep <code>rmax</code> below $\rho$, and raise <code>amax</code> if a parameter change makes households much richer.</td></tr>
+<tr><td>Simulated households never reach the borrowing limit</td><td>You interpolated saving linearly. Read it from the point the household moves towards (Part 11).</td></tr>
+<tr><td><code>Package EC991Week9 not found</code></td><td>Julia is in your default environment. Run from inside <code>EC991Week9/</code> with <code>--project=.</code>.</td></tr>
+</tbody>
+</table></div>
+</div>
+
+
+<script>
+(function () {
+  // OS tabs.
+  function setOS(os) {
+    document.querySelectorAll('.os').forEach(function (box) {
+      box.querySelectorAll('.os-tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.os === os ? 'true' : 'false'); });
+      box.querySelectorAll('.os-pane').forEach(function (p) { p.classList.toggle('active', p.dataset.pane === os); });
+    });
+    try { localStorage.setItem('ec991-os', os); } catch (e) {}
+  }
+  document.querySelectorAll('.os-tabs button').forEach(function (b) { b.addEventListener('click', function () { setOS(b.dataset.os); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('ec991-os'); } catch (e) {}
+  if (saved !== 'mac' && saved !== 'win') saved = /Windows/.test(navigator.userAgent || '') ? 'win' : 'mac';
+  setOS(saved);
+
+  // Copy buttons on code blocks.
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function () {
+      var text = pre.querySelector('code').innerText.replace(/[ \t]+#.*$/gm, '').replace(/\n{2,}/g, '\n').trim();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { selectText(pre); });
+      } else { selectText(pre); }
+    });
+    pre.appendChild(btn);
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el.querySelector('code'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+
+  // Checklist, remembered in this browser only.
+  var boxes = document.querySelectorAll('#checklist-items input');
+  var prog = document.getElementById('progress');
+  function update() {
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+    prog.textContent = n === boxes.length ? 'All ' + n + ' done.' : n + ' of ' + boxes.length + ' done.';
+  }
+  boxes.forEach(function (b) {
+    try { b.checked = localStorage.getItem('ec991-' + b.id) === '1'; } catch (e) {}
+    b.addEventListener('change', function () {
+      try { localStorage.setItem('ec991-' + b.id, b.checked ? '1' : '0'); } catch (e) {}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+
