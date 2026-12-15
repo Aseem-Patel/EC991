@@ -170,6 +170,7 @@ git pull</code></pre>
 └── week10/
     └── lab/
         ├── week10_code_guide.html              <span class="c"># this page</span>
+        ├── week10_klette_kortum.html           <span class="c"># the notes on the model of Part B: read first</span>
         ├── week10_lab.jl                       <span class="c"># the Pluto notebook</span>
         └── EC991Week10/                        <span class="c"># the package: all the code</span>
             ├── Project.toml, Manifest.toml, README.md
@@ -197,7 +198,7 @@ git pull</code></pre>
 <p>Week 9 simulated a Poisson process one short period $\Delta t$ at a time. This week an innovation is a Poisson arrival, and we draw the date of the next one exactly. That lets us simulate a growing economy one innovation at a time.</p>
 <ul>
 <li><strong>Part A: one product line.</strong> The lecture's economy (Aghion and Howitt 1992). Individuals choose between manufacturing and research, and research employment $z^*$ makes them indifferent (slides 27 to 31). Each innovation replaces the incumbent and raises output by the factor $\gamma$. The code solves for $z^*$ and then checks the lecture's formulas against simulated histories: the value of an innovation, the two growth rates and the planner's welfare.</li>
-<li><strong>Part B: many product lines.</strong> The lecture ends where Klette and Kortum (2004) begin (slides 41 and 44): a firm owns several product lines, gains one when it innovates and loses one when a rival does. The code solves the balanced growth path, follows firms one by one, and simulates an economy of 50,000 product lines. Growth, entry, exit and the firm-size distribution all come out of the same list of innovations. This model is not in the lecture slides.</li>
+<li><strong>Part B: many product lines.</strong> The lecture ends where Klette and Kortum (2004) begin (slides 41 and 44): a firm owns several product lines, gains one when it innovates and loses one when a rival does. The code solves the balanced growth path, follows firms one by one, and simulates an economy of 50,000 product lines. Growth, entry, exit and the firm-size distribution all come out of the same list of innovations. This model is not in the lecture slides. The note <a href="week10_klette_kortum.html">Klette–Kortum</a> derives it; read it first.</li>
 </ul>
 <div class="tbl"><table>
 <thead><tr><th></th><th>The object</th><th>The check</th></tr></thead>
@@ -393,6 +394,7 @@ end</code></pre>
 <!-- ================= 10 ================= -->
 <h2 id="kk"><span class="num">PART 10</span>klette_kortum.jl: many product lines</h2>
 
+<div class="callout"><span class="tag">Read first</span><p>The note <a href="week10_klette_kortum.html">Klette–Kortum</a> derives every equation of Parts 10 to 16, starting from the lecture and changing one thing at a time. Read it, then come back to the code. This part is a summary.</p></div>
 <p>In Part A an innovation and the exit of a firm are the same event. Klette and Kortum (2004) separate them. There is a unit mass of product lines $j \in [0, 1]$, and a <strong>firm</strong> is the set of lines it currently produces. Its size is its number of lines $n$.</p>
 <ul>
 <li><strong>Production.</strong> Final output combines all the lines, $\log Y = \int_0^1 \log y_j\, dj$. With this aggregator the buyer spends the same amount on every line, $p_j y_j = Y$. The producer of line $j$ has productivity $A_j$ and uses labour only, $y_j = A_j \ell_j$.</li>
@@ -685,6 +687,7 @@ size_shares(e.lines, 5), firm_shares(b.z, b.z_e, 5)</code></pre>
   <li><input type="checkbox" id="w10-copy"><label for="w10-copy">Copied the lab folder into <code>ec991-work</code> and committed it</label></li>
   <li><input type="checkbox" id="w10-inst"><label for="w10-inst"><code>Pkg.instantiate()</code> finished without errors</label></li>
   <li><input type="checkbox" id="w10-ah"><label for="w10-ah"><code>run/aghion_howitt.jl</code> shows $z^* = 20$ and the simulated value and growth rates on the formulas</label></li>
+  <li><input type="checkbox" id="w10-note"><label for="w10-note">Read the note <code>week10_klette_kortum.html</code></label></li>
   <li><input type="checkbox" id="w10-kk"><label for="w10-kk"><code>run/klette_kortum.jl</code> shows growth of 1.90% and the simulated size distribution on the closed form</label></li>
   <li><input type="checkbox" id="w10-nb"><label for="w10-nb">The notebook <code>week10_lab.jl</code> runs in Pluto</label></li>
   <li><input type="checkbox" id="w10-test"><label for="w10-test"><code>Pkg.test()</code> ends with "tests passed"</label></li>

@@ -384,6 +384,8 @@ md"""
 
 ## 9. From one product line to many (slides 41 and 44)
 
+Read the note `week10_klette_kortum.html` first. It sits next to this notebook and derives, step by step, every equation that Part B uses. Each of its sections names the function that computes it. This section is a summary.
+
 In Part A an innovation and the exit of a firm are the same event. Klette and Kortum (2004) separate them. There is a unit mass of product lines ``j \in [0, 1]``, and a **firm** is the set of lines it currently produces. Its size is its number of lines ``n``. An innovation takes one line from one firm and gives it to another.
 
 **Production.** Final output combines all the lines, ``\log Y = \int_0^1 \log y_j \, dj``. With this aggregator the buyer spends the same amount on every line: ``p_j y_j = Y``. The producer of line ``j`` has productivity ``A_j`` and uses labour only, ``y_j = A_j \ell_j``, so its marginal cost is ``w / A_j``.

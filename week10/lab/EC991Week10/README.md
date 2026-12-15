@@ -2,7 +2,7 @@
 
 Julia code for the week 10 lab: growth through creative destruction. Part A is the lecture's economy with one product line (Aghion and Howitt 1992): prices, wages and profits given the technology, the value of an innovation, research employment from occupational choice by formula and by bisection, the two growth rates, and the planner's allocation. Innovations are simulated as Poisson arrivals with exact waiting times, and each formula of the lecture is checked against simulated histories. Part B has a unit mass of product lines owned by firms (Klette and Kortum 2004): the balanced growth path in closed form, the firm's Bellman equation on a grid of sizes, the firm-size distribution from a linear system, firms followed one by one, and a whole economy of product lines simulated one innovation at a time. `src/EC991Week10.jl` lists the files.
 
-Layout: `src/` holds the models and simulators and never plots, prints or times; `run/` holds scripts that call them, time them, print results and draw figures; `test/` checks the code against known answers; `../week10_lab.jl` is the notebook, and `../week10_code_guide.html` reads each file against the slides.
+Layout: `src/` holds the models and simulators and never plots, prints or times; `run/` holds scripts that call them, time them, print results and draw figures; `test/` checks the code against known answers; `../week10_klette_kortum.html` derives the model of Part B and is to be read first; `../week10_lab.jl` is the notebook, and `../week10_code_guide.html` reads each file against the slides.
 
 From this folder:
 

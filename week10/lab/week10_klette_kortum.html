@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klette–Kortum</title>
+<meta name="claude:search" content="Study notes on the Klette–Kortum (2004) model of firm dynamics and growth through creative destruction, derived step by step from the Aghion–Howitt model: product lines, limit pricing, incumbent and entrant innovation, the firm's Bellman equation, the balanced growth path, Gibrat's law and the firm-size distribution. A single reading column with boxed equations, each with a line in words, and five live figures with sliders and buttons. Lecture notes for a graduate macroeconomics course.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column. Every display equation sits in a box with a words line under it.
+   Teal marks what carries over from the week 10 lecture (one product line); orange marks what is new here (many lines). */
+:root{
+  --bg:#f6f4ee;
+  --fg:#1f2430;
+  --muted:#5d6472;
+  --rule:#d9d4c8;
+  --box:#fffdf8;
+  --known:#1b7f8c;
+  --new:#c85a1e;
+  --known-soft:rgba(27,127,140,.11);
+  --new-soft:rgba(217,105,42,.13);
+  --font-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181f; --fg:#e8e4da; --muted:#a39d91; --rule:#353a45; --box:#1d212a;
+    --known:#56b6c2; --new:#f0884a; --known-soft:rgba(86,182,194,.16); --new-soft:rgba(240,136,74,.18); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181f; --fg:#e8e4da; --muted:#a39d91; --rule:#353a45; --box:#1d212a;
+  --known:#56b6c2; --new:#f0884a; --known-soft:rgba(86,182,194,.16); --new-soft:rgba(240,136,74,.18); color-scheme:dark;
+}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:19px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+main{max-width:740px;margin:0 auto}
+h1{font-size:44px;line-height:1.05;font-weight:500;margin:10px 0 14px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:31px;font-weight:500;margin:72px 0 6px;line-height:1.12;text-wrap:balance;padding-top:22px;border-top:1px solid var(--rule)}
+header+h2{margin-top:30px}
+h3{font-size:23px;font-weight:600;margin:46px 0 10px;line-height:1.2;text-wrap:balance}
+h3 .n{font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--muted);margin-right:10px}
+.src{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+p{margin:0 0 14px;max-width:66ch}
+ul,ol{margin:0 0 14px;padding-left:1.3em;max-width:64ch}
+li{margin:0 0 7px}
+a{color:var(--known)}
+code{font-family:var(--font-mono);font-size:.8em;background:var(--known-soft);padding:1px 5px;border-radius:3px}
+.eq{background:var(--box);border:1px solid var(--rule);border-radius:4px;padding:10px 18px 6px;margin:16px 0;overflow-x:auto}
+mjx-container[display="true"]{margin:10px 0 !important;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.words{font-size:16.5px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:8px;margin:6px 0 4px;max-width:none}
+.words b{color:var(--fg);font-weight:500}
+.goal{border-left:3px solid var(--fg);padding:2px 0 2px 16px;margin:14px 0 18px}
+.goal .lab{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.goal p{margin-bottom:6px}
+.bridge{background:var(--known-soft);border-radius:4px;padding:12px 18px 4px;margin:16px 0}
+.bridge .lab{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--known);margin-bottom:4px}
+.note{background:var(--new-soft);border-radius:4px;padding:12px 18px 4px;margin:16px 0}
+.note .lab{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--new);margin-bottom:4px}
+.tw{overflow-x:auto;margin:16px 0}
+table.t{border-collapse:collapse;width:100%;font-size:16.5px;font-variant-numeric:tabular-nums}
+table.t th{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--fg);vertical-align:bottom}
+table.t td{padding:7px 14px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.t.num td,table.t.num th{text-align:right;white-space:nowrap}
+table.t.num td:first-child,table.t.num th:first-child{text-align:left}
+table.t.num td{font-family:var(--font-mono);font-size:14px}
+table.t.num th{text-transform:none;letter-spacing:0;font-size:12px}
+th.k,td.k{color:var(--known)} th.nw{color:var(--new)}
+/* figures */
+.fig{background:var(--box);border:1px solid var(--rule);border-radius:4px;padding:14px 16px 12px;margin:18px 0}
+.plot{min-width:0}
+.plot svg{display:block;max-width:100%;height:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;font-family:var(--font-mono);font-size:13px;margin:2px 0 10px}
+.ctl label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctl output{min-width:3.4em;font-weight:500;font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:150px;accent-color:var(--new)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;background:transparent;color:var(--fg);border:0;border-left:1px solid var(--rule);padding:4px 10px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+button.act{font-family:var(--font-mono);font-size:13px;background:transparent;color:var(--fg);border:1px solid var(--fg);border-radius:4px;padding:4px 12px;cursor:pointer}
+button.act:hover,.seg button:hover{background:var(--new-soft)}
+.seg button[aria-pressed="true"]:hover{background:var(--fg)}
+.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-family:var(--font-mono);font-size:12.5px;color:var(--muted);margin:6px 0 6px}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:18px;height:0;border-top:3px solid var(--fg)}
+.sw.k{border-color:var(--known)} .sw.nw{border-color:var(--new)} .sw.d{border-top:2px dashed var(--fg)} .sw.m{border-top:1.5px solid var(--muted)}
+.sw.bar{height:11px;width:11px;border:0;background:var(--known)}
+.sw.top{height:11px;width:16px;border:1.5px solid var(--new);background:var(--new-soft)}
+.sw.fol{height:11px;width:16px;border:1.5px solid var(--known);background:transparent}
+.sw.old{height:11px;width:16px;border:1px solid var(--muted);background:transparent}
+.cap{font-size:15.5px;color:var(--muted);margin:8px 0 0;max-width:none}
+.cap b{color:var(--fg);font-weight:500}
+dl.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 22px;margin:10px 0 2px;font-family:var(--font-mono);font-size:13px}
+dl.read div{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--rule);padding:5px 0;min-width:0}
+dl.read dt{color:var(--muted)} dl.read dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.status{font-family:var(--font-mono);font-size:13px;margin:8px 0 0;max-width:none}
+.plot .grid{stroke:var(--rule);stroke-width:1}
+.plot .axl{stroke:var(--muted);stroke-width:1}
+.plot .tick{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+.plot .lab{font-family:var(--font-mono);font-size:11.5px;fill:var(--muted)}
+.plot .lbl{font-family:var(--font-mono);font-size:12px;fill:var(--fg)}
+.plot .ln{fill:none;stroke-width:2.2;stroke-linejoin:round}
+.plot .ln.k{stroke:var(--known)} .plot .ln.nw{stroke:var(--new)} .plot .ln.f{stroke:var(--fg)}
+.plot .ln.thin{stroke:var(--muted);stroke-width:1;opacity:.4}
+.plot .ln.dash{stroke:var(--fg);stroke-width:1.6;stroke-dasharray:6 5}
+.plot .drop{stroke:var(--fg);stroke-width:1;stroke-dasharray:3 4;fill:none}
+.plot .pt{fill:var(--fg);stroke:var(--box);stroke-width:2}
+.plot .pt.nw{fill:var(--new)} .plot .pt.k{fill:var(--known)}
+.plot .bar{fill:var(--known);opacity:.8}
+.plot .shade{fill:var(--new-soft)}
+.plot .r-old{fill:none;stroke:var(--muted);stroke-width:1}
+.plot .r-fol{fill:none;stroke:var(--known);stroke-width:2}
+.plot .r-top{fill:var(--new-soft);stroke:var(--new);stroke-width:2}
+:focus-visible{outline:2px solid var(--known);outline-offset:2px}
+@media (max-width:640px){h1{font-size:34px}h2{font-size:26px}h3{font-size:21px}body{font-size:17.5px}.ctl input[type=range]{width:120px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Klette–Kortum</h1>
+</header>
+
+<!-- =================================================================== PART 1 -->
+<h2 id="static">Part 1. The economy at one date</h2>
+<p class="src">Starts from lecture slides 11 to 21</p>
+<div class="goal">
+  <div class="lab">Goal</div>
+  <p>Take the productivities $A_j$ and the wage $w$ as given at one date. Find the price, sales, profit and employment of each product line.</p>
+</div>
+
+<h3 id="s1"><span class="n">1.1</span>Product lines and firms</h3>
+<p>There is a unit mass of <b>product lines</b>, $j\in[0,1]$. Each line is a different intermediate good, and it has one producer at a time.</p>
+<p>A <b>firm</b> is the set of lines it currently produces. Its <b>size</b> is the number of its lines, $n=1,2,3,\dots$ A firm with no line has left the economy.</p>
+<p>Labour is the only input. There are $L$ workers. Each works in production or in research and earns the wage $w$.</p>
+
+<h3 id="s2"><span class="n">1.2</span>The same sales on every line</h3>
+<p>A competitive final-good producer buys the quantity $y_j$ of every line at price $p_j$ and makes output $Y$. The final good is the numeraire: its price is 1.</p>
+<div class="eq">
+$$\log Y=\int_0^1\log y_j\,dj$$
+<p class="words"><b>In words:</b> the log of output is the average of the logs of the quantities. This is a Cobb-Douglas production function with the same weight on every line.</p>
+</div>
+<p>The final-good producer chooses the quantities to maximise its profit, $Y-\int_0^1p_jy_j\,dj$. One more unit of line $j$ raises $\log Y$ by $1/y_j$, so it raises $Y$ by $Y/y_j$. The first-order condition sets this equal to the price:</p>
+<div class="eq">
+$$\frac{Y}{y_j}=p_j\qquad\Longleftrightarrow\qquad p_j\,y_j=Y$$
+<p class="words"><b>In words:</b> the sales of every line equal output $Y$, whatever its price. If the price doubles, the quantity bought halves.</p>
+</div>
+
+<h3 id="s3"><span class="n">1.3</span>Limit pricing and profit</h3>
+<p class="src">Lecture slides 17 to 19</p>
+<p>The current producer of line $j$ has productivity $A_j$: one worker makes $A_j$ units.</p>
+<div class="eq">
+$$y_j=A_j\,\ell_j\qquad\Longrightarrow\qquad\text{cost of one unit}=\frac{w}{A_j}$$
+<p class="words"><b>In words:</b> $\ell_j$ is the number of production workers on line $j$. One unit of output needs $1/A_j$ workers.</p>
+</div>
+<p>The current producer got the line by an innovation that multiplied productivity by the <b>quality step</b> $\gamma\gt1$. The previous producer still has the old productivity $A_j/\gamma$, so its cost of one unit is $\gamma w/A_j$. It would sell at any price above that. The current producer therefore charges the <b>limit price</b>:</p>
+<div class="eq">
+$$p_j=\frac{\gamma\,w}{A_j}$$
+<p class="words"><b>In words:</b> the price is $\gamma$ times the current producer's own cost. It is the highest price at which the previous producer cannot undercut.</p>
+</div>
+<ul>
+  <li><b>Not higher:</b> the previous producer would take the market.</li>
+  <li><b>Not lower:</b> sales are $Y$ at any price. A lower price only means more units to produce.</li>
+</ul>
+<div class="bridge">
+  <div class="lab">Compared with the lecture</div>
+  <p>In the lecture the monopoly price was $w/\alpha$, and the limit price $\gamma^{1/\alpha}w$ applied only when the innovation was not drastic. Here sales do not depend on the price. A producer with no rival would raise its price without limit. So the limit price applies for every $\gamma\gt1$.</p>
+</div>
+<p>The cost of a line is the share $1/\gamma$ of its sales. So profit on line $j$ is:</p>
+<div class="eq">
+$$\Pi_j=\underbrace{p_jy_j}_{\text{sales}=Y}-\underbrace{\frac{w}{A_j}\,y_j}_{\text{wage bill}=Y/\gamma}=\Big(1-\frac1\gamma\Big)Y\equiv\pi\,Y$$
+<p class="words"><b>In words:</b> every line earns the same profit, the share $\pi=1-1/\gamma$ of output. It does not depend on the line's productivity.</p>
+</div>
+<p>The wage bill of a line is $Y/\gamma$, so its employment is $Y/(\gamma w)$. Write $\omega\equiv w/Y$ for the wage relative to output:</p>
+<div class="eq">
+$$\ell_j=\frac{1}{\gamma\,\omega}\qquad\text{on every line}$$
+<p class="words"><b>In words:</b> every line has the same number of production workers. A more productive line makes more units with them and sells each unit for less.</p>
+</div>
+<p>In the code: <code>profit_share(m)</code> returns $\pi$. With $\gamma=1.25$ the profit share is $0.2$.</p>
+
+<!-- =================================================================== PART 2 -->
+<h2 id="innov">Part 2. Innovation moves lines between firms</h2>
+<p class="src">Starts from lecture slides 6 and 7</p>
+<div class="goal">
+  <div class="lab">Goal</div>
+  <p>Describe who innovates, at what cost in researchers, and what an innovation does. The result is the rate at which a firm with $n$ lines gains a line and the rate at which it loses one.</p>
+</div>
+
+<h3 id="i1"><span class="n">2.1</span>Research by incumbents</h3>
+<p>A firm with $n$ lines that hires $s$ researchers innovates at the Poisson rate $Z$:</p>
+<div class="eq">
+$$Z=\Big(\frac{s}{\zeta}\Big)^{1/\eta}\,n^{\,1-1/\eta},\qquad\eta\gt1,\ \zeta\gt0$$
+<p class="words"><b>In words:</b> with twice the lines and twice the researchers, the firm innovates twice as often. With the same lines and twice the researchers, it innovates less than twice as often.</p>
+</div>
+<p>Let $z\equiv Z/n$ be the firm's <b>innovation rate per line</b>: innovations per line per year. In the lecture $z$ was the number of researchers; here the number of researchers is $s$.</p>
+<p>Solving the equation above for the number of researchers:</p>
+<div class="eq">
+$$s=\zeta\,n\,z^{\eta}\qquad\Longrightarrow\qquad\text{research cost}=\zeta\,w\,n\,z^{\eta}=\zeta\,\omega\,n\,z^{\eta}\,Y$$
+<p class="words"><b>In words:</b> at a given rate per line $z$, researchers and research spending are proportional to the number of lines. $\zeta$ scales the cost. $\eta$ says how fast the cost rises with $z$: with $\eta=2$, doubling $z$ takes four times the researchers.</p>
+</div>
+
+<h3 id="i2"><span class="n">2.2</span>What an innovation does</h3>
+<p>An innovation lands on a line drawn at random from all lines. On that line:</p>
+<ul>
+  <li>productivity rises from $A_j$ to $\gamma A_j$;</li>
+  <li>the innovator becomes the producer;</li>
+  <li>the previous producer loses the line.</li>
+</ul>
+<p>The innovator cannot choose the line. With a continuum of lines, the chance that it draws one of its own is zero. So every innovation moves a line from one firm to another.</p>
+
+<h3 id="i3"><span class="n">2.3</span>Entrants</h3>
+<p>Anyone can hire researchers to start a firm. An <b>entry rate</b> $z_e$, new firms per line per year, needs $\psi z_e$ researchers. Each entrant's innovation lands on a random line, as in 2.2, and the entrant starts with that one line.</p>
+<div class="bridge">
+  <div class="lab">The lecture's researchers</div>
+  <p>In the lecture one researcher innovates at rate $\lambda$, so an innovation rate of 1 needs $1/\lambda$ researchers. The entrants here are those researchers, with $\psi=1/\lambda$. What is new is the research of incumbents.</p>
+</div>
+
+<h3 id="i4"><span class="n">2.4</span>Creative destruction and the size of a firm</h3>
+<p>Suppose every incumbent chooses the same rate per line $z$. Part 3 shows that they do. The lines have total mass one, so incumbents produce $z$ innovations per year in total, and entrants produce $z_e$. Each lands on a random line. So the producer of any given line is replaced at the rate</p>
+<div class="eq">
+$$x=z+z_e$$
+<p class="words"><b>In words:</b> $x$ is the rate of creative destruction. A producer keeps a line for $1/x$ years on average. $x$ plays the part of the lecture's $\lambda z$.</p>
+</div>
+<p>A firm with $n$ lines has $n$ chances to lose a line and innovates at rate $nz$:</p>
+<div class="eq">
+$$n\ \longrightarrow\ n+1\quad\text{at rate }nz,\qquad\qquad n\ \longrightarrow\ n-1\quad\text{at rate }nx$$
+<p class="words"><b>In words:</b> over a short period $dt$ the firm gains a line with probability $nz\,dt$ and loses one with probability $nx\,dt$. A firm that loses its last line exits.</p>
+</div>
+
+<div class="fig">
+  <div class="ctl">
+    <button type="button" class="act" id="cd-one">Next innovation</button>
+    <button type="button" class="act" id="cd-many">20 innovations</button>
+    <button type="button" class="act" id="cd-reset">Start again</button>
+  </div>
+  <div class="plot tex2jax_ignore" id="cd-plot"></div>
+  <div class="leg"><span><i class="sw top"></i>the line just improved</span><span><i class="sw fol"></i>other lines of the innovating firm</span><span><i class="sw old"></i>all other lines</span></div>
+  <p class="status tex2jax_ignore" id="cd-status"></p>
+  <dl class="read tex2jax_ignore">
+    <div><dt>innovations so far</dt><dd id="cd-count"></dd></div>
+    <div><dt>firms</dt><dd id="cd-firms"></dd></div>
+  </dl>
+  <p class="status tex2jax_ignore" id="cd-sizes"></p>
+  <p class="cap">Fourteen product lines. The height of a bar is the quality of the line, in steps of $\gamma$. The number under a bar is the firm that produces the line. Each innovation is by an incumbent with probability $z/x$, here $0.59$, and by a new firm otherwise.</p>
+</div>
+
+<!-- =================================================================== PART 3 -->
+<h2 id="eqm">Part 3. The firm's problem and the equilibrium</h2>
+<p class="src">Starts from lecture slides 22 to 29</p>
+<div class="goal">
+  <div class="lab">Goal</div>
+  <p>Find a <b>balanced growth path</b>: output $Y_t$ and the wage $w_t$ grow at the same constant rate $g$, and the innovation rates are constant. There are four unknowns: the wage relative to output $\omega$, the value of a line relative to output $v$, and the innovation rates $z$ and $z_e$.</p>
+  <p>The steps: the interest rate (3.1); the firm's Bellman equation and its solution (3.2); the incumbent's choice of $z$ (3.3); free entry (3.4); the entry rate (3.5); the labour market (3.6).</p>
+</div>
+
+<h3 id="e1"><span class="n">3.1</span>The interest rate</h3>
+<p>The representative household consumes the final good, $C_t=Y_t$, and has log utility with discount rate $\rho$:</p>
+<div class="eq">
+$$U=\int_0^\infty e^{-\rho t}\log C_t\,dt\qquad\Longrightarrow\qquad\frac{\dot C_t}{C_t}=r_t-\rho$$
+<p class="words"><b>In words:</b> the second equation is the Euler equation. Consumption grows when the interest rate $r_t$ is above the discount rate.</p>
+</div>
+<p>On a balanced growth path consumption grows at rate $g$. So:</p>
+<div class="eq">
+$$r-g=\rho$$
+<p class="words"><b>In words:</b> the interest rate is the discount rate plus the growth rate. In the lecture utility was linear and $r=\rho$.</p>
+</div>
+
+<h3 id="e2"><span class="n">3.2</span>The Bellman equation</h3>
+<p class="src">Lecture slides 22 to 26</p>
+<p>Let $V(n,t)$ be the value at date $t$ of a firm with $n$ lines. The firm takes $Y_t$, $w_t$, the interest rate $r$ and the rate of creative destruction $x$ as given, and chooses its innovation rate per line $z$. A firm with no line is worth nothing: $V(0,t)=0$.</p>
+<div class="eq">
+$$\begin{aligned}
+r\,V(n,t)-\frac{\partial V(n,t)}{\partial t}=\max_{z\ge0}\Big\{&amp;\underbrace{n\,\pi\,Y_t}_{\text{profit}}-\underbrace{\zeta\,w_t\,n\,z^{\eta}}_{\text{research cost}}+\underbrace{nz\big[V(n+1,t)-V(n,t)\big]}_{\text{gains a line at rate }nz}\Big\}\\[8pt]
+&amp;+\underbrace{nx\big[V(n-1,t)-V(n,t)\big]}_{\text{loses a line at rate }nx}
+\end{aligned}$$
+<p class="words"><b>In words:</b> the return required on the value of the firm equals profit, minus the research cost, plus the expected gain from a new line, minus the expected loss of a line, plus the change in value as time passes (moved to the left side).</p>
+</div>
+<div class="bridge">
+  <div class="lab">The lecture's value equation is a special case</div>
+  <p>Take a firm with one line that does no research, $n=1$ and $z=0$, in an economy that does not grow between innovations. The equation becomes $\rho V=\pi Y-xV$, so $V=\pi Y/(\rho+x)$. This is the lecture's $V=\pi/(\rho+\lambda z)$ with $x$ in the place of $\lambda z$.</p>
+</div>
+<p>Every term on the right is proportional to $n$. So guess that the value is too:</p>
+<div class="eq">
+$$V(n,t)=n\,v\,Y_t$$
+<p class="words"><b>In words:</b> $v$ is the value of one line relative to output, a constant to be found. A firm with $n$ lines is worth $n$ lines.</p>
+</div>
+<p>Under the guess, one more line is worth $vY_t$, one line fewer costs $vY_t$, and the value grows with output, $\partial V/\partial t=g\,n\,v\,Y_t$. Substitute these and $w_t=\omega Y_t$ into the Bellman equation:</p>
+<div class="eq">
+$$(r-g)\,n\,v\,Y_t=\max_{z\ge0}\Big\{n\,\pi\,Y_t-\zeta\,\omega\,n\,z^\eta\,Y_t+n\,z\,v\,Y_t\Big\}-n\,x\,v\,Y_t$$
+</div>
+<p>Divide by $nY_t$ and use $r-g=\rho$:</p>
+<div class="eq">
+$$\rho\,v=\pi-x\,v+\max_{z\ge0}\big\{z\,v-\zeta\,\omega\,z^\eta\big\}$$
+<p class="words"><b>In words:</b> per line and relative to output: the required return on a line equals its profit share, minus the expected loss of the line, plus the expected value of the new lines it helps to win net of the research cost.</p>
+</div>
+<p>Neither $n$ nor $t$ appears in this equation. So the guess works: a constant $v$ that solves it gives a solution of the Bellman equation.</p>
+<p>In the code: <code>solve_firm_value</code> solves the Bellman equation on a grid of sizes without the guess, with week 9's method, and returns $V_n=nv$.</p>
+
+<h3 id="e3"><span class="n">3.3</span>The incumbent's research</h3>
+<p>The firm chooses $z$ to maximise $zv-\zeta\omega z^\eta$: the value of the lines it expects to win, minus the cost of the researchers. The first-order condition is</p>
+<div class="eq">
+$$v=\zeta\,\omega\,\eta\,z^{\eta-1}\qquad\Longleftrightarrow\qquad z=\Big(\frac{v}{\zeta\,\omega\,\eta}\Big)^{1/(\eta-1)}$$
+<p class="words"><b>In words:</b> the firm raises $z$ until the cost of a little more innovation equals the value of a line. $z$ rises with the value of a line relative to the wage, $v/\omega$. It does not depend on the firm's size $n$.</p>
+</div>
+<p>In the code: <code>incumbent_intensity(m, v, ω)</code>.</p>
+
+<h3 id="e4"><span class="n">3.4</span>Free entry</h3>
+<p class="src">Lecture slides 27 and 28</p>
+<p>One entrant needs $\psi$ researchers, at a cost of $\psi w_t$, and gets one line worth $vY_t$. If firms enter, the two are equal:</p>
+<div class="eq">
+$$v\,Y_t=\psi\,w_t\qquad\Longleftrightarrow\qquad v=\psi\,\omega$$
+<p class="words"><b>In words:</b> the value of a line relative to the wage is the number of researchers needed for one entrant. This is the lecture's research arbitrage condition $w_k=\lambda V_{k+1}$, with $\psi=1/\lambda$.</p>
+</div>
+<p>Put $v/\omega=\psi$ into the first-order condition of 3.3:</p>
+<div class="eq">
+$$z=\Big(\frac{\psi}{\zeta\,\eta}\Big)^{1/(\eta-1)}$$
+<p class="words"><b>In words:</b> the incumbents' innovation rate depends only on the three research cost parameters. Free entry fixes what a line is worth relative to the wage, and that is all the incumbent's choice depends on.</p>
+</div>
+<p>The same two conditions give the incumbents' researchers per line, used twice below: multiply $\psi=\zeta\eta z^{\eta-1}$ by $z/\eta$ to get $\zeta z^\eta=\psi z/\eta$.</p>
+
+<h3 id="e5"><span class="n">3.5</span>The entry rate</h3>
+<p>At the chosen $z$ the Bellman equation of 3.2 is $\rho v=\pi-xv+zv-\zeta\omega z^\eta$. Collect the terms in $v$ and use $x-z=z_e$:</p>
+<div class="eq">
+$$v=\frac{\pi-\zeta\,\omega\,z^\eta}{\rho+z_e}$$
+<p class="words"><b>In words:</b> the value of a line is its profit share net of research spending, discounted at $\rho+z_e$. The line is lost at rate $x$, but it also helps to win new lines at rate $z$, so the net rate of loss is $x-z=z_e$.</p>
+</div>
+<p>Now use free entry, $v=\psi\omega$, and $\zeta z^\eta=\psi z/\eta$, and solve for $z_e$:</p>
+<div class="eq">
+$$\psi\,\omega\,(\rho+z_e)=\pi-\omega\,\frac{\psi z}{\eta}\qquad\Longrightarrow\qquad z_e=\frac{\pi}{\psi\,\omega}-\frac{z}{\eta}-\rho$$
+<p class="words"><b>In words:</b> firms enter until entrants take enough lines from incumbents to bring the value of a line down to the cost of entry. More profit per line means more entry.</p>
+</div>
+
+<h3 id="e6"><span class="n">3.6</span>The labour market</h3>
+<p>The $L$ workers are divided between production, incumbents' research and entrants' research. Production uses $1/(\gamma\omega)$ workers on each line (1.3). Incumbents use $\zeta z^\eta$ researchers per line (2.1). Entrants use $\psi z_e$ (2.3). The lines have total mass one:</p>
+<div class="eq">
+$$L=\underbrace{\frac{1}{\gamma\,\omega}}_{\text{production}}+\underbrace{\zeta\,z^\eta}_{\text{incumbents' research}}+\underbrace{\psi\,z_e}_{\text{entrants' research}}$$
+</div>
+<p>Substitute $\zeta z^\eta=\psi z/\eta$ and the entry rate of 3.5. The terms in $z$ cancel, and $1/\gamma+\pi=1$:</p>
+<div class="eq">
+$$L=\frac{1}{\gamma\,\omega}+\frac{\psi z}{\eta}+\frac{\pi}{\omega}-\frac{\psi z}{\eta}-\psi\rho=\frac{1}{\omega}-\psi\rho\qquad\Longrightarrow\qquad\omega=\frac{1}{L+\rho\,\psi}$$
+<p class="words"><b>In words:</b> the wage relative to output depends only on the labour supply, the discount rate and the entry cost.</p>
+</div>
+
+<h3 id="e7"><span class="n">3.7</span>The balanced growth path</h3>
+<p>The four unknowns, in the order in which they can be computed:</p>
+<div class="eq">
+$$\omega=\frac{1}{L+\rho\psi},\qquad v=\psi\,\omega,\qquad z=\Big(\frac{\psi}{\zeta\eta}\Big)^{1/(\eta-1)},\qquad z_e=\frac{\pi}{\psi\omega}-\frac z\eta-\rho,\qquad x=z+z_e$$
+</div>
+<p>This is an equilibrium with entry only if the formula gives $z_e\gt0$. If the entry cost is too high nobody enters, free entry does not hold with equality, and the formulas above do not apply. This note covers the equilibrium with entry.</p>
+<p>In the code: <code>solve_bgp(m)</code> returns these numbers and stops with an error if $z_e\le0$; <code>bellman_residual</code> checks the Bellman equation. The defaults are $L=1$, $\gamma=1.25$, $\rho=0.05$, $\zeta=20$, $\eta=2$, $\psi=2$:</p>
+<div class="tw">
+<table class="t num">
+  <thead><tr><th>Object</th><th>Formula</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>wage relative to output, $\omega$</td><td>$1/(1+0.05\times2)$</td><td>0.9091</td></tr>
+    <tr><td>value of a line relative to output, $v$</td><td>$2\times0.9091$</td><td>1.8182</td></tr>
+    <tr><td>incumbents' innovation rate, $z$</td><td>$2/(20\times2)$</td><td>0.050</td></tr>
+    <tr><td>entry rate, $z_e$</td><td>$0.2/1.8182-0.05/2-0.05$</td><td>0.035</td></tr>
+    <tr><td>creative destruction, $x$</td><td>$0.050+0.035$</td><td>0.085</td></tr>
+    <tr><td>years a producer keeps a line, $1/x$</td><td></td><td>11.8</td></tr>
+    <tr><td>labour: production, incumbents, entrants</td><td>$1/(\gamma\omega),\ \zeta z^\eta,\ \psi z_e$</td><td>0.88, 0.05, 0.07</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="fig">
+  <div class="ctl">
+    <label for="eq-psi">entry cost ψ <input type="range" id="eq-psi" min="0.8" max="3.4" step="0.05" value="2"> <output id="eq-psi-o" for="eq-psi"></output></label>
+    <label for="eq-zeta">incumbents' cost ζ <input type="range" id="eq-zeta" min="8" max="40" step="1" value="20"> <output id="eq-zeta-o" for="eq-zeta"></output></label>
+    <label for="eq-gam">quality step γ <input type="range" id="eq-gam" min="1.05" max="1.5" step="0.01" value="1.25"> <output id="eq-gam-o" for="eq-gam"></output></label>
+    <label for="eq-rho">discount rate ρ <input type="range" id="eq-rho" min="1" max="8" step="0.5" value="5"> <output id="eq-rho-o" for="eq-rho"></output></label>
+  </div>
+  <div class="plot tex2jax_ignore" id="eq-plot"></div>
+  <div class="leg"><span><i class="sw nw"></i>incumbents z</span><span><i class="sw k"></i>entrants z_e</span><span><i class="sw"></i>creative destruction x</span></div>
+  <dl class="read tex2jax_ignore">
+    <div><dt>wage / output ω</dt><dd id="r-om"></dd></div>
+    <div><dt>value of a line v</dt><dd id="r-v"></dd></div>
+    <div><dt>incumbents z</dt><dd id="r-z"></dd></div>
+    <div><dt>entrants z_e</dt><dd id="r-ze"></dd></div>
+    <div><dt>creative destruction x</dt><dd id="r-x"></dd></div>
+    <div><dt>growth g</dt><dd id="r-g"></dd></div>
+    <div><dt>labour in research</dt><dd id="r-res"></dd></div>
+    <div><dt>firms per line</dt><dd id="r-M"></dd></div>
+  </dl>
+  <p class="status tex2jax_ignore" id="r-status"></p>
+  <p class="cap">The three innovation rates against the entry cost $\psi$, with $L=1$ and $\eta=2$. The dot marks the current $\psi$. The other sliders move the curves. Growth and firms per line are derived in Parts 4 and 5.</p>
+</div>
+
+<!-- =================================================================== PART 4 -->
+<h2 id="growth">Part 4. Growth</h2>
+<p class="src">Starts from lecture slides 32 and 33</p>
+<div class="goal">
+  <div class="lab">Goal</div>
+  <p>Find the growth rate $g$ of output on the balanced growth path, and see what the entry cost does to it.</p>
+</div>
+
+<h3 id="g1"><span class="n">4.1</span>Output and average quality</h3>
+<p>Every line has $\ell=1/(\gamma\omega)$ production workers, so $y_j=A_j/(\gamma\omega)$. Put this into the aggregator of 1.2:</p>
+<div class="eq">
+$$\log Y_t=\int_0^1\log A_{jt}\,dj-\log(\gamma\,\omega)\equiv\log Q_t-\log(\gamma\,\omega)$$
+<p class="words"><b>In words:</b> $\log Q_t$ is the average log productivity of the lines. On a balanced growth path $\omega$ is constant, so output grows at the rate at which $Q_t$ grows.</p>
+</div>
+
+<h3 id="g2"><span class="n">4.2</span>The growth rate</h3>
+<p>Over a short period $dt$ a share $x\,dt$ of the lines is improved. On each of them $\log A_j$ rises by $\log\gamma$. The other lines do not change. So the average rises by $x\,dt\times\log\gamma$:</p>
+<div class="eq">
+$$g=x\,\log\gamma=\underbrace{z\,\log\gamma}_{\text{incumbents}}+\underbrace{z_e\,\log\gamma}_{\text{entrants}}$$
+<p class="words"><b>In words:</b> growth is the rate of creative destruction times the size of a step. With the defaults, $g=0.085\times\log1.25=1.90\%$ per year, of which $1.12$ points come from incumbents and $0.78$ from entrants.</p>
+</div>
+<div class="bridge">
+  <div class="lab">Compared with the lecture</div>
+  <p>The lecture's $g=\lambda z\ln\gamma$ has the same form, with $\lambda z$ in the place of $x$. There, $g$ was the expected log change of a staircase. Here each line is a staircase, and there is a continuum of them. Their average is a straight line, so output grows at exactly $g$ at every date.</p>
+</div>
+<div class="fig">
+  <div class="ctl">
+    <label>product lines J
+      <span class="seg" id="gr-j" role="group" aria-label="Number of product lines">
+        <button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="10" aria-pressed="false">10</button><button type="button" data-v="100" aria-pressed="false">100</button><button type="button" data-v="1000" aria-pressed="false">1000</button>
+      </span>
+    </label>
+    <button type="button" class="act" id="gr-new">New draw</button>
+  </div>
+  <div class="plot tex2jax_ignore" id="gr-plot"></div>
+  <div class="leg"><span><i class="sw nw"></i>average log quality of J lines</span><span><i class="sw d"></i>g × t</span></div>
+  <p class="cap">Average log quality in a simulated economy with $J$ product lines, each improved at rate $x=0.085$ by a step $\gamma=1.25$. One line gives the lecture's staircase.</p>
+</div>
+<p>In the code: <code>simulate_economy</code> simulates $J$ lines one innovation at a time and returns this path.</p>
+
+<h3 id="g3"><span class="n">4.3</span>The entry cost and growth</h3>
+<p>Put $\omega=1/(L+\rho\psi)$ into the entry rate of 3.5 and add $z$:</p>
+<div class="eq">
+$$x=\frac{\pi L}{\psi}+\frac{\eta-1}{\eta}\,z-\frac{\rho}{\gamma},\qquad z=\Big(\frac{\psi}{\zeta\eta}\Big)^{1/(\eta-1)}$$
+<p class="words"><b>In words:</b> the rate of creative destruction in terms of parameters. A larger labour force raises it, as in the lecture. A higher discount rate lowers it.</p>
+</div>
+<p>A higher entry cost $\psi$ has two effects:</p>
+<ul>
+  <li><b>Incumbents innovate more.</b> A line is worth more relative to the wage, $v/\omega=\psi$, so $z$ rises.</li>
+  <li><b>Entrants innovate less.</b> $z_e$ falls.</li>
+</ul>
+<p>The second effect is the larger one whenever there is entry. Differentiate $x$ with respect to $\psi$, using $dz/d\psi=z/\big((\eta-1)\psi\big)$:</p>
+<div class="eq">
+$$\frac{dx}{d\psi}=-\frac{1}{\psi}\Big(\frac{\pi L}{\psi}-\frac{z}{\eta}\Big)\lt0\qquad\text{because}\qquad z_e\gt0\ \Longrightarrow\ \frac{\pi L}{\psi}\gt\frac z\eta+\frac\rho\gamma$$
+<p class="words"><b>In words:</b> in an equilibrium with entry, a higher entry cost lowers creative destruction and growth. The figure of 3.7 shows the three rates.</p>
+</div>
+
+<!-- =================================================================== PART 5 -->
+<h2 id="firms">Part 5. Firms</h2>
+<div class="goal">
+  <div class="lab">Goal</div>
+  <p>Take $z$ and $x$ from Part 3. Find what the model says about one firm (its research spending, its growth, its exit) and about all firms together (the distribution of their sizes).</p>
+</div>
+
+<h3 id="f1"><span class="n">5.1</span>Research spending and size</h3>
+<p>A firm with $n$ lines spends $\zeta\omega nz^\eta Y$ on research and sells $nY$:</p>
+<div class="eq">
+$$\frac{\text{research spending}}{\text{sales}}=\zeta\,\omega\,z^\eta$$
+<p class="words"><b>In words:</b> research spending rises one for one with size, so its ratio to sales is the same for every firm. With the defaults it is $4.5\%$.</p>
+</div>
+
+<h3 id="f2"><span class="n">5.2</span>Growth, volatility and exit</h3>
+<p>Let $dn$ be the change in a firm's number of lines over a short period $dt$. It is $+1$ with probability $nz\,dt$, $-1$ with probability $nx\,dt$, and $0$ otherwise. The mean of $dn$ is $n(z-x)\,dt$, and the mean of $(dn)^2$ is $n(z+x)\,dt$. Dividing by $n$ to get the growth rate $dn/n$:</p>
+<div class="eq">
+$$\frac{\mathbb{E}\big[dn/n\big]}{dt}=z-x=-z_e,\qquad\qquad\frac{\operatorname{Var}\big[dn/n\big]}{dt}=\frac{z+x}{n}$$
+<p class="words"><b>In words:</b> expected growth is the same at every size. The variance of growth falls with size like $1/n$, so its standard deviation falls like $1/\sqrt n$.</p>
+</div>
+<ul>
+  <li><b>Expected growth does not depend on size.</b> A firm's gain rate and loss rate are both proportional to $n$. This is Gibrat's law.</li>
+  <li><b>Incumbents shrink on average,</b> at rate $z_e$. The lines they lose on net go to entrants.</li>
+  <li><b>Small firms are more volatile.</b> A firm with $n$ lines is $n$ independent one-line firms. Gains and losses on different lines partly cancel.</li>
+  <li><b>Only small firms exit.</b> A firm with one line exits at rate $x$. A larger firm has to lose all its lines first.</li>
+</ul>
+<div class="note">
+  <div class="lab">Against the data</div>
+  <p>In firm data the standard deviation of growth also falls with size, but more slowly: roughly like size to the power $-0.2$ to $-0.25$, not $-0.5$ (Hall 1987; Stanley et al. 1996). The model's lines are independent of each other, and that is what gives $-0.5$.</p>
+</div>
+<div class="fig">
+  <div class="ctl">
+    <label>lines at the start
+      <span class="seg" id="fm-n" role="group" aria-label="Number of lines at the start">
+        <button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="5" aria-pressed="false">5</button><button type="button" data-v="20" aria-pressed="false">20</button>
+      </span>
+    </label>
+    <button type="button" class="act" id="fm-new">New draw</button>
+  </div>
+  <div class="plot tex2jax_ignore" id="fm-plot"></div>
+  <div class="leg"><span><i class="sw m"></i>30 firms</span><span><i class="sw nw"></i>average of 2,000 firms</span><span><i class="sw d"></i>formula for the average</span></div>
+  <dl class="read tex2jax_ignore">
+    <div><dt>gone by year 30, simulated</dt><dd id="fm-exit"></dd></div>
+    <div><dt>gone by year 30, formula</dt><dd id="fm-exit-f"></dd></div>
+    <div><dt>st. dev. of growth, one year</dt><dd id="fm-sd"></dd></div>
+  </dl>
+  <p class="cap">Size relative to the size at the start, for firms that start with 1, 5 or 20 lines, with $z=0.05$ and $x=0.085$. The average is the same in all three cases. The spread around it is not.</p>
+</div>
+<p>Over a period of length $t$ the same logic gives closed forms, for a firm that starts with $n_0$ lines:</p>
+<div class="eq">
+$$\mathbb{E}\Big[\frac{n_t}{n_0}\Big]=e^{(z-x)t},\qquad\qquad\Pr\big(n_t=0\big)=\left(\frac{x\,\big(1-e^{-(x-z)t}\big)}{x-z\,e^{-(x-z)t}}\right)^{n_0}$$
+<p class="words"><b>In words:</b> the first is expected size relative to the start. The second is the probability that the firm has exited by date $t$: each of its $n_0$ starting lines, with all the lines it later leads to, must have died out. With the defaults a one-line firm exits within a year with probability $0.080$, and a two-line firm with probability $0.006$.</p>
+</div>
+<p>In the code: <code>simulate_firms</code> draws these histories; <code>expected_size</code>, <code>size_variance</code> and <code>exit_probability</code> are the formulas.</p>
+
+<h3 id="f3"><span class="n">5.3</span>The firm-size distribution</h3>
+<p>Let $\mu_n$ be the mass of firms with exactly $n$ lines. On a balanced growth path it is constant. Three conditions pin it down.</p>
+<div class="eq">
+$$\begin{aligned}
+\text{flow out of size }n=\text{flow in:}\quad&amp;\mu_n\,n\,(z+x)=\mu_{n-1}\,(n-1)\,z+\mu_{n+1}\,(n+1)\,x\\[6pt]
+\text{exit}=\text{entry:}\quad&amp;\mu_1\,x=z_e\\[6pt]
+\text{the lines add up to one:}\quad&amp;\sum_{n\ge1}n\,\mu_n=1
+\end{aligned}$$
+<p class="words"><b>In words:</b> a firm leaves size $n$ when it gains or loses a line. Firms arrive at size $n$ from size $n-1$ by gaining a line and from size $n+1$ by losing one. For $n=1$ the arrivals from below are the entrants, $z_e$.</p>
+</div>
+<p>Guess $\mu_n=C\,q^n/n$ with constants $C$ and $q$. In the first condition the factors $n$, $n-1$ and $n+1$ cancel against the $1/n$ of the guess. Dividing by $Cq^{n-1}$ leaves $q(z+x)=z+xq^2$, which holds for $q=z/x$. The second condition gives $C(z/x)x=z_e$, so $C=z_e/z$:</p>
+<div class="eq">
+$$\mu_n=\frac{z_e}{z}\,\frac{1}{n}\Big(\frac{z}{x}\Big)^{n}$$
+<p class="words"><b>In words:</b> the mass of firms falls with size a little faster than geometrically. It depends on the two innovation rates only through the ratio $z_e/z$, because $z/x=1/(1+z_e/z)$.</p>
+</div>
+<p>The third condition then holds by itself: $\sum_n n\mu_n=\dfrac{z_e}{z}\sum_{n\ge1}\Big(\dfrac zx\Big)^n=\dfrac{z_e}{z}\cdot\dfrac{z}{x-z}=1$, because $x-z=z_e$.</p>
+<p>The total mass of firms uses $\sum_{n\ge1}q^n/n=-\log(1-q)$ and $1-z/x=z_e/x$:</p>
+<div class="eq">
+$$M=\sum_{n\ge1}\mu_n=\frac{z_e}{z}\,\log\frac{x}{z_e}$$
+<p class="words"><b>In words:</b> $M$ is the number of firms per product line, and $1/M$ is the average number of lines per firm. The share of firms with $n$ lines is $\mu_n/M$. With the defaults there are $0.62$ firms per line, and $66\%$ of firms have one line.</p>
+</div>
+<div class="fig">
+  <div class="ctl">
+    <label for="sz-a">entry relative to incumbents, z_e / z <input type="range" id="sz-a" min="0.05" max="3" step="0.05" value="0.7"> <output id="sz-a-o" for="sz-a"></output></label>
+  </div>
+  <div class="plot tex2jax_ignore" id="sz-plot"></div>
+  <dl class="read tex2jax_ignore">
+    <div><dt>firms with one line</dt><dd id="sz-one"></dd></div>
+    <div><dt>firms with more than 10 lines</dt><dd id="sz-big"></dd></div>
+    <div><dt>lines per firm, on average</dt><dd id="sz-avg"></dd></div>
+  </dl>
+  <p class="cap">The share of firms with $n$ lines, $\mu_n/M$. The defaults have $z_e/z=0.7$. With little entry, incumbents keep their lines for longer and have more time to add to them, so there are more large firms.</p>
+</div>
+<p>All firms are the same when they enter, with one line. The differences in size come only from their different histories of gains and losses.</p>
+<p>In the code: <code>size_distribution</code>, <code>firm_mass</code> and <code>firm_shares</code> are the formulas; <code>stationary_sizes</code> solves the three conditions as a linear system; <code>simulate_economy</code> produces the distribution from simulated innovations.</p>
+
+<h3 id="f4"><span class="n">5.4</span>What the model explains, and what it leaves out</h3>
+<div class="tw">
+<table class="t">
+  <thead><tr><th>Pattern in firm data</th><th>Where it comes from in the model</th></tr></thead>
+  <tbody>
+    <tr><td>Most firms are small and a few are very large</td><td>Different histories of gains and losses (5.3)</td></tr>
+    <tr><td>Research spending relative to sales varies little with size</td><td>Research cost and its return are both proportional to $n$ (5.1)</td></tr>
+    <tr><td>Among established firms, average growth varies little with size</td><td>Gain and loss rates are both proportional to $n$ (5.2)</td></tr>
+    <tr><td>Small firms have more volatile growth</td><td>Large firms pool independent lines (5.2)</td></tr>
+    <tr><td>Exit is concentrated among small firms</td><td>A firm exits when it loses its last line (5.2)</td></tr>
+    <tr><td>Entry, exit and growth go together</td><td>Every innovation moves a line and raises its quality (4.2)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>What it leaves out follows from the assumptions of the model. Firms differ only in size: there are no firms that are better at research, and none with higher markups. A firm cannot improve its own lines. The upper tail of the size distribution is thinner than in the data, where the largest firms are far larger.</p>
+
+<!-- =================================================================== PART 6 -->
+<h2 id="code">Part 6. From this note to the code</h2>
+<p>Part B of the notebook <code>week10_lab.jl</code> follows this order. The package is <code>EC991Week10</code>.</p>
+<div class="tw">
+<table class="t">
+  <thead><tr><th>This note</th><th>Function</th><th>File</th></tr></thead>
+  <tbody>
+    <tr><td>1.3 profit share $\pi$</td><td><code>profit_share</code></td><td><code>klette_kortum.jl</code></td></tr>
+    <tr><td>3.3 incumbent's choice of $z$</td><td><code>incumbent_intensity</code></td><td><code>klette_kortum.jl</code></td></tr>
+    <tr><td>3.7 the balanced growth path</td><td><code>solve_bgp</code>, <code>bellman_residual</code></td><td><code>klette_kortum.jl</code></td></tr>
+    <tr><td>3.2 the Bellman equation without the guess</td><td><code>size_generator</code>, <code>solve_firm_value</code></td><td><code>firm_dynamics.jl</code></td></tr>
+    <tr><td>5.2 one firm: growth, volatility, exit</td><td><code>simulate_firms</code>, <code>expected_size</code>, <code>size_variance</code>, <code>exit_probability</code></td><td><code>firm_dynamics.jl</code></td></tr>
+    <tr><td>5.3 the size distribution</td><td><code>size_distribution</code>, <code>firm_mass</code>, <code>firm_shares</code>, <code>stationary_sizes</code></td><td><code>klette_kortum.jl</code>, <code>firm_dynamics.jl</code></td></tr>
+    <tr><td>2.4, 4.2, 5.3 all at once</td><td><code>simulate_economy</code>, <code>size_shares</code></td><td><code>economy.jl</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- =================================================================== SYMBOLS -->
+<h2 id="symbols">Symbols</h2>
+<div class="tw">
+<table class="t">
+  <thead><tr><th>Symbol</th><th>Meaning</th><th>First used</th></tr></thead>
+  <tbody>
+    <tr><td>$j$</td><td>A product line, $j\in[0,1]$</td><td>1.1</td></tr>
+    <tr><td>$n$</td><td>A firm's size: the number of lines it produces</td><td>1.1</td></tr>
+    <tr><td>$L$</td><td>Number of workers</td><td>1.1</td></tr>
+    <tr><td>$w$, $\omega$</td><td>Wage; wage relative to output, $\omega=w/Y$</td><td>1.1, 1.3</td></tr>
+    <tr><td>$Y$</td><td>Output of the final good, the numeraire</td><td>1.2</td></tr>
+    <tr><td>$y_j$, $p_j$</td><td>Quantity and price of line $j$</td><td>1.2</td></tr>
+    <tr><td>$A_j$</td><td>Productivity of the current producer of line $j$: units per worker</td><td>1.3</td></tr>
+    <tr><td>$\ell_j$</td><td>Production workers on line $j$; equal to $1/(\gamma\omega)$</td><td>1.3</td></tr>
+    <tr><td>$\gamma$</td><td>Quality step: each innovation multiplies $A_j$ by $\gamma\gt1$</td><td>1.3</td></tr>
+    <tr><td>$\Pi_j$, $\pi$</td><td>Profit on line $j$; profit as a share of sales, $\pi=1-1/\gamma$</td><td>1.3</td></tr>
+    <tr><td>$s$, $Z$</td><td>A firm's researchers; its innovation rate</td><td>2.1</td></tr>
+    <tr><td>$z$</td><td>An incumbent's innovation rate per line, $z=Z/n$</td><td>2.1</td></tr>
+    <tr><td>$\zeta$, $\eta$</td><td>Incumbents' research cost: $\zeta nz^\eta$ researchers for a rate $z$ on $n$ lines</td><td>2.1</td></tr>
+    <tr><td>$z_e$</td><td>Entry rate: new firms per line per year</td><td>2.3</td></tr>
+    <tr><td>$\psi$</td><td>Entry cost: researchers needed for one entrant</td><td>2.3</td></tr>
+    <tr><td>$x$</td><td>Rate of creative destruction, $x=z+z_e$: the rate at which the producer of a line is replaced</td><td>2.4</td></tr>
+    <tr><td>$\rho$, $r$</td><td>Discount rate; interest rate</td><td>3.1</td></tr>
+    <tr><td>$g$</td><td>Growth rate of output, $g=x\log\gamma$</td><td>3.1, 4.2</td></tr>
+    <tr><td>$V(n,t)$</td><td>Value of a firm with $n$ lines at date $t$</td><td>3.2</td></tr>
+    <tr><td>$v$</td><td>Value of one line relative to output: $V(n,t)=nvY_t$</td><td>3.2</td></tr>
+    <tr><td>$Q_t$</td><td>Average quality: $\log Q_t$ is the average of $\log A_{jt}$</td><td>4.1</td></tr>
+    <tr><td>$\mu_n$</td><td>Mass of firms with $n$ lines, per product line</td><td>5.3</td></tr>
+    <tr><td>$M$</td><td>Mass of all firms, per product line</td><td>5.3</td></tr>
+  </tbody>
+</table>
+</div>
+</main>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" async></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const width = id => Math.max(300, Math.round($(id).clientWidth || 700));
+  function rng(seed){ let a = seed >>> 0; return function(){ a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function seg(id, cb){ const el = $(id); el.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); cb(+b.dataset.v); }); }
+  function put(id, W, H, label, inner){ $(id).innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + '">' + inner + '</svg>'; }
+  function frame(o){
+    const W = o.W, H = o.H, m = o.m;
+    const sx = v => m.l + (v - o.x0) / (o.x1 - o.x0) * (W - m.l - m.r);
+    const sy = v => H - m.b - (v - o.y0) / (o.y1 - o.y0) * (H - m.t - m.b);
+    let s = '';
+    o.yt.forEach(t => { s += '<line class="grid" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + sy(t).toFixed(1) + '" y2="' + sy(t).toFixed(1) + '"/><text class="tick" x="' + (m.l - 8) + '" y="' + (sy(t) + 4).toFixed(1) + '" text-anchor="end">' + (o.yf ? o.yf(t) : t) + '</text>'; });
+    o.xt.forEach(t => { s += '<line class="axl" x1="' + sx(t).toFixed(1) + '" x2="' + sx(t).toFixed(1) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b + 5) + '"/><text class="tick" x="' + sx(t).toFixed(1) + '" y="' + (H - m.b + 18) + '" text-anchor="middle">' + (o.xf ? o.xf(t) : t) + '</text>'; });
+    s += '<line class="axl" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b) + '"/>';
+    if (o.xl) s += '<text class="lab" x="' + ((m.l + W - m.r) / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + o.xl + '</text>';
+    if (o.yl) s += '<text class="lab" x="' + (m.l - 30) + '" y="' + (m.t - 12) + '" text-anchor="start">' + o.yl + '</text>';
+    return { sx: sx, sy: sy, s: s };
+  }
+  const Z0 = 0.05, ZE0 = 0.035, X0 = Z0 + ZE0, G0 = 1.25;
+
+  /* ---------- creative destruction on fourteen lines ---------- */
+  const NL = 14, cd = { seed: 3 };
+  function cdStep(){
+    const r = cd.r, j = Math.floor(r() * NL), old = cd.lines[j].f;
+    let nw = 0, entrant = true;
+    if (r() < Z0 / X0){
+      const others = cd.lines.filter(l => l.f !== old);
+      if (others.length){ nw = others[Math.floor(r() * others.length)].f; entrant = false; }
+    }
+    if (entrant) nw = ++cd.nf;
+    const had = cd.lines.filter(l => l.f === nw).length;
+    cd.lines[j] = { k: cd.lines[j].k + 1, f: nw };
+    cd.count++;
+    cd.last = { j: j, old: old, nw: nw, entrant: entrant, had: had, left: cd.lines.filter(l => l.f === old).length };
+  }
+  function cdReset(){
+    cd.r = rng(cd.seed * 7919 + 1); cd.lines = []; cd.nf = NL; cd.count = 0;
+    for (let i = 0; i < NL; i++) cd.lines.push({ k: 0, f: i + 1 });
+    for (let i = 0; i < 40; i++) cdStep();
+    const ids = {}; let next = 0;                       /* renumber the firms 1, 2, 3, ... from the left */
+    cd.lines.forEach(l => { if (!ids[l.f]) ids[l.f] = ++next; });
+    const lo = Math.min.apply(null, cd.lines.map(l => l.k));
+    cd.lines = cd.lines.map(l => ({ k: l.k - lo, f: ids[l.f] }));
+    cd.nf = next; cd.count = 0; cd.last = null;
+  }
+  function drawCd(){
+    const W = width('cd-plot'), H = 250, m = { l: 14, r: 14, t: 16, b: 46 };
+    const top = Math.max(6, Math.max.apply(null, cd.lines.map(l => l.k)) + 2), cw = (W - m.l - m.r) / NL, bw = Math.min(40, cw - 8), u = (H - m.t - m.b) / top;
+    let s = '';
+    cd.lines.forEach((l, i) => {
+      const x = m.l + (i + 0.5) * cw - bw / 2, h = (l.k + 1) * u, hit = cd.last && cd.last.j === i, mine = cd.last && !hit && l.f === cd.last.nw;
+      s += '<rect class="' + (hit ? 'r-top' : mine ? 'r-fol' : 'r-old') + '" x="' + x.toFixed(1) + '" y="' + (H - m.b - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2"/>';
+      s += '<text class="' + (hit || mine ? 'lbl' : 'tick') + '" x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - m.b + 16) + '" text-anchor="middle">' + l.f + '</text>';
+    });
+    s += '<line class="axl" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b) + '"/><text class="lab" x="' + (W / 2) + '" y="' + (H - 8) + '" text-anchor="middle">product lines, labelled by the firm that produces them</text>';
+    put('cd-plot', W, H, 'Fourteen product lines as bars; the height is the quality of the line and the label is the firm that produces it', s);
+    const n = {}; cd.lines.forEach(l => { n[l.f] = (n[l.f] || 0) + 1; });
+    const firms = Object.keys(n).length, by = {}; Object.keys(n).forEach(f => { by[n[f]] = (by[n[f]] || 0) + 1; });
+    $('cd-count').textContent = cd.count; $('cd-firms').textContent = firms;
+    $('cd-sizes').textContent = 'Sizes: ' + Object.keys(by).map(Number).sort((a, b) => a - b).map(k => by[k] + (by[k] === 1 ? ' firm' : ' firms') + ' with ' + k + (k === 1 ? ' line' : ' lines')).join(', ') + '.';
+    const e = cd.last;
+    $('cd-status').textContent = !e ? 'Press "Next innovation".' :
+      (e.entrant ? 'A new firm, firm ' + e.nw + ', enters on line ' + (e.j + 1) : 'Firm ' + e.nw + ', which had ' + e.had + (e.had === 1 ? ' line' : ' lines') + ', innovates on line ' + (e.j + 1)) +
+      ' and takes it from firm ' + e.old + '. Firm ' + e.old + (e.left === 0 ? ' has no line left and exits.' : ' still has ' + e.left + (e.left === 1 ? ' line.' : ' lines.'));
+  }
+  $('cd-one').addEventListener('click', () => { cdStep(); drawCd(); });
+  $('cd-many').addEventListener('click', () => { for (let i = 0; i < 20; i++) cdStep(); drawCd(); });
+  $('cd-reset').addEventListener('click', () => { cd.seed++; cdReset(); drawCd(); });
+
+  /* ---------- balanced growth path ---------- */
+  function bgp(psi, zeta, gam, rho){
+    const L = 1, eta = 2, pi = 1 - 1 / gam, om = 1 / (L + rho * psi), v = psi * om, z = Math.pow(psi / (zeta * eta), 1 / (eta - 1));
+    const ze = pi / (psi * om) - z / eta - rho, x = z + ze;
+    return { om: om, v: v, z: z, ze: ze, x: x, g: x * Math.log(gam), entry: ze > 0, res: zeta * Math.pow(z, eta) + psi * ze, M: ze > 0 ? ze / z * Math.log(x / ze) : NaN };
+  }
+  function drawEq(){
+    const psi = +$('eq-psi').value, zeta = +$('eq-zeta').value, gam = +$('eq-gam').value, rho = +$('eq-rho').value / 100, e = bgp(psi, zeta, gam, rho);
+    $('eq-psi-o').textContent = psi.toFixed(2); $('eq-zeta-o').textContent = zeta.toFixed(0); $('eq-gam-o').textContent = gam.toFixed(2); $('eq-rho-o').textContent = (rho * 100).toFixed(1) + '%';
+    const X0p = 0.8, X1p = 3.4, Y1 = 0.3, W = width('eq-plot'), H = 320, m = { l: 44, r: 16, t: 30, b: 46 };
+    const f = frame({ W: W, H: H, m: m, x0: X0p, x1: X1p, y0: 0, y1: Y1, xt: [1, 1.5, 2, 2.5, 3], yt: [0, 0.1, 0.2, 0.3], xf: t => t.toFixed(1), yf: t => t.toFixed(1), xl: 'entry cost ψ', yl: 'innovations per line per year' });
+    let s = f.s + '<clipPath id="eq-clip"><rect x="' + m.l + '" y="' + m.t + '" width="' + (W - m.l - m.r) + '" height="' + (H - m.t - m.b) + '"/></clipPath>';
+    let dz = '', de = '', dx = '', thr = null, first = true;
+    for (let i = 0; i <= 260; i++){
+      const p = X0p + (X1p - X0p) * i / 260, b = bgp(p, zeta, gam, rho);
+      if (!b.entry){ thr = p; break; }
+      const c = first ? 'M' : 'L'; first = false;
+      dz += c + f.sx(p).toFixed(1) + ' ' + f.sy(b.z).toFixed(1); de += c + f.sx(p).toFixed(1) + ' ' + f.sy(b.ze).toFixed(1); dx += c + f.sx(p).toFixed(1) + ' ' + f.sy(b.x).toFixed(1);
+    }
+    if (thr !== null) s += '<rect class="shade" x="' + f.sx(thr).toFixed(1) + '" y="' + m.t + '" width="' + (W - m.r - f.sx(thr)).toFixed(1) + '" height="' + (H - m.t - m.b) + '"/>' + (f.sx(thr) < W - m.r - 70 ? '<text class="lbl" x="' + (f.sx(thr) + 10).toFixed(1) + '" y="' + (m.t + 18) + '">no entry</text>' : '');
+    s += '<g clip-path="url(#eq-clip)"><path class="ln f" d="' + dx + '"/><path class="ln k" d="' + de + '"/><path class="ln nw" d="' + dz + '"/></g>';
+    if (e.entry){
+      const px = f.sx(psi);
+      s += '<line class="drop" x1="' + px.toFixed(1) + '" x2="' + px.toFixed(1) + '" y1="' + f.sy(Math.min(Y1, e.x)).toFixed(1) + '" y2="' + (H - m.b) + '"/>';
+      if (e.x <= Y1) s += '<circle class="pt" r="5" cx="' + px.toFixed(1) + '" cy="' + f.sy(e.x).toFixed(1) + '"/>';
+      if (e.ze <= Y1) s += '<circle class="pt k" r="4.5" cx="' + px.toFixed(1) + '" cy="' + f.sy(e.ze).toFixed(1) + '"/>';
+      s += '<circle class="pt nw" r="4.5" cx="' + px.toFixed(1) + '" cy="' + f.sy(e.z).toFixed(1) + '"/>';
+    }
+    put('eq-plot', W, H, 'Innovation rates of incumbents and entrants, and their sum, against the entry cost', s);
+    const out = (id, t) => { $(id).textContent = e.entry ? t : 'no entry'; };
+    out('r-om', e.om.toFixed(4)); out('r-v', e.v.toFixed(4)); out('r-z', e.z.toFixed(4)); out('r-ze', e.ze.toFixed(4)); out('r-x', e.x.toFixed(4));
+    out('r-g', (100 * e.g).toFixed(2) + '% per year'); out('r-res', (100 * e.res).toFixed(1) + '% of workers'); out('r-M', e.entry ? e.M.toFixed(3) : '');
+    $('r-status').textContent = (thr === null ? 'Firms enter at every entry cost shown.' : 'Firms enter only if ψ is below ' + thr.toFixed(2) + '.') + ' Here ψ = ' + psi.toFixed(2) + ': ' + (e.entry ? 'there is entry.' : 'nobody enters, and the formulas of 3.7 do not apply.');
+  }
+  ['eq-psi', 'eq-zeta', 'eq-gam', 'eq-rho'].forEach(id => $(id).addEventListener('input', drawEq));
+
+  /* ---------- many lines make a straight line ---------- */
+  const gr = { J: 1, seed: 12 };
+  function drawGrow(){
+    const J = gr.J, TT = 100, step = Math.log(G0), r = rng(gr.seed * 104729 + J), ev = [];
+    let t = 0; for (;;){ t += -Math.log(1 - r()) / (J * X0); if (t > TT) break; ev.push(t); }
+    const W = width('gr-plot'), H = 300, m = { l: 40, r: 16, t: 30, b: 44 }, Y1 = 4;
+    const f = frame({ W: W, H: H, m: m, x0: 0, x1: TT, y0: 0, y1: Y1, xt: [0, 20, 40, 60, 80, 100], yt: [0, 1, 2, 3, 4], xl: 'years', yl: 'log quality, relative to date 0' });
+    let s = f.s + '<clipPath id="gr-clip"><rect x="' + m.l + '" y="' + m.t + '" width="' + (W - m.l - m.r) + '" height="' + (H - m.t - m.b + 2) + '"/></clipPath><g clip-path="url(#gr-clip)">';
+    let d = 'M' + f.sx(0).toFixed(1) + ' ' + f.sy(0).toFixed(1);
+    if (ev.length <= 400){ ev.forEach((a, i) => { d += 'H' + f.sx(a).toFixed(1) + 'V' + f.sy((i + 1) * step / J).toFixed(1); }); d += 'H' + f.sx(TT).toFixed(1); }
+    else { let i = 0; for (let k = 1; k <= 300; k++){ const tk = TT * k / 300; while (i < ev.length && ev[i] <= tk) i++; d += 'L' + f.sx(tk).toFixed(1) + ' ' + f.sy(i * step / J).toFixed(1); } }
+    s += '<path class="ln dash" d="M' + f.sx(0).toFixed(1) + ' ' + f.sy(0).toFixed(1) + 'L' + f.sx(TT).toFixed(1) + ' ' + f.sy(X0 * step * TT).toFixed(1) + '"/><path class="ln nw" d="' + d + '"/></g>';
+    put('gr-plot', W, H, 'Average log quality of J simulated product lines over one hundred years, against the straight line g times t', s);
+  }
+  seg('gr-j', v => { gr.J = v; drawGrow(); });
+  $('gr-new').addEventListener('click', () => { gr.seed++; drawGrow(); });
+
+  /* ---------- firms one by one ---------- */
+  const fm = { n0: 1, seed: 4 };
+  function drawFirms(){
+    const n0 = fm.n0, TT = 30, G = 120, NF = 2000, r = rng(fm.seed * 15485863 + n0), sum = new Array(G + 1).fill(0), shown = [];
+    let gone = 0;
+    for (let i = 0; i < NF; i++){
+      let t = 0, n = n0, k = 0; const ev = [[0, n0]];
+      while (n > 0){
+        t += -Math.log(1 - r()) / (n * (Z0 + X0));
+        const stop = Math.min(G, Math.floor(Math.min(t, TT) / TT * G));
+        for (; k <= stop && k * TT / G < t; k++) sum[k] += n;
+        if (t > TT) break;
+        n += r() < Z0 / (Z0 + X0) ? 1 : -1; ev.push([t, n]);
+      }
+      if (n === 0) gone++;
+      if (i < 30) shown.push(ev);
+    }
+    const Y1 = n0 === 1 ? 6 : n0 === 5 ? 3 : 2, yt = n0 === 1 ? [0, 1, 2, 3, 4, 5, 6] : n0 === 5 ? [0, 1, 2, 3] : [0, 0.5, 1, 1.5, 2];
+    const W = width('fm-plot'), H = 310, m = { l: 40, r: 16, t: 30, b: 44 };
+    const f = frame({ W: W, H: H, m: m, x0: 0, x1: TT, y0: 0, y1: Y1, xt: [0, 5, 10, 15, 20, 25, 30], yt: yt, xl: 'years', yl: 'lines, relative to the start' });
+    let s = f.s + '<clipPath id="fm-clip"><rect x="' + m.l + '" y="' + m.t + '" width="' + (W - m.l - m.r) + '" height="' + (H - m.t - m.b + 2) + '"/></clipPath><g clip-path="url(#fm-clip)">';
+    shown.forEach(ev => { let d = 'M' + f.sx(0).toFixed(1) + ' ' + f.sy(1).toFixed(1); for (let i = 1; i < ev.length; i++) d += 'H' + f.sx(ev[i][0]).toFixed(1) + 'V' + f.sy(ev[i][1] / n0).toFixed(1); if (ev[ev.length - 1][1] > 0) d += 'H' + f.sx(TT).toFixed(1); s += '<path class="ln thin" d="' + d + '"/>'; });
+    let dm = '', df = '';
+    for (let k = 0; k <= G; k++){ const tk = k * TT / G; dm += (k ? 'L' : 'M') + f.sx(tk).toFixed(1) + ' ' + f.sy(sum[k] / NF / n0).toFixed(1); df += (k ? 'L' : 'M') + f.sx(tk).toFixed(1) + ' ' + f.sy(Math.exp((Z0 - X0) * tk)).toFixed(1); }
+    s += '<path class="ln nw" d="' + dm + '"/><path class="ln dash" d="' + df + '"/></g>';
+    put('fm-plot', W, H, 'Simulated paths of firm size relative to the starting size over thirty years, with their average', s);
+    const a = X0 - Z0, ex = Math.exp(-a * TT), e1 = Math.exp(-a);
+    $('fm-exit').textContent = (100 * gone / NF).toFixed(1) + '%';
+    $('fm-exit-f').textContent = (100 * Math.pow(X0 * (1 - ex) / (X0 - Z0 * ex), n0)).toFixed(1) + '%';
+    $('fm-sd').textContent = Math.sqrt((Z0 + X0) / a * e1 * (1 - e1) / n0).toFixed(3);
+  }
+  seg('fm-n', v => { fm.n0 = v; drawFirms(); });
+  $('fm-new').addEventListener('click', () => { fm.seed++; drawFirms(); });
+
+  /* ---------- size distribution ---------- */
+  function drawSizes(){
+    const a = +$('sz-a').value, q = 1 / (1 + a), M = a * Math.log((1 + a) / a), N = 12, sh = [];
+    $('sz-a-o').textContent = a.toFixed(2);
+    let cum10 = 0; for (let n = 1; n <= N; n++){ sh[n] = a * Math.pow(q, n) / n / M; } for (let n = 1; n <= 10; n++) cum10 += a * Math.pow(q, n) / n / M;
+    const W = width('sz-plot'), H = 280, m = { l: 40, r: 16, t: 30, b: 44 };
+    const f = frame({ W: W, H: H, m: m, x0: 0.3, x1: N + 0.7, y0: 0, y1: 1, xt: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], yt: [0, 0.25, 0.5, 0.75, 1], yf: t => t.toFixed(2), xl: 'number of product lines n', yl: 'share of firms' });
+    let s = f.s; const bw = (f.sx(2) - f.sx(1)) * 0.66;
+    for (let n = 1; n <= N; n++){ const y = f.sy(sh[n]); s += '<rect class="bar" x="' + (f.sx(n) - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, H - m.b - y).toFixed(1) + '"/>'; }
+    put('sz-plot', W, H, 'Share of firms with one to twelve product lines', s);
+    $('sz-one').textContent = (100 * sh[1]).toFixed(1) + '%'; $('sz-big').textContent = (100 * Math.max(0, 1 - cum10)).toFixed(2) + '%'; $('sz-avg').textContent = (1 / M).toFixed(2);
+  }
+  $('sz-a').addEventListener('input', drawSizes);
+
+  function drawAll(){ drawCd(); drawEq(); drawGrow(); drawFirms(); drawSizes(); }
+  cdReset(); drawAll();
+  let rt = null, lastW = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(drawAll, 120); });
+})();
+</script>
+</body>
+</html>
