@@ -1,0 +1,761 @@
+<title>Growth through Creative Destruction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, 68ch, numbered parts; same house style as the week 1 setup guide. */
+:root {
+  --bg: #fbf9f7;
+  --surface: #f3efeb;
+  --surface-2: #e9e3dd;
+  --fg: #1f1a18;
+  --fg-muted: #6b625d;
+  --rule: #d9d0c9;
+  --accent: #cc092f;        /* vermell, the course colour */
+  --accent-ink: #ffffff;
+  --link: #0000b2;
+  --code-bg: #f0ebe6;
+  --ok: #1f7a3a;
+  --ok-bg: #e3f2e7;
+  --warn: #8a5a00;
+  --warn-bg: #fbefd4;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Public Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171412; --surface: #211d1a; --surface-2: #2b2522; --fg: #ece6e0; --fg-muted: #a69c94;
+    --rule: #3a322d; --accent: #ff4d6d; --accent-ink: #1a0b0f; --link: #8f9bff; --code-bg: #1f1b18;
+    --ok: #7fd49a; --ok-bg: #1b3022; --warn: #f2c56b; --warn-bg: #352a12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171412; --surface: #211d1a; --surface-2: #2b2522; --fg: #ece6e0; --fg-muted: #a69c94;
+  --rule: #3a322d; --accent: #ff4d6d; --accent-ink: #1a0b0f; --link: #8f9bff; --code-bg: #1f1b18;
+  --ok: #7fd49a; --ok-bg: #1b3022; --warn: #f2c56b; --warn-bg: #352a12; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16.5px; line-height: 1.6; margin: 0; }
+.wrap { max-width: 72ch; margin: 0 auto; padding-block: 2.5rem 5rem; padding-inline: 20px; }
+header.masthead { border-bottom: 2px solid var(--accent); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+.eyebrow { font-family: var(--body); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--accent); font-weight: 600; margin: 0 0 .5rem; }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 .75rem; text-wrap: balance; letter-spacing: -.01em; }
+.lede { font-size: 1.1rem; color: var(--fg-muted); margin: 0; max-width: 60ch; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; font-size: .9rem; color: var(--fg-muted); }
+.meta b { color: var(--fg); font-weight: 600; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 1.85rem; line-height: 1.15; margin: 3rem 0 .75rem; text-wrap: balance; display: flex; gap: .75rem; align-items: baseline; }
+h2 .num { font-family: var(--body); font-size: .8rem; font-weight: 600; color: var(--accent); letter-spacing: .08em; flex: none; }
+h3 { font-family: var(--body); font-weight: 600; font-size: 1.05rem; margin: 2rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+ul, ol { padding-left: 1.4rem; margin: 0 0 1rem; }
+li { margin-bottom: .35rem; }
+li > ul { margin-top: .35rem; }
+code { font-family: var(--mono); font-size: .86em; background: var(--code-bg); padding: .1em .35em; border-radius: 3px; }
+pre { position: relative; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: .85rem 1rem; overflow-x: auto; margin: 0 0 1rem; font-size: .85rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre .c { color: var(--fg-muted); }
+pre .copy { position: absolute; top: .4rem; right: .4rem; font: 600 .7rem var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--fg-muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2rem .5rem; cursor: pointer; }
+pre .copy:hover { color: var(--fg); }
+kbd { font-family: var(--mono); font-size: .8em; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: .05em .4em; background: var(--surface); }
+.toc { background: var(--surface); border-radius: 6px; padding: 1.1rem 1.25rem; margin: 1.5rem 0 0; }
+.toc h3 { margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--fg-muted); }
+.toc ol { margin: 0; columns: 2; column-gap: 2rem; font-size: .95rem; }
+.toc li { break-inside: avoid; }
+@media (max-width: 560px) { .toc ol { columns: 1; } }
+.callout { border-left: 3px solid var(--accent); background: var(--surface); padding: .9rem 1.1rem; margin: 0 0 1.25rem; border-radius: 0 6px 6px 0; }
+.callout.ok { border-color: var(--ok); background: var(--ok-bg); }
+.callout.warn { border-color: var(--warn); background: var(--warn-bg); }
+.callout p:last-child { margin: 0; }
+.callout .tag { display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .3rem; color: var(--fg-muted); }
+.callout.ok .tag { color: var(--ok); }
+.callout.warn .tag { color: var(--warn); }
+/* OS tabs */
+.os { border: 1px solid var(--rule); border-radius: 6px; margin: 0 0 1.25rem; overflow: hidden; }
+.os-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.os-tabs button { flex: 1; font: 600 .85rem var(--body); padding: .55rem .5rem; background: none; border: 0; color: var(--fg-muted); cursor: pointer; border-bottom: 2px solid transparent; }
+.os-tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.os-pane { display: none; padding: 1rem 1rem .25rem; }
+.os-pane.active { display: block; }
+.os-pane pre { margin-bottom: .85rem; }
+/* tables */
+.tbl { overflow-x: auto; margin: 0 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--fg-muted); font-weight: 600; }
+td code { white-space: nowrap; }
+/* checklist */
+.check { list-style: none; padding: 0; }
+.check li { display: flex; gap: .7rem; align-items: flex-start; padding: .45rem 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.check input { margin-top: .35rem; accent-color: var(--accent); width: 1rem; height: 1rem; flex: none; }
+.check label { cursor: pointer; }
+.progress { font-size: .85rem; color: var(--fg-muted); margin-top: .5rem; }
+.plan td:first-child { font-family: var(--mono); font-size: .85rem; white-space: nowrap; }
+.compare td:first-child { font-weight: 500; white-space: nowrap; }
+.compare code { white-space: pre; }
+figure { margin: 1.25rem 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 6px; }
+figcaption { font-size: .85rem; color: var(--fg-muted); margin-top: .45rem; }
+.diagram { background: var(--surface); border-radius: 6px; padding: .75rem .75rem .25rem; margin: 1.25rem 0; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram text { fill: var(--fg); font-family: var(--body); font-size: 13px; }
+.diagram .mono { font-family: var(--mono); font-size: 12.5px; }
+.diagram .muted { fill: var(--fg-muted); font-size: 12px; }
+.diagram .small { font-size: 11.5px; }
+.diagram .box { fill: var(--bg); stroke: var(--rule); stroke-width: 1.2; }
+.diagram .accbox { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+.diagram .arrow { stroke: var(--fg-muted); stroke-width: 1.4; fill: none; marker-end: url(#arr); }
+.diagram .accarrow { stroke: var(--accent); stroke-width: 1.6; fill: none; marker-end: url(#arracc); }
+.diagram .arrhead { fill: var(--fg-muted); }
+.diagram .arrheadacc { fill: var(--accent); }
+.diagram .acctext { fill: var(--accent); font-weight: 600; }
+.term { background: #1b1816; color: #e8e2dc; border-radius: 6px; padding: .85rem 1rem; font-family: var(--mono); font-size: .82rem; line-height: 1.5; overflow-x: auto; margin: 0 0 1rem; white-space: pre; }
+.term .ok { color: #7fd49a; } .term .dim { color: #9c928a; }
+footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); font-size: .88rem; color: var(--fg-muted); }
+.small { font-size: .9rem; color: var(--fg-muted); }
+@media (prefers-reduced-motion: no-preference) { .os-pane.active { animation: fade .15s ease; } }
+@keyframes fade { from { opacity: .4 } to { opacity: 1 } }
+mjx-container { color: var(--fg); }
+.tbl mjx-container { font-size: 95%; }
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">EC991 Topics in Macroeconomics · Week 10 Lab</p>
+  <h1>Growth through Creative Destruction</h1>
+  <p class="lede">Part A is the lecture's economy with one product line: research employment from occupational choice, innovations drawn as Poisson arrivals, and every formula of the lecture checked against simulated histories. Part B gives firms many product lines, as in Klette and Kortum (2004): the same arrivals now move lines between firms, and the code simulates a whole economy of them.</p>
+  <div class="meta">
+    <span><b>Lecturer</b> Aseem Patel</span>
+    <span><b>Term</b> Autumn 2026</span>
+    <span><b>Assumes</b> the week 9 code guide</span>
+    <span><b>Code</b> <code>week10/lab/EC991Week10</code></span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#pull">Pull the week 10 code</a></li>
+      <li><a href="#idea">What this week adds</a></li>
+      <li><a href="#folders">The folders</a></li>
+      <li><a href="#prices">aghion_howitt.jl: prices, wages and profits</a></li>
+      <li><a href="#arrivals">innovations.jl: the date of the next innovation</a></li>
+      <li><a href="#value">innovations.jl: the value of an innovation</a></li>
+      <li><a href="#research">aghion_howitt.jl: who does research</a></li>
+      <li><a href="#growth">Growth comes in steps</a></li>
+      <li><a href="#planner">aghion_howitt.jl: the planner</a></li>
+      <li><a href="#kk">klette_kortum.jl: many product lines</a></li>
+      <li><a href="#bgp">klette_kortum.jl: the balanced growth path</a></li>
+      <li><a href="#grid">firm_dynamics.jl: the matrix A</a></li>
+      <li><a href="#firms">firm_dynamics.jl: firms one by one</a></li>
+      <li><a href="#sizes">The firm-size distribution</a></li>
+      <li><a href="#economy">economy.jl: an economy of product lines</a></li>
+      <li><a href="#entry">The cost of entry</a></li>
+      <li><a href="#run">Run it: scripts, the REPL, tests</a></li>
+      <li><a href="#checklist">Checklist and common problems</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- ================= 1 ================= -->
+<h2 id="pull"><span class="num">PART 1</span>Pull the week 10 code</h2>
+
+<p>In VS Code, open your <code>EC991</code> folder and choose <b>Pull</b> in the Source Control pane, or from a terminal:</p>
+<pre><code>cd EC991          <span class="c"># wherever you cloned it in week 1</span>
+git pull</code></pre>
+<p>A new folder appears:</p>
+<pre><code>EC991/
+└── week10/
+    └── lab/
+        ├── week10_code_guide.html              <span class="c"># this page</span>
+        ├── week10_lab.jl                       <span class="c"># the Pluto notebook</span>
+        └── EC991Week10/                        <span class="c"># the package: all the code</span>
+            ├── Project.toml, Manifest.toml, README.md
+            ├── src/
+            ├── run/
+            └── test/</code></pre>
+<p>Then copy the whole <code>lab</code> folder into your own repository and commit it.</p>
+<div class="os" data-os>
+  <div class="os-tabs" role="tablist">
+    <button role="tab" data-os="mac" aria-selected="true">macOS / Linux</button>
+    <button role="tab" data-os="win" aria-selected="false">Windows (PowerShell)</button>
+  </div>
+  <div class="os-pane active" data-pane="mac">
+<pre><code>cp -R EC991/week10/lab ec991-work/week10</code></pre>
+  </div>
+  <div class="os-pane" data-pane="win">
+<pre><code>Copy-Item -Recurse EC991\week10\lab ec991-work\week10</code></pre>
+  </div>
+</div>
+<div class="callout ok"><span class="tag">You know it worked when</span><p>the folder <code>ec991-work/week10/EC991Week10</code> exists and <code>git log --oneline -1</code> in <code>ec991-work</code> shows your commit.</p></div>
+
+<!-- ================= 2 ================= -->
+<h2 id="idea"><span class="num">PART 2</span>What this week adds</h2>
+
+<p>Week 9 simulated a Poisson process one short period $\Delta t$ at a time. This week an innovation is a Poisson arrival, and we draw the date of the next one exactly. That lets us simulate a growing economy one innovation at a time.</p>
+<ul>
+<li><strong>Part A: one product line.</strong> The lecture's economy (Aghion and Howitt 1992). Individuals choose between manufacturing and research, and research employment $z^*$ makes them indifferent (slides 27 to 31). Each innovation replaces the incumbent and raises output by the factor $\gamma$. The code solves for $z^*$ and then checks the lecture's formulas against simulated histories: the value of an innovation, the two growth rates and the planner's welfare.</li>
+<li><strong>Part B: many product lines.</strong> The lecture ends where Klette and Kortum (2004) begin (slides 41 and 44): a firm owns several product lines, gains one when it innovates and loses one when a rival does. The code solves the balanced growth path, follows firms one by one, and simulates an economy of 50,000 product lines. Growth, entry, exit and the firm-size distribution all come out of the same list of innovations. This model is not in the lecture slides.</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th></th><th>The object</th><th>The check</th></tr></thead>
+<tbody>
+<tr><td>Part A: research</td><td><code>research_employment</code>, <code>solve_research</code>: $\mathcal{R}(z) = 1$</td><td>$z^* = 20$ by the formula and by bisection</td></tr>
+<tr><td>Part A: arrivals</td><td><code>waiting_time</code>: $T = -\log U / (\lambda z)$</td><td>mean $1/(\lambda z) = 50$ years; $\Pr(T \gt s) = e^{-\lambda z s}$</td></tr>
+<tr><td>Part A: value</td><td><code>discounted_profits</code>: profits discounted up to $T$</td><td>average $\pi/(\rho + \lambda z)$</td></tr>
+<tr><td>Part A: growth</td><td><code>innovation_counts</code>: $N_t$ on many histories</td><td>$\lambda z \log\gamma$ in logs, $\lambda z(\gamma - 1)$ in levels</td></tr>
+<tr><td>Part B: equilibrium</td><td><code>solve_bgp</code>: $\omega$, $v$, $z$, $z_e$</td><td>the Bellman equation holds and the labour market clears</td></tr>
+<tr><td>Part B: firms</td><td><code>simulate_firms</code>: gain at rate $nz$, lose at rate $nx$</td><td>mean growth the same at every size; variance $\propto 1/n$</td></tr>
+<tr><td>Part B: economy</td><td><code>simulate_economy</code>: $J$ lines, one innovation at a time</td><td>growth $x\log\gamma$; the size distribution $\mu_n$</td></tr>
+</tbody>
+</table></div>
+<p>One call each:</p>
+<pre><code>m = AghionHowitt()                                <span class="c"># Part A</span>
+research_employment(m)
+N = innovation_counts(m.λ * 20, 100.0)
+k = KletteKortum()                                <span class="c"># Part B</span>
+b = solve_bgp(k)
+S = simulate_firms(b.z, b.x; n0 = 1, T = 50)
+e = simulate_economy(k, b; J = 50_000, T = 300)</code></pre>
+
+<!-- ================= 3 ================= -->
+<h2 id="folders"><span class="num">PART 3</span>The folders</h2>
+
+<p>Slide numbers are the numbers printed on the week 10 lecture slides.</p>
+<div class="tbl"><table>
+<thead><tr><th>File</th><th>What it holds</th><th>Slides</th></tr></thead>
+<tbody>
+<tr><td colspan="3"><b>Part A: one product line</b></td></tr>
+<tr><td><code>aghion_howitt.jl</code></td><td><code>AghionHowitt</code>, <code>monopoly_price</code>, <code>limit_price</code>, <code>markup</code>, <code>is_drastic</code>, <code>static_equilibrium</code>, <code>innovation_value</code>, <code>profit_ratio</code>, <code>research_return</code>, <code>research_employment</code>, <code>solve_research</code>, <code>growth_rate</code>, <code>expected_output_growth</code>, <code>welfare</code>, <code>planner_research</code></td><td>13–52</td></tr>
+<tr><td><code>innovations.jl</code></td><td><code>waiting_time</code>, <code>innovation_dates</code>, <code>innovation_counts</code>, <code>count_by</code>, <code>discounted_profits</code>, <code>discounted_consumption</code></td><td>7–9, 25–26, 37–39, 44–47</td></tr>
+<tr><td colspan="3"><b>Part B: many product lines</b></td></tr>
+<tr><td><code>klette_kortum.jl</code></td><td><code>KletteKortum</code>, <code>profit_share</code>, <code>incumbent_intensity</code>, <code>solve_bgp</code>, <code>bellman_residual</code>, <code>size_distribution</code>, <code>firm_mass</code>, <code>firm_shares</code></td><td>53</td></tr>
+<tr><td><code>firm_dynamics.jl</code></td><td><code>size_generator</code>, <code>solve_firm_value</code>, <code>stationary_sizes</code>, <code>simulate_firms</code>, <code>expected_size</code>, <code>size_variance</code>, <code>exit_probability</code></td><td></td></tr>
+<tr><td><code>economy.jl</code></td><td><code>simulate_economy</code>, <code>size_shares</code></td><td></td></tr>
+</tbody>
+</table></div>
+<p>Nothing in <code>src/</code> plots, prints or times. In <code>run/</code>, <code>aghion_howitt.jl</code> and <code>klette_kortum.jl</code> print the tables on this page, <code>plotting.jl</code> holds the plotting helpers, and <code>make_figures.jl</code> draws the figures below.</p>
+
+<!-- ================= 4 ================= -->
+<h2 id="prices"><span class="num">PART 4</span>aghion_howitt.jl: prices, wages and profits</h2>
+
+<p>The economy has five parameters, with time in years. The defaults are the lecture's example (slide 31):</p>
+<pre><code>Base.@kwdef struct AghionHowitt
+    L::Float64 = 100.0
+    α::Float64 = 0.6
+    γ::Float64 = 1.5
+    λ::Float64 = 0.001
+    ρ::Float64 = 0.06
+end</code></pre>
+<p>The buyer of engines pays its marginal product, $p = \alpha A y^{\alpha - 1}$ (slide 12). The incumbent would like to charge the monopoly price $w/\alpha$ (slide 15). The previous supplier can still sell the old engine at cost, which caps the price at the limit price $\gamma^{1/\alpha} w$ (slides 17 and 18). The price charged is the lower of the two (slide 19):</p>
+$$p = \min\Big\{ \frac{w}{\alpha},\; \gamma^{1/\alpha} w \Big\}, \qquad \text{markup} = \min\Big\{ \frac{1}{\alpha},\; \gamma^{1/\alpha} \Big\} .$$
+<pre><code>monopoly_price(m::AghionHowitt, w) = w / m.α
+limit_price(m::AghionHowitt, w) = m.γ^(1 / m.α) * w
+markup(m::AghionHowitt) = min(1 / m.α, m.γ^(1 / m.α))
+is_drastic(m::AghionHowitt) = m.γ &gt;= m.α^(-m.α)</code></pre>
+<p>The lecture assumes drastic innovations, $\gamma \ge \alpha^{-\alpha}$, and so do the defaults. The code keeps the general markup, so a non-drastic economy also runs. With $w = 100$, <code>run/aghion_howitt.jl</code> prints:</p>
+<div class="tbl"><table>
+<thead><tr><th>$\alpha$</th><th>$\gamma$</th><th>Monopoly price</th><th>Limit price</th><th>Price charged</th><th></th></tr></thead>
+<tbody>
+<tr><td>0.5</td><td>1.1</td><td>200.0</td><td>121.0</td><td>121.0</td><td>non-drastic</td></tr>
+<tr><td>0.5</td><td>1.5</td><td>200.0</td><td>225.0</td><td>200.0</td><td>drastic</td></tr>
+<tr><td>0.6</td><td>1.5</td><td>166.7</td><td>196.6</td><td>166.7</td><td>drastic</td></tr>
+</tbody>
+</table></div>
+<p>Given the quality $A$ and manufacturing employment $y$, the wage is the price over the markup and the profit is the margin times the $y$ engines (slides 20 and 21):</p>
+<pre><code>function static_equilibrium(m::AghionHowitt, A, y)
+    p = m.α * A * y^(m.α - 1)
+    w = p / markup(m)
+    return (; p, w, π = (p - w) * y, Y = A * y^m.α)
+end</code></pre>
+<p>One innovation later, <code>static_equilibrium(m, m.γ, 80.0)</code> has a wage and a profit that are both $\gamma$ times those of <code>static_equilibrium(m, 1.0, 80.0)</code>. The profit stays at $(1 - \alpha)/\alpha = 2/3$ of the wage bill.</p>
+
+<!-- ================= 5 ================= -->
+<h2 id="arrivals"><span class="num">PART 5</span>innovations.jl: the date of the next innovation</h2>
+
+<p>With $z$ researchers, new designs arrive at rate $\lambda z$ (slide 7). Week 9 simulated such a process with a short period: an arrival with probability $\lambda z \Delta t$ in each period. There is an exact way. The time $T$ until the next innovation has the survival probability of slide 23,</p>
+$$\Pr(T \gt s) = e^{-\lambda z s} .$$
+<p>Evaluated at the random date $T$, the right side is a uniform number between 0 and 1. So draw a uniform $U$ and solve $U = e^{-\lambda z T}$ for $T$:</p>
+$$T = -\frac{\log U}{\lambda z} .$$
+<pre><code>waiting_time(rate, rng) = -log(rand(rng)) / rate</code></pre>
+<p>The dates of all innovations on one history are a running sum of waiting times. No $\Delta t$ is needed and the dates are exact:</p>
+<pre><code>innovation_dates(rate, T; seed = 1) = innovation_dates(rate, T, Xoshiro(seed))
+function innovation_dates(rate, T, rng)
+    dates = Float64[]
+    t = waiting_time(rate, rng)
+    while t &lt;= T
+        push!(dates, t)
+        t += waiting_time(rate, rng)
+    end
+    return dates
+end</code></pre><pre><code>function innovation_counts(rate, T; paths = 10_000, seed = 1)
+    rng = Xoshiro(seed)
+    return [length(innovation_dates(rate, T, rng)) for _ in 1:paths]
+end</code></pre>
+<figure><img src="week10_code_guide_waiting.png" alt="Two panels. Left, a histogram of 20,000 simulated waiting times between 0 and 200 years, falling from about 0.02 at zero, with the exponential density drawn on top of it. Right, the share of incumbents still in business after s years, falling from 1 to about 0.02 at 200 years, on top of the curve exp(-0.02 s)."><figcaption>Waiting times at rate $\lambda z^* = 0.02$ per year. Left, simulated draws against the density $\lambda z\, e^{-\lambda z s}$. Right, the share still the incumbent after $s$ years against $e^{-\lambda z s}$ (slide 23).</figcaption></figure>
+<p>Across 100,000 draws the mean is 50.0 years, which is $1/(\lambda z^*)$ (slide 33). The share still in business after 10, 50 and 100 years is 0.819, 0.367 and 0.134; the formula gives 0.819, 0.368 and 0.135.</p>
+
+<!-- ================= 6 ================= -->
+<h2 id="value"><span class="num">PART 6</span>innovations.jl: the value of an innovation</h2>
+
+<p>A blueprint pays $\pi$ per year until the next innovation. Slide 24 discounts the profits and weights them by the survival probability:</p>
+$$V = \int_0^\infty e^{-\rho s}\, e^{-\lambda z s}\, \pi\, ds = \frac{\pi}{\rho + \lambda z} .$$
+<pre><code>innovation_value(π, ρ, hazard) = π / (ρ + hazard)</code></pre>
+<p>The simulation takes the same expectation one history at a time. Draw the date $T$ at which the incumbent is displaced, and add up the discounted profits earned until then, $\pi (1 - e^{-\rho T})/\rho$:</p>
+<pre><code>function discounted_profits(π, ρ, hazard; draws = 100_000, seed = 1)
+    rng = Xoshiro(seed)
+    return [π * (1 - exp(-ρ * waiting_time(hazard, rng))) / ρ for _ in 1:draws]
+end</code></pre>
+<p>With the numbers of slide 26, profits of 100, $\rho = 0.05$ and a displacement rate of 0.10, the average of 100,000 histories is 666.8 with a standard error of 1.5. The formula gives $100/0.15 = 666.7$. A firm that is never displaced would be worth $100/0.05 = 2{,}000$.</p>
+
+<!-- ================= 7 ================= -->
+<h2 id="research"><span class="num">PART 7</span>aghion_howitt.jl: who does research</h2>
+
+<p>An individual is indifferent between the two occupations when $w_k = \lambda V_{k+1}$ (slide 27). The next incumbent's profit is $\pi_{k+1} = \varphi\, w_k (L - z)$, with $\varphi = \frac{1-\alpha}{\alpha}\gamma$ for a drastic innovation (slide 29). So the return to research relative to the wage is (slide 30)</p>
+$$\mathcal{R}(z) = \frac{\lambda V_{k+1}}{w_k} = \frac{\lambda \varphi (L - z)}{\rho + \lambda z} .$$
+<pre><code>profit_ratio(m::AghionHowitt) = (markup(m) - 1) * m.γ
+research_return(m::AghionHowitt, z) = m.λ * profit_ratio(m) * (m.L - z) / (m.ρ + m.λ * z)</code></pre>
+<p>Setting $\mathcal{R}(z) = 1$ gives the formula of slide 29. <code>solve_research</code> finds the same number by bisection, which needs only that $\mathcal{R}$ falls with $z$ (slide 30):</p>
+<pre><code>research_employment(m::AghionHowitt) = max(0.0, (profit_ratio(m) * m.L - m.ρ / m.λ) / (1 + profit_ratio(m)))</code></pre><pre><code>function solve_research(m::AghionHowitt; tol = 1e-10, maxiter = 200)
+    history = Tuple{Float64,Float64}[]
+    research_return(m, 0.0) &lt;= 1 &amp;&amp; return 0.0, history
+    lo, hi = 0.0, m.L
+    z = (lo + hi) / 2
+    for _ in 1:maxiter
+        z = (lo + hi) / 2
+        R = research_return(m, z)
+        push!(history, (z, R))
+        abs(R - 1) &lt; tol &amp;&amp; break
+        R &gt; 1 ? (lo = z) : (hi = z)
+    end
+    return z, history
+end</code></pre>
+<figure><img src="week10_code_guide_return.png" alt="A curve that falls from 1.67 at zero researchers to zero at 100 researchers, a dashed horizontal line at one, and a dot where they cross at 20 researchers."><figcaption>The return to research relative to the wage (slide 31). Left of $z^* = 20$ research pays more than manufacturing; right of it, less.</figcaption></figure>
+<p>The formula gives $z^* = 20$, and the bisection reaches 20.0000 in 34 steps. At $z^*$ and $A = 1$ the wage is 0.0624, the next blueprint is worth $V = 62.38$, and $\lambda V = 0.0624$.</p>
+
+<!-- ================= 8 ================= -->
+<h2 id="growth"><span class="num">PART 8</span>Growth comes in steps</h2>
+
+<p>Output is $Y_t = Y_0 \gamma^{N_t}$, with $N_t$ the number of innovations so far (slide 32). It is flat between innovations and jumps by the factor $\gamma$ at each. The lecture has two growth rates, and they differ (slides 32 and 37):</p>
+$$\frac{\mathbb{E}[\log Y_t] - \log Y_0}{t} = \lambda z \log\gamma, \qquad \frac{\log \mathbb{E}[Y_t] - \log Y_0}{t} = \lambda z (\gamma - 1) .$$
+<pre><code>growth_rate(m::AghionHowitt, z) = m.λ * z * log(m.γ)
+growth_rate(m::AghionHowitt) = growth_rate(m, research_employment(m))
+expected_output_growth(m::AghionHowitt, z) = m.λ * z * (m.γ - 1)</code></pre>
+<figure><img src="week10_code_guide_growth.png" alt="Two panels over 200 years. Left, five staircases of log output, each flat for long stretches and jumping by 0.41 at each innovation, around a dashed straight line that reaches 1.62. Right, two pairs of lines that lie on top of each other: the mean of log output on the lower formula line reaching 1.62, and the log of mean output on the upper formula line reaching 2.0."><figcaption>Left, log output on five histories against the expected log change $g\,t$ (slide 32). Right, across 20,000 histories: the mean of log output grows at $\lambda z \log\gamma = 0.81\%$ per year, and the log of mean output at $\lambda z(\gamma - 1) = 1\%$.</figcaption></figure>
+<p>Over 100 years and 100,000 histories the number of innovations has mean 2.004 and variance 2.009, against $\lambda z^* t = 2$ for both. The mean of log output grows at 0.0081 per year and the log of mean output at 0.0100, as the formulas say.</p>
+<p>The scale effect of slide 35: with $L = 80$, <code>research_employment</code> gives $z^* = 10$ and growth of 0.41%; with $L = 100$, $z^* = 20$ and 0.81%.</p>
+
+<!-- ================= 9 ================= -->
+<h2 id="planner"><span class="num">PART 9</span>aghion_howitt.jl: the planner</h2>
+
+<p>With a constant number $z$ of researchers, expected lifetime utility is (slide 38)</p>
+$$U(z) = \mathbb{E}_0 \int_0^\infty e^{-\rho t} A_t (L - z)^\alpha\, dt = \frac{A_0 (L - z)^\alpha}{\rho - \lambda z (\gamma - 1)} ,$$
+<p>and the planner's choice is $z^{SP} = (L - \alpha\rho/b)/(1 - \alpha)$ with $b = \lambda(\gamma - 1)$ (slide 40):</p>
+<pre><code>function welfare(m::AghionHowitt, z; A0 = 1.0)
+    discount = m.ρ - expected_output_growth(m, z)
+    discount &gt; 0 || throw(ArgumentError("welfare is infinite: ρ must exceed λ z (γ - 1)"))
+    return A0 * (m.L - z)^m.α / discount
+end</code></pre><pre><code>function planner_research(m::AghionHowitt)
+    b = m.λ * (m.γ - 1)
+    m.ρ &gt; b * m.L || throw(ArgumentError("the planner's problem needs ρ &gt; λ L (γ - 1)"))
+    return max(0.0, (m.L - m.α * m.ρ / b) / (1 - m.α))
+end</code></pre>
+<p>$U(z)$ can also be simulated. On one history consumption is constant between innovations, so the discounted sum over each spell is exact:</p>
+<pre><code>function discounted_consumption(m::AghionHowitt, z; A0 = 1.0, T = 2_000.0, paths = 20_000, seed = 1)
+    rng = Xoshiro(seed)
+    c0 = A0 * (m.L - z)^m.α
+    U = zeros(paths)
+    for p in 1:paths
+        start, level = 0.0, c0
+        for t in innovation_dates(m.λ * z, T, rng)
+            U[p] += level * (exp(-m.ρ * start) - exp(-m.ρ * t)) / m.ρ
+            start, level = t, level * m.γ
+        end
+        U[p] += level * (exp(-m.ρ * start) - exp(-m.ρ * T)) / m.ρ
+    end
+    return U
+end</code></pre>
+<figure><img src="week10_code_guide_welfare.png" alt="A curve of lifetime utility relative to the market&#x27;s, rising from 0.95 at zero researchers through 1 at 20 to a maximum of 1.11 at 70, then falling steeply to 0.2 near 100. Diamonds from the simulation lie on the curve at 0, 10, up to 60 researchers."><figcaption>Expected lifetime utility relative to the market's. The simulated points are averages of 20,000 histories each.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>$z$</th><th>$U(z)$, formula</th><th>Simulated</th><th>Standard error</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>264.15</td><td>264.15</td><td>0.00</td></tr>
+<tr><td>20</td><td>277.26</td><td>277.41</td><td>0.45</td></tr>
+<tr><td>50</td><td>298.75</td><td>298.36</td><td>0.99</td></tr>
+<tr><td>70</td><td>307.85</td><td>306.01</td><td>1.53</td></tr>
+</tbody>
+</table></div>
+<p>The market does too little research here, $z^* = 20$ against $z^{SP} = 70$. With a smaller step it does too much (slide 40): at $\gamma = 1.375$ the code gives $z^* = 16.52$ and $z^{SP} = 10$.</p>
+<figure><img src="week10_code_guide_planner.png" alt="Two lines against the quality step from 1.36 to 1.59. The market&#x27;s research employment is almost flat, rising from 16 to 22. The planner&#x27;s rises steeply from 0 to 97. They cross near a step of 1.39."><figcaption>Research employment against the quality step $\gamma$. Left of the crossing the market does too much research; right of it, too little.</figcaption></figure>
+
+<!-- ================= 10 ================= -->
+<h2 id="kk"><span class="num">PART 10</span>klette_kortum.jl: many product lines</h2>
+
+<p>In Part A an innovation and the exit of a firm are the same event. Klette and Kortum (2004) separate them. There is a unit mass of product lines $j \in [0, 1]$, and a <strong>firm</strong> is the set of lines it currently produces. Its size is its number of lines $n$.</p>
+<ul>
+<li><strong>Production.</strong> Final output combines all the lines, $\log Y = \int_0^1 \log y_j\, dj$. With this aggregator the buyer spends the same amount on every line, $p_j y_j = Y$. The producer of line $j$ has productivity $A_j$ and uses labour only, $y_j = A_j \ell_j$.</li>
+<li><strong>Pricing.</strong> An innovation on line $j$ multiplies $A_j$ by $\gamma \gt 1$, as in Part A. The previous producer could still produce at marginal cost $\gamma w / A_j$, and the new producer charges this limit price. Its cost is the share $1/\gamma$ of sales. So every line has profit $\pi Y$ with $\pi = 1 - 1/\gamma$, and employs $1/(\gamma\omega)$ workers, where $\omega = w/Y$.</li>
+<li><strong>Incumbents.</strong> A firm with $n$ lines that hires $\zeta n z^\eta$ researchers innovates at rate $nz$. Each innovation lands on a line drawn at random, improves it and adds it to the firm.</li>
+<li><strong>Entrants.</strong> An entry rate $z_e$ needs $\psi z_e$ researchers. Each entrant starts with one line, also drawn at random.</li>
+<li><strong>Creative destruction.</strong> A line is hit by incumbents at rate $z$ and by entrants at rate $z_e$, so its producer is displaced at rate $x = z + z_e$. This is Part A's $\lambda z$.</li>
+</ul>
+<p>So a firm with $n$ lines gains one at rate $nz$ and loses one at rate $nx$. A firm that loses its last line exits.</p>
+<div class="callout warn"><span class="tag">Three letters change meaning</span><p>In Part A, $z$ is the number of researchers; in Part B, $z$ is an incumbent's innovation rate per line. In Part A, $\pi$ is the incumbent's profit; in Part B, $\pi$ is profit as a share of a line's sales. In Part A, $y$ is manufacturing employment; in Part B, $y_j$ is the output of line $j$. The step $\gamma \gt 1$ means the same in both.</p></div>
+<pre><code>Base.@kwdef struct KletteKortum
+    L::Float64 = 1.0
+    γ::Float64 = 1.25
+    ρ::Float64 = 0.05
+    ζ::Float64 = 20.0
+    η::Float64 = 2.0
+    ψ::Float64 = 2.0
+end</code></pre><pre><code>profit_share(m::KletteKortum) = 1 - 1 / m.γ</code></pre>
+
+<!-- ================= 11 ================= -->
+<h2 id="bgp"><span class="num">PART 11</span>klette_kortum.jl: the balanced growth path</h2>
+
+<p>Households have log utility, so $r - g = \rho$ on a balanced growth path. Let $V_t(n)$ be the value of a firm with $n$ lines. Its Bellman equation has the profit, the research cost, the gain of a line and the loss of a line:</p>
+$$r V_t(n) - \dot V_t(n) = \max_{z \ge 0} \Big\{ n\pi Y_t - \zeta w_t\, n z^\eta + n z \big[ V_t(n+1) - V_t(n) \big] \Big\} + n x \big[ V_t(n-1) - V_t(n) \big] .$$
+<p>Every term is proportional to $n$. Guess $V_t(n) = n\, v\, Y_t$, with $v$ the value of one line relative to output. Dividing by $nY_t$:</p>
+$$\rho v = \pi - x v + \max_{z \ge 0} \big\{ z v - \zeta\omega z^\eta \big\} .$$
+<p>Four conditions pin down the wage $\omega$, the value $v$ and the two innovation rates:</p>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Condition</th><th>Gives</th></tr></thead>
+<tbody>
+<tr><td>Incumbents' research</td><td>$v = \zeta\omega\eta z^{\eta-1}$</td><td>$z$ given $v/\omega$</td></tr>
+<tr><td>Free entry</td><td>$v = \psi\omega$</td><td>$z = \big(\psi/(\zeta\eta)\big)^{1/(\eta-1)}$</td></tr>
+<tr><td>Value of a line</td><td>$v(\rho + z_e) = \pi - \zeta\omega z^\eta$</td><td>$z_e = \pi/(\psi\omega) - z/\eta - \rho$</td></tr>
+<tr><td>Labour market</td><td>$L = \frac{1}{\gamma\omega} + \zeta z^\eta + \psi z_e$</td><td>$\omega = 1/(L + \rho\psi)$</td></tr>
+</tbody>
+</table></div>
+<p>Over a short period $dt$ a share $x\,dt$ of the lines climbs one rung, so growth is $g = x\log\gamma$.</p>
+<pre><code>incumbent_intensity(m::KletteKortum, v, ω) = (max(v, 0.0) / (m.ζ * ω * m.η))^(1 / (m.η - 1))</code></pre><pre><code>function solve_bgp(m::KletteKortum)
+    π = profit_share(m)
+    ω = 1 / (m.L + m.ρ * m.ψ)
+    v = m.ψ * ω
+    z = incumbent_intensity(m, v, ω)
+    z_e = (π - m.ζ * ω * z^m.η) / v - m.ρ
+    z_e &gt; 0 || throw(ArgumentError("no entry at these parameters (z_e = $(round(z_e; digits = 4)) ≤ 0)"))
+    x = z + z_e
+    labour = (production = 1 / (m.γ * ω), incumbents = m.ζ * z^m.η, entrants = m.ψ * z_e)
+    return BGP(ω, v, z, z_e, x, x * log(m.γ), labour)
+end</code></pre>
+<p>At the defaults <code>solve_bgp(KletteKortum())</code> returns $\omega = 0.9091$, $v = 1.8182$, $z = 0.05$, $z_e = 0.035$ and $x = 0.085$: a line changes hands every 11.8 years on average, and growth is 1.90% per year. Labour splits into 0.88 in production, 0.05 in incumbents' research and 0.07 in entrants' research. Research spending is $\zeta\omega z^\eta = 4.5\%$ of sales at every size.</p>
+
+<!-- ================= 12 ================= -->
+<h2 id="grid"><span class="num">PART 12</span>firm_dynamics.jl: the matrix A</h2>
+
+<p>The guess $V(n) = n v Y$ can be checked without assuming it. Write $V_n$ for the value of a firm with $n$ lines relative to output, with $V_0 = 0$, and take $\omega$ and $x$ from Part 11:</p>
+$$\rho V_n = \max_z \Big\{ n\pi - \zeta\omega\, n z^\eta + n z\big(V_{n+1} - V_n\big) \Big\} + n x \big(V_{n-1} - V_n\big) .$$
+<p>This is week 9's $\rho\mathbf{V} = \mathbf{u} + \mathbf{A}\mathbf{V}$ with the number of lines as the state. Row $n$ of $\mathbf{A}$ holds the rate $nz_n$ of moving up and the rate $nx$ of moving down:</p>
+<pre><code>function size_generator(z::AbstractVector, x)
+    N = length(z)
+    A = spzeros(N, N)
+    for n in 1:N
+        gain = n &lt; N ? n * z[n] : 0.0
+        n &lt; N &amp;&amp; (A[n, n+1] = gain)
+        n &gt; 1 &amp;&amp; (A[n, n-1] = n * x)
+        A[n, n] = -(gain + n * x)
+    end
+    return A
+end</code></pre>
+<p>For sizes 1 to 5 at the defaults, <code>Matrix(size_generator(fill(b.z, 5), b.x))</code> is</p>
+<pre><code>-0.135   0.05    0.0     0.0     0.0
+ 0.17   -0.27    0.1     0.0     0.0
+ 0.0     0.255  -0.405   0.15    0.0
+ 0.0     0.0     0.34   -0.54    0.2
+ 0.0     0.0     0.0     0.425  -0.425</code></pre>
+<p>Row 1 sums to $-x = -0.085$: a firm with one line that loses it is gone. The last row has no move up, because the grid ends there.</p>
+<p>The first-order condition gives $z_n$ from $V_{n+1} - V_n$, and week 9's implicit method solves for $\mathbf{V}$:</p>
+<pre><code>function solve_firm_value(m::KletteKortum, ω, x; N = 200, h = 1000.0, tol = 1e-10, maxiter = 100)
+    π = profit_share(m)
+    n = 1:N
+    V = collect(n) .* π ./ (m.ρ + x)                 # start: lines that are never added to
+    z, A = zeros(N), spzeros(N, N)
+    iterations, residual = 0, Inf
+    for it in 1:maxiter
+        z = [k &lt; N ? incumbent_intensity(m, V[k+1] - V[k], ω) : 0.0 for k in n]
+        A = size_generator(z, x)
+        u = n .* (π .- m.ζ .* ω .* z .^ m.η)
+        residual = maximum(abs, u .+ A * V .- m.ρ .* V)
+        iterations = it
+        residual &lt; tol &amp;&amp; break
+        V = ((m.ρ + 1 / h) * I - A) \ (u .+ V ./ h)
+    end
+    return (; V, z, A, iterations, residual)
+end</code></pre>
+<p>On a grid of 200 sizes it converges in 7 iterations:</p>
+<div class="tbl"><table>
+<thead><tr><th>$n$</th><th>$V_n / n$</th><th>$z_n$</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1.81818</td><td>0.05000</td></tr>
+<tr><td>10</td><td>1.81818</td><td>0.05000</td></tr>
+<tr><td>100</td><td>1.81818</td><td>0.05000</td></tr>
+<tr><td>190</td><td>1.81816</td><td>0.04992</td></tr>
+<tr><td>200</td><td>1.81253</td><td>0.00000</td></tr>
+</tbody>
+</table></div>
+<p>The value per line is $v = \psi\omega = 1.81818$ and the innovation rate is $z = 0.05$ at every size, except near the top of the grid, where the firm cannot grow further.</p>
+
+<!-- ================= 13 ================= -->
+<h2 id="firms"><span class="num">PART 13</span>firm_dynamics.jl: firms one by one</h2>
+
+<p>Take $z$ and $x$ as given and follow one firm. With $n$ lines its next event arrives at rate $n(z + x)$, so the waiting time is drawn as in Part 5. The event is a gain with probability $z/(z + x)$ and a loss otherwise:</p>
+<pre><code>function simulate_firms(z, x; n0 = 1, T = 50, firms = 10_000, seed = 1)
+    rng = Xoshiro(seed)
+    sizes = zeros(Int, T + 1, firms)
+    for f in 1:firms
+        n, year = n0, 0
+        t = waiting_time(n * (z + x), rng)
+        while year &lt;= T
+            if t &gt; year || n == 0              # year passes before the next event: record
+                sizes[year+1, f] = n
+                year += 1
+                continue
+            end
+            n += rand(rng) &lt; z / (z + x) ? 1 : -1
+            n &gt; 0 &amp;&amp; (t += waiting_time(n * (z + x), rng))
+        end
+    end
+    return sizes
+end</code></pre>
+<figure><img src="week10_code_guide_firms.png" alt="Step paths of the number of product lines of 40 entrants over 60 years. Most are thin lines that drop from one line to zero within the first ten years. Three highlighted paths last longer: one exits after 36 years, one after 46, and one is still alive at 60 with three lines after reaching six."><figcaption>Forty entrants, each with one line at date 0. Most lose their only line within a few years. A few gain a second line first, and one is still alive after 60 years.</figcaption></figure>
+<p>The $n$ lines of a firm are $n$ independent copies of a one-line firm. So expected growth is the same at every size, and its variance falls like $1/n$:</p>
+$$\mathbb{E}\Big[\frac{n_t}{n_0}\Big] = e^{(z - x)t}, \qquad \operatorname{Var}\Big[\frac{n_t}{n_0}\Big] = \frac{1}{n_0}\,\frac{z + x}{x - z}\, e^{-(x-z)t}\big(1 - e^{-(x-z)t}\big) \approx \frac{(z + x)\,t}{n_0} .$$
+<pre><code>expected_size(n0, t; z, x) = n0 * exp((z - x) * t)
+size_variance(n0, t; z, x) = n0 * (z + x) / (x - z) * exp(-(x - z) * t) * (1 - exp(-(x - z) * t))
+exit_probability(n0, t; z, x) = (x * (1 - exp(-(x - z) * t)) / (x - z * exp(-(x - z) * t)))^n0</code></pre>
+<figure><img src="week10_code_guide_gibrat.png" alt="Two panels against the number of lines at the start, from 1 to 12. Left, mean growth over one year: simulated dots all on a dashed horizontal line at minus 0.034. Right, the standard deviation of growth: simulated dots on a dashed curve that falls from 0.36 at one line to 0.10 at twelve."><figcaption>Growth over one year for firms of each size, exits counted as $-1$, 100,000 firms per size. Mean growth is the same at every size; its standard deviation falls like $1/\sqrt{n}$.</figcaption></figure>
+<div class="tbl"><table>
+<thead><tr><th>$n_0$</th><th>Mean growth</th><th>Formula</th><th>St. dev.</th><th>Formula</th><th>Exit within a year</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>−0.0338</td><td>−0.0344</td><td>0.3585</td><td>0.3579</td><td>0.0794</td><td>0.0796</td></tr>
+<tr><td>2</td><td>−0.0347</td><td>−0.0344</td><td>0.2546</td><td>0.2531</td><td>0.0062</td><td>0.0063</td></tr>
+<tr><td>5</td><td>−0.0349</td><td>−0.0344</td><td>0.1607</td><td>0.1601</td><td>0.0000</td><td>0.0000</td></tr>
+<tr><td>10</td><td>−0.0348</td><td>−0.0344</td><td>0.1134</td><td>0.1132</td><td>0.0000</td><td>0.0000</td></tr>
+<tr><td>20</td><td>−0.0345</td><td>−0.0344</td><td>0.0801</td><td>0.0800</td><td>0.0000</td><td>0.0000</td></tr>
+</tbody>
+</table></div>
+<p>Large firms pool gains and losses across many lines. In the data the standard deviation of growth also falls with size, but more slowly than $1/\sqrt{n}$. Incumbents shrink on average, at rate $x - z = z_e$: the lines they lose on net go to entrants.</p>
+<p>Only small firms exit. A cohort of entrants thins out quickly, and the survivors are the firms that grew:</p>
+<figure><img src="week10_code_guide_survival.png" alt="Two panels against age from 0 to 50 years, each with a simulated line on top of a dashed formula line. Left, the share of entrants still alive falls from 1 to 0.5 at age 10 and 0.08 at age 50. Right, the number of lines per surviving firm rises from 1 to 2.2 at age 50."><figcaption>A cohort of 50,000 entrants. Left, the share still alive at each age. Right, the average number of lines of the survivors.</figcaption></figure>
+
+<!-- ================= 14 ================= -->
+<h2 id="sizes"><span class="num">PART 14</span>The firm-size distribution</h2>
+
+<p>Let $\mu_n$ be the mass of firms with $n$ lines. In a stationary distribution the flows out of each size equal the flows in, exit equals entry, and the lines add up to one:</p>
+$$\mu_n\, n(z + x) = \mu_{n-1}(n-1)z + \mu_{n+1}(n+1)x, \qquad \mu_1 x = z_e, \qquad \sum_{n\ge1} n\mu_n = 1 .$$
+<p>The solution depends on the two innovation rates only:</p>
+$$\mu_n = \frac{z_e}{z}\,\frac{1}{n}\Big(\frac{z}{x}\Big)^n .$$
+<pre><code>size_distribution(z, z_e, N) = [(z_e / z) * (z / (z + z_e))^n / n for n in 1:N]
+firm_mass(z, z_e) = (z_e / z) * log((z + z_e) / z_e)
+firm_shares(z, z_e, N) = size_distribution(z, z_e, N) ./ firm_mass(z, z_e)</code></pre>
+<p>On the grid of Part 12 the same conditions are one linear system. $\mathbf{A}'\boldsymbol{\mu}$ collects the flows between sizes, as $\mathbf{A}'\mathbf{g}$ did in week 9, and entrants arrive at size 1:</p>
+$$0 = \mathbf{A}'\boldsymbol{\mu} + z_e\,\mathbf{e}_1 .$$
+<pre><code>function stationary_sizes(z, z_e, x; N = 200)
+    A = size_generator(fill(z, N), x)
+    e1 = [1.0; zeros(N - 1)]
+    return -(Matrix(transpose(A)) \ (z_e .* e1))
+end</code></pre>
+<p>The two agree to 16 digits. There are 0.621 firms per product line, and $\mu_1 x = z_e = 0.035$.</p>
+
+<!-- ================= 15 ================= -->
+<h2 id="economy"><span class="num">PART 15</span>economy.jl: an economy of product lines</h2>
+
+<p>Now simulate everything at once: $J$ product lines, each owned by some firm. Each line is hit at rate $x$, so the next innovation anywhere arrives at rate $Jx$. It lands on a line drawn at random. With probability $z/x$ the innovator is an incumbent, and otherwise a new firm. To draw an incumbent, the code draws a second line at random and takes its owner: a firm with $n$ lines is then $n$ times as likely as a firm with one, which is what a rate of $nz$ means.</p>
+<pre><code>function simulate_economy(z, z_e, γ; J = 10_000, T = 300, seed = 1)
+    rng = Xoshiro(seed)
+    x = z + z_e
+    owner = collect(1:J)                       # owner[j]: the firm that produces line j
+    lines = ones(Int, J)                       # lines[f]: the number of lines of firm f
+    logQ, firms = zeros(T + 1), fill(J, T + 1)
+    entry, exit = zeros(Int, T), zeros(Int, T)
+    innovations, by_incumbents, alive = 0, 0, J
+    t, year = waiting_time(J * x, rng), 1
+    while year &lt;= T
+        if t &gt; year                            # year passes before the next innovation: record
+            logQ[year+1] = innovations / J * log(γ)
+            firms[year+1] = alive
+            year += 1
+            continue
+        end
+        j = rand(rng, 1:J)                     # step 1: the line that is improved
+        if rand(rng) &lt; z / x                   # step 2: who innovates
+            f = owner[rand(rng, 1:J)]
+            by_incumbents += 1
+        else
+            push!(lines, 0)
+            f = length(lines)
+            entry[year] += 1
+            alive += 1
+        end
+        old = owner[j]                         # step 3: the line changes hands
+        if f != old
+            owner[j] = f
+            lines[f] += 1
+            lines[old] -= 1
+            if lines[old] == 0
+                exit[year] += 1
+                alive -= 1
+            end
+        end
+        innovations += 1
+        t += waiting_time(J * x, rng)
+    end
+    return (; years = 0:T, logQ, firms, entry, exit, lines = filter(&gt;(0), lines),
+            incumbent_share = by_incumbents / max(innovations, 1), J)
+end
+simulate_economy(m::KletteKortum, b::BGP; kwargs...) = simulate_economy(b.z, b.z_e, m.γ; kwargs...)</code></pre><pre><code>size_shares(lines, N) = [count(==(n), lines) for n in 1:N] ./ length(lines)</code></pre>
+<p>At date 0 every line belongs to a different firm. With $J = 50{,}000$ lines and 300 years, <code>run/klette_kortum.jl</code> finds:</p>
+<div class="tbl"><table>
+<thead><tr><th>Statistic</th><th>Simulated</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>growth of log quality per year</td><td>0.0190</td><td>$x\log\gamma = 0.0190$</td></tr>
+<tr><td>firms per product line</td><td>0.6210</td><td>$(z_e/z)\log(x/z_e) = 0.6211$</td></tr>
+<tr><td>entry per line and year; exit</td><td>0.0350; 0.0350</td><td>$z_e = 0.0350$</td></tr>
+<tr><td>share of innovations by incumbents</td><td>0.588</td><td>$z/x = 0.588$</td></tr>
+</tbody>
+</table></div>
+<figure><img src="week10_code_guide_sizes.png" alt="Bars of the share of firms with 1 to 10 product lines in the simulated economy: 0.67 with one line, 0.19 with two, 0.08 with three, falling towards zero. Dots from the closed form and crosses from the linear system sit on top of the bars."><figcaption>The share of firms with $n$ lines, three ways: the simulated economy, the closed form of Part 14 and its linear system. Two thirds of firms have one line; the largest firm in the simulation has 27.</figcaption></figure>
+<p>All firms are identical when they enter. The differences in size come only from their histories of gains and losses.</p>
+<p>With $J = 1$ the economy has one product line, and quality rises in steps of $\log\gamma$ as in Part A. As $J$ grows the steps of the different lines average out:</p>
+<figure><img src="week10_code_guide_lines.png" alt="Log quality over 100 years in four simulated economies. With one line it is a staircase with a few large steps; with 10 lines the steps are smaller; with 100 lines the path wiggles around the straight line; with 10,000 lines it lies on the dashed line g times t, which reaches 1.9."><figcaption>Log quality in economies with $J$ product lines. One line gives the staircase of Part A; many lines give the straight line $g\,t$.</figcaption></figure>
+
+<!-- ================= 16 ================= -->
+<h2 id="entry"><span class="num">PART 16</span>The cost of entry</h2>
+
+<p>A higher entry cost $\psi$ raises the value of a line relative to the wage, $v/\omega = \psi$, so incumbents innovate more. Entrants innovate less, and by more. Growth falls, and with fewer entrants there are fewer and larger firms:</p>
+<div class="tbl"><table>
+<thead><tr><th>$\psi$</th><th>$z$</th><th>$z_e$</th><th>$x$</th><th>Growth</th><th>Firms per line</th></tr></thead>
+<tbody>
+<tr><td>1.0</td><td>0.0250</td><td>0.1475</td><td>0.1725</td><td>3.85%</td><td>0.924</td></tr>
+<tr><td>1.5</td><td>0.0375</td><td>0.0746</td><td>0.1121</td><td>2.50%</td><td>0.810</td></tr>
+<tr><td>2.0</td><td>0.0500</td><td>0.0350</td><td>0.0850</td><td>1.90%</td><td>0.621</td></tr>
+<tr><td>2.5</td><td>0.0625</td><td>0.0087</td><td>0.0712</td><td>1.59%</td><td>0.294</td></tr>
+</tbody>
+</table></div>
+<figure><img src="week10_code_guide_entry.png" alt="Three lines against the entry cost from 0.8 to 2.6. The incumbents&#x27; innovation rate rises in a straight line from 0.02 to 0.065. The entry rate falls from 0.20 to nearly zero. Their sum, the rate of creative destruction, falls from 0.22 to 0.07."><figcaption>Innovation rates against the entry cost $\psi$. Growth is $x\log\gamma$, so it falls with $\psi$ as long as there is entry.</figcaption></figure>
+<p>Above about $\psi = 2.7$ the formula for $z_e$ turns negative: nobody enters, and <code>solve_bgp</code> stops with an error. This lab covers the equilibrium with entry only.</p>
+
+<!-- ================= 17 ================= -->
+<h2 id="run"><span class="num">PART 17</span>Run it: scripts, the REPL, tests</h2>
+
+<p>From inside <code>ec991-work/week10/EC991Week10</code>:</p>
+<pre><code>julia --project=. -e "using Pkg; Pkg.instantiate()"   <span class="c"># once</span>
+julia --project=. run/aghion_howitt.jl                <span class="c"># Part A: the lecture's numbers, formulas against simulation</span>
+julia --project=. run/klette_kortum.jl                <span class="c"># Part B: the balanced growth path, firms, the economy of lines</span>
+julia --project=. -e "using Pkg; Pkg.test()"          <span class="c"># the checks</span></code></pre>
+<p>The notebook <code>week10_lab.jl</code> runs the same code, section by section, with the source next to the maths. Open it in Pluto, not as a script.</p>
+<h3>In the REPL</h3>
+<pre><code>using EC991Week10, Statistics
+m = AghionHowitt(γ = 1.3)                                    <span class="c"># any parameter by name</span>
+is_drastic(m), markup(m), research_employment(m)
+dates = innovation_dates(0.02, 200.0)                        <span class="c"># one history of innovation dates</span>
+mean(discounted_profits(100, 0.05, 0.10))
+
+k = KletteKortum(ψ = 1.5)
+b = solve_bgp(k)
+S = simulate_firms(b.z, b.x; n0 = 3, T = 20, firms = 1_000)  <span class="c"># sizes by year, one column per firm</span>
+e = simulate_economy(k, b; J = 10_000, T = 300)
+size_shares(e.lines, 5), firm_shares(b.z, b.z_e, 5)</code></pre>
+<h3>What the numbers should be</h3>
+<div class="tbl"><table>
+<thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Part A: $z^*$; bisection steps</td><td>20; 34</td></tr>
+<tr><td>expected log growth; growth of expected output</td><td>0.81%; 1%</td></tr>
+<tr><td>value of an innovation, $\pi = 100$, $\rho = 0.05$, rate 0.10: simulated, formula</td><td>666.8, 666.7</td></tr>
+<tr><td>planner's $z^{SP}$; $U(z^{SP})/U(z^*)$</td><td>70; 1.110</td></tr>
+<tr><td>Part B: $\omega$, $v$, $z$, $z_e$, $x$</td><td>0.9091, 1.8182, 0.05, 0.035, 0.085</td></tr>
+<tr><td>growth $g$; firms per line</td><td>1.90%; 0.621</td></tr>
+<tr><td>share of firms with one, two, three lines</td><td>0.663, 0.195, 0.076</td></tr>
+<tr><td>a one-line firm exits within a year with probability</td><td>0.0796</td></tr>
+</tbody>
+</table></div>
+<h3>The tests</h3>
+<pre><code>julia --project=. -e "using Pkg; Pkg.test()"</code></pre>
+<p>For Part A they check the lecture's two pricing cases, that wages and profits rise by $\gamma$ with an innovation, that $z^* = 20$ by the formula and by bisection, that the wage equals $\lambda V$ at $z^*$, the planner's $z^{SP} = 70$ against a grid search, and the simulated waiting times, counts, value of an innovation and lifetime utility against their formulas. For Part B: that the balanced growth path satisfies the Bellman equation, free entry, the first-order condition and labour market clearing; that the Bellman equation on the grid returns $V_n = nv$ and the same $z$ at every size; that $\mu_n$ satisfies the flow equations and matches the linear system; that simulated firms have the mean, variance and exit probability of the formulas; and that the simulated economy grows at $x\log\gamma$ with entry equal to exit and the size distribution $\mu_n$. The last line should say <code>tests passed</code>.</p>
+
+<!-- ================= 18 ================= -->
+<h2 id="checklist"><span class="num">PART 18</span>Checklist and common problems</h2>
+
+<ul class="check" id="checklist-items">
+  <li><input type="checkbox" id="w10-pull"><label for="w10-pull">Pulled the course repository; <code>week10/lab/EC991Week10</code> exists</label></li>
+  <li><input type="checkbox" id="w10-copy"><label for="w10-copy">Copied the lab folder into <code>ec991-work</code> and committed it</label></li>
+  <li><input type="checkbox" id="w10-inst"><label for="w10-inst"><code>Pkg.instantiate()</code> finished without errors</label></li>
+  <li><input type="checkbox" id="w10-ah"><label for="w10-ah"><code>run/aghion_howitt.jl</code> shows $z^* = 20$ and the simulated value and growth rates on the formulas</label></li>
+  <li><input type="checkbox" id="w10-kk"><label for="w10-kk"><code>run/klette_kortum.jl</code> shows growth of 1.90% and the simulated size distribution on the closed form</label></li>
+  <li><input type="checkbox" id="w10-nb"><label for="w10-nb">The notebook <code>week10_lab.jl</code> runs in Pluto</label></li>
+  <li><input type="checkbox" id="w10-test"><label for="w10-test"><code>Pkg.test()</code> ends with "tests passed"</label></li>
+</ul>
+<p class="progress" id="progress"></p>
+<h3>Common problems</h3>
+<div class="tbl"><table>
+<thead><tr><th>You see</th><th>Cause and fix</th></tr></thead>
+<tbody>
+<tr><td>Your simulated numbers differ from this page in the third decimal</td><td>Sampling noise, if you changed the number of histories or the seed. With the defaults and the same Julia version they match exactly.</td></tr>
+<tr><td><code>welfare</code> stops with "welfare is infinite"</td><td>$\rho \le \lambda z(\gamma - 1)$: expected consumption grows faster than it is discounted. The planner's problem needs $\rho \gt \lambda L(\gamma - 1)$ (slide 38).</td></tr>
+<tr><td>The simulated $U(z)$ is far from the formula for large $z$</td><td>A few histories with many early innovations carry most of the average, so its standard error is large. Print the standard error, and raise <code>paths</code>.</td></tr>
+<tr><td><code>research_employment</code> returns 0</td><td>$\mathcal{R}(0) \le 1$: research does not pay even when nobody else does it. Check <code>is_drastic(m)</code>: a small $\gamma$ makes the limit price bind and lowers $\varphi$.</td></tr>
+<tr><td><code>solve_bgp</code> stops with "no entry at these parameters"</td><td>The entry cost is too high for the other parameters, so the formula gives $z_e \le 0$. Lower $\psi$ or raise $L$.</td></tr>
+<tr><td>$V_n/n$ falls below $v$ at the largest sizes</td><td>Expected: at the top of the grid the firm cannot gain a line. Raise <code>N</code> and the affected sizes move up with it.</td></tr>
+<tr><td>The simulated economy has too many one-line firms</td><td><code>T</code> is too short. Every line starts with its own firm, and the distribution needs about 200 years to settle.</td></tr>
+<tr><td><code>Package EC991Week10 not found</code></td><td>Julia is in your default environment. Run from inside <code>EC991Week10/</code> with <code>--project=.</code>.</td></tr>
+</tbody>
+</table></div>
+</div>
+
+
+<script>
+(function () {
+  // OS tabs.
+  function setOS(os) {
+    document.querySelectorAll('.os').forEach(function (box) {
+      box.querySelectorAll('.os-tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.os === os ? 'true' : 'false'); });
+      box.querySelectorAll('.os-pane').forEach(function (p) { p.classList.toggle('active', p.dataset.pane === os); });
+    });
+    try { localStorage.setItem('ec991-os', os); } catch (e) {}
+  }
+  document.querySelectorAll('.os-tabs button').forEach(function (b) { b.addEventListener('click', function () { setOS(b.dataset.os); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('ec991-os'); } catch (e) {}
+  if (saved !== 'mac' && saved !== 'win') saved = /Windows/.test(navigator.userAgent || '') ? 'win' : 'mac';
+  setOS(saved);
+
+  // Copy buttons on code blocks.
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function () {
+      var text = pre.querySelector('code').innerText.replace(/[ \t]+#.*$/gm, '').replace(/\n{2,}/g, '\n').trim();
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { selectText(pre); });
+      } else { selectText(pre); }
+    });
+    pre.appendChild(btn);
+  });
+  function selectText(el) {
+    var r = document.createRange(); r.selectNodeContents(el.querySelector('code'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+
+  // Checklist, remembered in this browser only.
+  var boxes = document.querySelectorAll('#checklist-items input');
+  var prog = document.getElementById('progress');
+  function update() {
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+    prog.textContent = n === boxes.length ? 'All ' + n + ' done.' : n + ' of ' + boxes.length + ' done.';
+  }
+  boxes.forEach(function (b) {
+    try { b.checked = localStorage.getItem('ec991-' + b.id) === '1'; } catch (e) {}
+    b.addEventListener('change', function () {
+      try { localStorage.setItem('ec991-' + b.id, b.checked ? '1' : '0'); } catch (e) {}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+
