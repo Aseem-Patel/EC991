@@ -1,5 +1,5 @@
-# The household problem with income risk, solved by VFI with grid search (slides 20 to 25).
-# First the 3 x 3 example of slides 22 and 23 by hand, then the lab default: r = 0.03,
+# The household problem with income risk, solved by VFI with grid search (slides 35 to 41).
+# First the 3 x 3 example of slides 37 to 39 by hand, then the lab default: r = 0.03,
 # 3-state Rouwenhorst (ρ = 0.9, σ = 0.1), 300 asset points on [0, 50], growth-rate spacing.
 # Plots go to output/solve_household.pdf.
 # Run from the package folder:  julia --project=. run/solve_household.jl
@@ -16,7 +16,7 @@ a3 = [0.0, 1.0, 2.0]
 V0 = initial_guess(hh, a3, y)
 EV = V0 * P'                                    # EV[k, j] = Σ_m V0[k, m] P[j, m]
 println("\n3 x 3 example: the Bellman update, starting from V0 = u(r a + w y)/(1 - β)")
-for (i, j) in ((1, 1), (3, 3))                  # slide 23's state, and one where every choice is feasible
+for (i, j) in ((1, 1), (3, 3))                  # slide 39's state, and one where every choice is feasible
     println("  at the state (a_$i, y_$j):")
     for k in 1:3
         c = hh.R * a3[i] + hh.w * y[j] - a3[k]

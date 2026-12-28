@@ -197,8 +197,8 @@ git pull</code></pre>
 
 <p>Week 9 simulated a Poisson process one short period $\Delta t$ at a time. This week an innovation is a Poisson arrival, and we draw the date of the next one exactly. That lets us simulate a growing economy one innovation at a time.</p>
 <ul>
-<li><strong>Part A: one product line.</strong> The lecture's economy (Aghion and Howitt 1992). Individuals choose between manufacturing and research, and research employment $z^*$ makes them indifferent (slides 27 to 31). Each innovation replaces the incumbent and raises output by the factor $\gamma$. The code solves for $z^*$ and then checks the lecture's formulas against simulated histories: the value of an innovation, the two growth rates and the planner's welfare.</li>
-<li><strong>Part B: many product lines.</strong> The lecture ends where Klette and Kortum (2004) begin (slides 41 and 44): a firm owns several product lines, gains one when it innovates and loses one when a rival does. The code solves the balanced growth path, follows firms one by one, and simulates an economy of 50,000 product lines. Growth, entry, exit and the firm-size distribution all come out of the same list of innovations. This model is not in the lecture slides. The note <a href="week10_klette_kortum.html">Klette–Kortum</a> derives it; read it first.</li>
+<li><strong>Part A: one product line.</strong> The lecture's economy (Aghion and Howitt 1992). Individuals choose between manufacturing and research, and research employment $z^*$ makes them indifferent (slides 48 to 58). Each innovation replaces the incumbent and raises output by the factor $\gamma$. The code solves for $z^*$ and then checks the lecture's formulas against simulated histories: the value of an innovation, the two growth rates and the planner's welfare.</li>
+<li><strong>Part B: many product lines.</strong> The lecture ends where Klette and Kortum (2004) begin (slides 78, 79, 82 and 83): a firm owns several product lines, gains one when it innovates and loses one when a rival does. The code solves the balanced growth path, follows firms one by one, and simulates an economy of 50,000 product lines. Growth, entry, exit and the firm-size distribution all come out of the same list of innovations. This model is not in the lecture slides. The note <a href="week10_klette_kortum.html">Klette–Kortum</a> derives it; read it first.</li>
 </ul>
 <div class="tbl"><table>
 <thead><tr><th></th><th>The object</th><th>The check</th></tr></thead>
@@ -229,10 +229,10 @@ e = simulate_economy(k, b; J = 50_000, T = 300)</code></pre>
 <thead><tr><th>File</th><th>What it holds</th><th>Slides</th></tr></thead>
 <tbody>
 <tr><td colspan="3"><b>Part A: one product line</b></td></tr>
-<tr><td><code>aghion_howitt.jl</code></td><td><code>AghionHowitt</code>, <code>monopoly_price</code>, <code>limit_price</code>, <code>markup</code>, <code>is_drastic</code>, <code>static_equilibrium</code>, <code>innovation_value</code>, <code>profit_ratio</code>, <code>research_return</code>, <code>research_employment</code>, <code>solve_research</code>, <code>growth_rate</code>, <code>expected_output_growth</code>, <code>welfare</code>, <code>planner_research</code></td><td>13–52</td></tr>
-<tr><td><code>innovations.jl</code></td><td><code>waiting_time</code>, <code>innovation_dates</code>, <code>innovation_counts</code>, <code>count_by</code>, <code>discounted_profits</code>, <code>discounted_consumption</code></td><td>7–9, 25–26, 37–39, 44–47</td></tr>
+<tr><td><code>aghion_howitt.jl</code></td><td><code>AghionHowitt</code>, <code>monopoly_price</code>, <code>limit_price</code>, <code>markup</code>, <code>is_drastic</code>, <code>static_equilibrium</code>, <code>innovation_value</code>, <code>profit_ratio</code>, <code>research_return</code>, <code>research_employment</code>, <code>solve_research</code>, <code>growth_rate</code>, <code>expected_output_growth</code>, <code>welfare</code>, <code>planner_research</code></td><td>17 to 78</td></tr>
+<tr><td><code>innovations.jl</code></td><td><code>waiting_time</code>, <code>innovation_dates</code>, <code>innovation_counts</code>, <code>count_by</code>, <code>discounted_profits</code>, <code>discounted_consumption</code></td><td>7 to 9, 39 to 42, 59 to 62, 71 to 73</td></tr>
 <tr><td colspan="3"><b>Part B: many product lines</b></td></tr>
-<tr><td><code>klette_kortum.jl</code></td><td><code>KletteKortum</code>, <code>profit_share</code>, <code>incumbent_intensity</code>, <code>solve_bgp</code>, <code>bellman_residual</code>, <code>size_distribution</code>, <code>firm_mass</code>, <code>firm_shares</code></td><td>53</td></tr>
+<tr><td><code>klette_kortum.jl</code></td><td><code>KletteKortum</code>, <code>profit_share</code>, <code>incumbent_intensity</code>, <code>solve_bgp</code>, <code>bellman_residual</code>, <code>size_distribution</code>, <code>firm_mass</code>, <code>firm_shares</code></td><td>82, 83</td></tr>
 <tr><td><code>firm_dynamics.jl</code></td><td><code>size_generator</code>, <code>solve_firm_value</code>, <code>stationary_sizes</code>, <code>simulate_firms</code>, <code>expected_size</code>, <code>size_variance</code>, <code>exit_probability</code></td><td></td></tr>
 <tr><td><code>economy.jl</code></td><td><code>simulate_economy</code>, <code>size_shares</code></td><td></td></tr>
 </tbody>
@@ -242,7 +242,7 @@ e = simulate_economy(k, b; J = 50_000, T = 300)</code></pre>
 <!-- ================= 4 ================= -->
 <h2 id="prices"><span class="num">PART 4</span>aghion_howitt.jl: prices, wages and profits</h2>
 
-<p>The economy has five parameters, with time in years. The defaults are the lecture's example (slide 31):</p>
+<p>The economy has five parameters, with time in years. The defaults are the lecture's example (slides 57 and 58):</p>
 <pre><code>Base.@kwdef struct AghionHowitt
     L::Float64 = 100.0
     α::Float64 = 0.6
@@ -250,7 +250,7 @@ e = simulate_economy(k, b; J = 50_000, T = 300)</code></pre>
     λ::Float64 = 0.001
     ρ::Float64 = 0.06
 end</code></pre>
-<p>The buyer of engines pays its marginal product, $p = \alpha A y^{\alpha - 1}$ (slide 12). The incumbent would like to charge the monopoly price $w/\alpha$ (slide 15). The previous supplier can still sell the old engine at cost, which caps the price at the limit price $\gamma^{1/\alpha} w$ (slides 17 and 18). The price charged is the lower of the two (slide 19):</p>
+<p>The buyer of engines pays its marginal product, $p = \alpha A y^{\alpha - 1}$ (slides 19 and 20). The incumbent would like to charge the monopoly price $w/\alpha$ (slide 24). The previous supplier can still sell the old engine at cost, which caps the price at the limit price $\gamma^{1/\alpha} w$ (slides 27 to 30). The price charged is the lower of the two (slides 31 and 32):</p>
 $$p = \min\Big\{ \frac{w}{\alpha},\; \gamma^{1/\alpha} w \Big\}, \qquad \text{markup} = \min\Big\{ \frac{1}{\alpha},\; \gamma^{1/\alpha} \Big\} .$$
 <pre><code>monopoly_price(m::AghionHowitt, w) = w / m.α
 limit_price(m::AghionHowitt, w) = m.γ^(1 / m.α) * w
@@ -265,7 +265,7 @@ is_drastic(m::AghionHowitt) = m.γ &gt;= m.α^(-m.α)</code></pre>
 <tr><td>0.6</td><td>1.5</td><td>166.7</td><td>196.6</td><td>166.7</td><td>drastic</td></tr>
 </tbody>
 </table></div>
-<p>Given the quality $A$ and manufacturing employment $y$, the wage is the price over the markup and the profit is the margin times the $y$ engines (slides 20 and 21):</p>
+<p>Given the quality $A$ and manufacturing employment $y$, the wage is the price over the markup and the profit is the margin times the $y$ engines (slides 33 to 36):</p>
 <pre><code>function static_equilibrium(m::AghionHowitt, A, y)
     p = m.α * A * y^(m.α - 1)
     w = p / markup(m)
@@ -276,7 +276,7 @@ end</code></pre>
 <!-- ================= 5 ================= -->
 <h2 id="arrivals"><span class="num">PART 5</span>innovations.jl: the date of the next innovation</h2>
 
-<p>With $z$ researchers, new designs arrive at rate $\lambda z$ (slide 7). Week 9 simulated such a process with a short period: an arrival with probability $\lambda z \Delta t$ in each period. There is an exact way. The time $T$ until the next innovation has the survival probability of slide 23,</p>
+<p>With $z$ researchers, new designs arrive at rate $\lambda z$ (slide 9). Week 9 simulated such a process with a short period: an arrival with probability $\lambda z \Delta t$ in each period. There is an exact way. The time $T$ until the next innovation has the survival probability of slide 40,</p>
 $$\Pr(T \gt s) = e^{-\lambda z s} .$$
 <p>Evaluated at the random date $T$, the right side is a uniform number between 0 and 1. So draw a uniform $U$ and solve $U = e^{-\lambda z T}$ for $T$:</p>
 $$T = -\frac{\log U}{\lambda z} .$$
@@ -295,13 +295,13 @@ end</code></pre><pre><code>function innovation_counts(rate, T; paths = 10_000, s
     rng = Xoshiro(seed)
     return [length(innovation_dates(rate, T, rng)) for _ in 1:paths]
 end</code></pre>
-<figure><img src="week10_code_guide_waiting.png" alt="Two panels. Left, a histogram of 20,000 simulated waiting times between 0 and 200 years, falling from about 0.02 at zero, with the exponential density drawn on top of it. Right, the share of incumbents still in business after s years, falling from 1 to about 0.02 at 200 years, on top of the curve exp(-0.02 s)."><figcaption>Waiting times at rate $\lambda z^* = 0.02$ per year. Left, simulated draws against the density $\lambda z\, e^{-\lambda z s}$. Right, the share still the incumbent after $s$ years against $e^{-\lambda z s}$ (slide 23).</figcaption></figure>
-<p>Across 100,000 draws the mean is 50.0 years, which is $1/(\lambda z^*)$ (slide 33). The share still in business after 10, 50 and 100 years is 0.819, 0.367 and 0.134; the formula gives 0.819, 0.368 and 0.135.</p>
+<figure><img src="week10_code_guide_waiting.png" alt="Two panels. Left, a histogram of 20,000 simulated waiting times between 0 and 200 years, falling from about 0.02 at zero, with the exponential density drawn on top of it. Right, the share of incumbents still in business after s years, falling from 1 to about 0.02 at 200 years, on top of the curve exp(-0.02 s)."><figcaption>Waiting times at rate $\lambda z^* = 0.02$ per year. Left, simulated draws against the density $\lambda z\, e^{-\lambda z s}$. Right, the share still the incumbent after $s$ years against $e^{-\lambda z s}$ (slide 40).</figcaption></figure>
+<p>Across 100,000 draws the mean is 50.0 years, which is $1/(\lambda z^*)$ (slides 61 and 62). The share still in business after 10, 50 and 100 years is 0.819, 0.367 and 0.134; the formula gives 0.819, 0.368 and 0.135.</p>
 
 <!-- ================= 6 ================= -->
 <h2 id="value"><span class="num">PART 6</span>innovations.jl: the value of an innovation</h2>
 
-<p>A blueprint pays $\pi$ per year until the next innovation. Slide 24 discounts the profits and weights them by the survival probability:</p>
+<p>A blueprint pays $\pi$ per year until the next innovation. Slide 41 discounts the profits and weights them by the survival probability:</p>
 $$V = \int_0^\infty e^{-\rho s}\, e^{-\lambda z s}\, \pi\, ds = \frac{\pi}{\rho + \lambda z} .$$
 <pre><code>innovation_value(π, ρ, hazard) = π / (ρ + hazard)</code></pre>
 <p>The simulation takes the same expectation one history at a time. Draw the date $T$ at which the incumbent is displaced, and add up the discounted profits earned until then, $\pi (1 - e^{-\rho T})/\rho$:</p>
@@ -309,16 +309,16 @@ $$V = \int_0^\infty e^{-\rho s}\, e^{-\lambda z s}\, \pi\, ds = \frac{\pi}{\rho 
     rng = Xoshiro(seed)
     return [π * (1 - exp(-ρ * waiting_time(hazard, rng))) / ρ for _ in 1:draws]
 end</code></pre>
-<p>With the numbers of slide 26, profits of 100, $\rho = 0.05$ and a displacement rate of 0.10, the average of 100,000 histories is 666.8 with a standard error of 1.5. The formula gives $100/0.15 = 666.7$. A firm that is never displaced would be worth $100/0.05 = 2{,}000$.</p>
+<p>With the numbers of slides 45 and 46, profits of 100, $\rho = 0.05$ and a displacement rate of 0.10, the average of 100,000 histories is 666.8 with a standard error of 1.5. The formula gives $100/0.15 = 666.7$. A firm that is never displaced would be worth $100/0.05 = 2{,}000$.</p>
 
 <!-- ================= 7 ================= -->
 <h2 id="research"><span class="num">PART 7</span>aghion_howitt.jl: who does research</h2>
 
-<p>An individual is indifferent between the two occupations when $w_k = \lambda V_{k+1}$ (slide 27). The next incumbent's profit is $\pi_{k+1} = \varphi\, w_k (L - z)$, with $\varphi = \frac{1-\alpha}{\alpha}\gamma$ for a drastic innovation (slide 29). So the return to research relative to the wage is (slide 30)</p>
+<p>An individual is indifferent between the two occupations when $w_k = \lambda V_{k+1}$ (slides 48 and 49). The next incumbent's profit is $\pi_{k+1} = \varphi\, w_k (L - z)$, with $\varphi = \frac{1-\alpha}{\alpha}\gamma$ for a drastic innovation (slides 52 to 54). So the return to research relative to the wage is (slides 55 and 56)</p>
 $$\mathcal{R}(z) = \frac{\lambda V_{k+1}}{w_k} = \frac{\lambda \varphi (L - z)}{\rho + \lambda z} .$$
 <pre><code>profit_ratio(m::AghionHowitt) = (markup(m) - 1) * m.γ
 research_return(m::AghionHowitt, z) = m.λ * profit_ratio(m) * (m.L - z) / (m.ρ + m.λ * z)</code></pre>
-<p>Setting $\mathcal{R}(z) = 1$ gives the formula of slide 29. <code>solve_research</code> finds the same number by bisection, which needs only that $\mathcal{R}$ falls with $z$ (slide 30):</p>
+<p>Setting $\mathcal{R}(z) = 1$ gives the formula of slides 52 to 54. <code>solve_research</code> finds the same number by bisection, which needs only that $\mathcal{R}$ falls with $z$ (slides 55 and 56):</p>
 <pre><code>research_employment(m::AghionHowitt) = max(0.0, (profit_ratio(m) * m.L - m.ρ / m.λ) / (1 + profit_ratio(m)))</code></pre><pre><code>function solve_research(m::AghionHowitt; tol = 1e-10, maxiter = 200)
     history = Tuple{Float64,Float64}[]
     research_return(m, 0.0) &lt;= 1 &amp;&amp; return 0.0, history
@@ -333,27 +333,27 @@ research_return(m::AghionHowitt, z) = m.λ * profit_ratio(m) * (m.L - z) / (m.ρ
     end
     return z, history
 end</code></pre>
-<figure><img src="week10_code_guide_return.png" alt="A curve that falls from 1.67 at zero researchers to zero at 100 researchers, a dashed horizontal line at one, and a dot where they cross at 20 researchers."><figcaption>The return to research relative to the wage (slide 31). Left of $z^* = 20$ research pays more than manufacturing; right of it, less.</figcaption></figure>
+<figure><img src="week10_code_guide_return.png" alt="A curve that falls from 1.67 at zero researchers to zero at 100 researchers, a dashed horizontal line at one, and a dot where they cross at 20 researchers."><figcaption>The return to research relative to the wage (slides 57 and 58). Left of $z^* = 20$ research pays more than manufacturing; right of it, less.</figcaption></figure>
 <p>The formula gives $z^* = 20$, and the bisection reaches 20.0000 in 34 steps. At $z^*$ and $A = 1$ the wage is 0.0624, the next blueprint is worth $V = 62.38$, and $\lambda V = 0.0624$.</p>
 
 <!-- ================= 8 ================= -->
 <h2 id="growth"><span class="num">PART 8</span>Growth comes in steps</h2>
 
-<p>Output is $Y_t = Y_0 \gamma^{N_t}$, with $N_t$ the number of innovations so far (slide 32). It is flat between innovations and jumps by the factor $\gamma$ at each. The lecture has two growth rates, and they differ (slides 32 and 37):</p>
+<p>Output is $Y_t = Y_0 \gamma^{N_t}$, with $N_t$ the number of innovations so far (slides 59 and 60). It is flat between innovations and jumps by the factor $\gamma$ at each. The lecture has two growth rates, and they differ (slides 59, 60, 71 and 72):</p>
 $$\frac{\mathbb{E}[\log Y_t] - \log Y_0}{t} = \lambda z \log\gamma, \qquad \frac{\log \mathbb{E}[Y_t] - \log Y_0}{t} = \lambda z (\gamma - 1) .$$
 <pre><code>growth_rate(m::AghionHowitt, z) = m.λ * z * log(m.γ)
 growth_rate(m::AghionHowitt) = growth_rate(m, research_employment(m))
 expected_output_growth(m::AghionHowitt, z) = m.λ * z * (m.γ - 1)</code></pre>
-<figure><img src="week10_code_guide_growth.png" alt="Two panels over 200 years. Left, five staircases of log output, each flat for long stretches and jumping by 0.41 at each innovation, around a dashed straight line that reaches 1.62. Right, two pairs of lines that lie on top of each other: the mean of log output on the lower formula line reaching 1.62, and the log of mean output on the upper formula line reaching 2.0."><figcaption>Left, log output on five histories against the expected log change $g\,t$ (slide 32). Right, across 20,000 histories: the mean of log output grows at $\lambda z \log\gamma = 0.81\%$ per year, and the log of mean output at $\lambda z(\gamma - 1) = 1\%$.</figcaption></figure>
+<figure><img src="week10_code_guide_growth.png" alt="Two panels over 200 years. Left, five staircases of log output, each flat for long stretches and jumping by 0.41 at each innovation, around a dashed straight line that reaches 1.62. Right, two pairs of lines that lie on top of each other: the mean of log output on the lower formula line reaching 1.62, and the log of mean output on the upper formula line reaching 2.0."><figcaption>Left, log output on five histories against the expected log change $g\,t$ (slides 59 and 60). Right, across 20,000 histories: the mean of log output grows at $\lambda z \log\gamma = 0.81\%$ per year, and the log of mean output at $\lambda z(\gamma - 1) = 1\%$.</figcaption></figure>
 <p>Over 100 years and 100,000 histories the number of innovations has mean 2.004 and variance 2.009, against $\lambda z^* t = 2$ for both. The mean of log output grows at 0.0081 per year and the log of mean output at 0.0100, as the formulas say.</p>
-<p>The scale effect of slide 35: with $L = 80$, <code>research_employment</code> gives $z^* = 10$ and growth of 0.41%; with $L = 100$, $z^* = 20$ and 0.81%.</p>
+<p>The scale effect of slides 65 to 67: with $L = 80$, <code>research_employment</code> gives $z^* = 10$ and growth of 0.41%; with $L = 100$, $z^* = 20$ and 0.81%.</p>
 
 <!-- ================= 9 ================= -->
 <h2 id="planner"><span class="num">PART 9</span>aghion_howitt.jl: the planner</h2>
 
-<p>With a constant number $z$ of researchers, expected lifetime utility is (slide 38)</p>
+<p>With a constant number $z$ of researchers, expected lifetime utility is (slide 73)</p>
 $$U(z) = \mathbb{E}_0 \int_0^\infty e^{-\rho t} A_t (L - z)^\alpha\, dt = \frac{A_0 (L - z)^\alpha}{\rho - \lambda z (\gamma - 1)} ,$$
-<p>and the planner's choice is $z^{SP} = (L - \alpha\rho/b)/(1 - \alpha)$ with $b = \lambda(\gamma - 1)$ (slide 40):</p>
+<p>and the planner's choice is $z^{SP} = (L - \alpha\rho/b)/(1 - \alpha)$ with $b = \lambda(\gamma - 1)$ (slides 75 to 77):</p>
 <pre><code>function welfare(m::AghionHowitt, z; A0 = 1.0)
     discount = m.ρ - expected_output_growth(m, z)
     discount &gt; 0 || throw(ArgumentError("welfare is infinite: ρ must exceed λ z (γ - 1)"))
@@ -388,7 +388,7 @@ end</code></pre>
 <tr><td>70</td><td>307.85</td><td>306.01</td><td>1.53</td></tr>
 </tbody>
 </table></div>
-<p>The market does too little research here, $z^* = 20$ against $z^{SP} = 70$. With a smaller step it does too much (slide 40): at $\gamma = 1.375$ the code gives $z^* = 16.52$ and $z^{SP} = 10$.</p>
+<p>The market does too little research here, $z^* = 20$ against $z^{SP} = 70$. With a smaller step it does too much (slides 75 to 77): at $\gamma = 1.375$ the code gives $z^* = 16.52$ and $z^{SP} = 10$.</p>
 <figure><img src="week10_code_guide_planner.png" alt="Two lines against the quality step from 1.36 to 1.59. The market&#x27;s research employment is almost flat, rising from 16 to 22. The planner&#x27;s rises steeply from 0 to 97. They cross near a step of 1.39."><figcaption>Research employment against the quality step $\gamma$. Left of the crossing the market does too much research; right of it, too little.</figcaption></figure>
 
 <!-- ================= 10 ================= -->
@@ -698,7 +698,7 @@ size_shares(e.lines, 5), firm_shares(b.z, b.z_e, 5)</code></pre>
 <thead><tr><th>You see</th><th>Cause and fix</th></tr></thead>
 <tbody>
 <tr><td>Your simulated numbers differ from this page in the third decimal</td><td>Sampling noise, if you changed the number of histories or the seed. With the defaults and the same Julia version they match exactly.</td></tr>
-<tr><td><code>welfare</code> stops with "welfare is infinite"</td><td>$\rho \le \lambda z(\gamma - 1)$: expected consumption grows faster than it is discounted. The planner's problem needs $\rho \gt \lambda L(\gamma - 1)$ (slide 38).</td></tr>
+<tr><td><code>welfare</code> stops with "welfare is infinite"</td><td>$\rho \le \lambda z(\gamma - 1)$: expected consumption grows faster than it is discounted. The planner's problem needs $\rho \gt \lambda L(\gamma - 1)$ (slide 73).</td></tr>
 <tr><td>The simulated $U(z)$ is far from the formula for large $z$</td><td>A few histories with many early innovations carry most of the average, so its standard error is large. Print the standard error, and raise <code>paths</code>.</td></tr>
 <tr><td><code>research_employment</code> returns 0</td><td>$\mathcal{R}(0) \le 1$: research does not pay even when nobody else does it. Check <code>is_drastic(m)</code>: a small $\gamma$ makes the limit price bind and lowers $\varphi$.</td></tr>
 <tr><td><code>solve_bgp</code> stops with "no entry at these parameters"</td><td>The entry cost is too high for the other parameters, so the formula gives $z_e \le 0$. Lower $\psi$ or raise $L$.</td></tr>

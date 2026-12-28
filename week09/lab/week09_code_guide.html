@@ -191,8 +191,8 @@ git pull</code></pre>
 <h2 id="idea"><span class="num">PART 2</span>What this week adds</h2>
 <p>Week 8 solved one HJB equation with no randomness. This week adds randomness, in two kinds, and then a whole distribution of households.</p>
 <ul>
-<li><strong>Part A: simulating randomness in continuous time.</strong> A diffusion $dx = \mu(x)\, dt + \sigma(x)\, dW$ is built, as in the lecture, from a random walk with a short period $\Delta t$ (slides 5 to 13). The same short step simulates it: the Euler-Maruyama scheme. A Poisson process is an event that arrives with probability $\lambda \Delta t$ in each short period (slides 14 to 16). Each simulator is checked against the means and variances of the lecture.</li>
-<li><strong>Part B: the Huggett model in continuous time.</strong> Households save and their income switches between $y_1$ and $y_2$ at Poisson rates (slides 40 to 48). Week 8's upwind scheme and implicit method solve the HJB equation, now with two income states and a borrowing limit. The stationary distribution comes from the <em>transpose</em> of the same matrix, $\mathbf{A}'\mathbf{g} = 0$, and the interest rate from bisection on asset supply.</li>
+<li><strong>Part A: simulating randomness in continuous time.</strong> A diffusion $dx = \mu(x)\, dt + \sigma(x)\, dW$ is built, as in the lecture, from a random walk with a short period $\Delta t$ (slides 6 to 24). The same short step simulates it: the Euler-Maruyama scheme. A Poisson process is an event that arrives with probability $\lambda \Delta t$ in each short period (slides 25 to 33). Each simulator is checked against the means and variances of the lecture.</li>
+<li><strong>Part B: the Huggett model in continuous time.</strong> Households save and their income switches between $y_1$ and $y_2$ at Poisson rates (slides 75 to 91). Week 8's upwind scheme and implicit method solve the HJB equation, now with two income states and a borrowing limit. The stationary distribution comes from the <em>transpose</em> of the same matrix, $\mathbf{A}'\mathbf{g} = 0$, and the interest rate from bisection on asset supply.</li>
 </ul>
 <div class="tbl"><table>
 <thead><tr><th></th><th>The object</th><th>The check</th></tr></thead>
@@ -218,20 +218,20 @@ eq = solve_equilibrium(m)</code></pre>
 <thead><tr><th>File</th><th>What it holds</th><th>Slides</th></tr></thead>
 <tbody>
 <tr><td colspan="3"><b>Part A: simulating randomness</b></td></tr>
-<tr><td><code>diffusions.jl</code></td><td><code>Diffusion</code>, <code>brownian_motion</code>, <code>ornstein_uhlenbeck</code>, <code>geometric_brownian_motion</code>, <code>simulate</code>, <code>ou_mean</code>, <code>ou_variance</code>, <code>simulate_ou_exact</code>, <code>poisson_count</code>, <code>two_state_path</code>, <code>time_shares</code></td><td>5–17</td></tr>
+<tr><td><code>diffusions.jl</code></td><td><code>Diffusion</code>, <code>brownian_motion</code>, <code>ornstein_uhlenbeck</code>, <code>geometric_brownian_motion</code>, <code>simulate</code>, <code>ou_mean</code>, <code>ou_variance</code>, <code>simulate_ou_exact</code>, <code>poisson_count</code>, <code>two_state_path</code>, <code>time_shares</code></td><td>6 to 33</td></tr>
 <tr><td colspan="3"><b>Part B: the Huggett model</b></td></tr>
-<tr><td><code>huggett.jl</code></td><td><code>Huggett</code>, <code>asset_grid</code>, <code>upwind</code>, <code>drift_matrix</code>, <code>switching_matrix</code>, <code>transition_matrix</code>, <code>hjb_residual</code>, <code>solve_hjb</code></td><td>40–46</td></tr>
-<tr><td><code>distribution.jl</code></td><td><code>stationary_density</code>, <code>kf_step</code>, <code>kf_path</code>, <code>simulate_households</code></td><td>47, 56–59</td></tr>
-<tr><td><code>equilibrium.jl</code></td><td><code>asset_supply</code>, <code>solve_equilibrium</code></td><td>41, 48</td></tr>
+<tr><td><code>huggett.jl</code></td><td><code>Huggett</code>, <code>asset_grid</code>, <code>upwind</code>, <code>drift_matrix</code>, <code>switching_matrix</code>, <code>transition_matrix</code>, <code>hjb_residual</code>, <code>solve_hjb</code></td><td>75 to 88</td></tr>
+<tr><td><code>distribution.jl</code></td><td><code>stationary_density</code>, <code>kf_step</code>, <code>kf_path</code>, <code>simulate_households</code></td><td>77, 89, 90, 102 to 109</td></tr>
+<tr><td><code>equilibrium.jl</code></td><td><code>asset_supply</code>, <code>solve_equilibrium</code></td><td>78, 91</td></tr>
 </tbody>
 </table></div>
 <p>Nothing in <code>src/</code> plots, prints or times. In <code>run/</code>, <code>diffusions.jl</code> and <code>huggett.jl</code> print the tables on this page, <code>plotting.jl</code> holds the plotting helpers, and <code>make_figures.jl</code> draws the figures below.</p>
 
 <!-- ================= 4 ================= -->
 <h2 id="euler"><span class="num">PART 4</span>diffusions.jl: the Euler-Maruyama step</h2>
-<p>Slides 5 to 8 build Brownian motion from a random walk. Let a period last $\Delta t$. For the change over one unit of time to stay $N(0, 1)$, each period's move must have variance $\Delta t$:</p>
+<p>Slides 6 to 12 build Brownian motion from a random walk. Let a period last $\Delta t$. For the change over one unit of time to stay $N(0, 1)$, each period's move must have variance $\Delta t$:</p>
 $$W(t + \Delta t) = W(t) + \sqrt{\Delta t}\; \varepsilon_t, \qquad \varepsilon_t \sim N(0, 1).$$
-<p>A diffusion $dx = \mu(x)\, dt + \sigma(x)\, dW$ (slide 11) adds a drift and scales the move. Over one short period, the <strong>Euler-Maruyama</strong> step is</p>
+<p>A diffusion $dx = \mu(x)\, dt + \sigma(x)\, dW$ (slides 16 and 17) adds a drift and scales the move. Over one short period, the <strong>Euler-Maruyama</strong> step is</p>
 $$x(t + \Delta t) = x(t) + \mu\big(x(t)\big)\, \Delta t + \sigma\big(x(t)\big) \sqrt{\Delta t}\; \varepsilon_t .$$
 <p>A <code>Diffusion</code> holds the two functions $\mu(x)$ and $\sigma(x)$, so one simulator serves every process:</p>
 <pre><code>struct Diffusion{F,G}
@@ -252,16 +252,16 @@ geometric_brownian_motion(; μ = 0.05, σ = 0.2) = Diffusion(x -&gt; μ * x, x -
     return t, X
 end</code></pre>
 <p>All paths draw their shocks, one after another, from one generator started at <code>seed</code>. So a run gives the same paths every time, and two processes simulated with the same seed get the same shocks $\varepsilon_t$.</p>
-<figure><img src="week09_code_guide_rw_limit.png" alt="One Brownian path over four units of time in light grey, and on top of it three step functions that read the path every 1, every 1/4 and every 1/64 of a unit of time. The step function with period 1 has four flat steps; the one with period 1/64 follows the grey path closely."><figcaption>One Brownian path read every $\Delta t$ (slides 6 to 8). Each random walk is the path seen with a coarser period; as $\Delta t$ falls, the walk fills in the path.</figcaption></figure>
+<figure><img src="week09_code_guide_rw_limit.png" alt="One Brownian path over four units of time in light grey, and on top of it three step functions that read the path every 1, every 1/4 and every 1/64 of a unit of time. The step function with period 1 has four flat steps; the one with period 1/64 follows the grey path closely."><figcaption>One Brownian path read every $\Delta t$ (slides 10 to 12). Each random walk is the path seen with a coarser period; as $\Delta t$ falls, the walk fills in the path.</figcaption></figure>
 <p>Across 10,000 paths, <code>run/diffusions.jl</code> finds $\operatorname{Var} W(t)$ = 1.007, 1.995 and 4.026 at $t$ = 1, 2 and 4.</p>
 
 <!-- ================= 5 ================= -->
 <h2 id="ou"><span class="num">PART 5</span>diffusions.jl: Brownian motion and Ornstein-Uhlenbeck</h2>
-<p>Brownian motion is not stationary: its variance $\sigma^2 t$ grows for ever. The Ornstein-Uhlenbeck process (slide 12) pulls $x$ back towards $\bar{x}$, more strongly the further away it is:</p>
+<p>Brownian motion is not stationary: its variance $\sigma^2 t$ grows for ever. The Ornstein-Uhlenbeck process (slides 18 and 19) pulls $x$ back towards $\bar{x}$, more strongly the further away it is:</p>
 $$dx = \theta (\bar{x} - x)\, dt + \sigma\, dW, \qquad \mathbb{E}[x(t)] = \bar{x} + (x_0 - \bar{x}) e^{-\theta t}, \qquad \operatorname{Var}[x(t)] = \frac{\sigma^2}{2\theta}\big(1 - e^{-2\theta t}\big).$$
 <p>The mean forgets $x_0$ at rate $\theta$, and the variance settles at $\sigma^2 / (2\theta)$, the variance of the stationary distribution $N(\bar{x}, \sigma^2/(2\theta))$.</p>
 <pre><code>ou_mean(x0, t; θ = 1.0, x̄ = 0.0) = x̄ + (x0 - x̄) * exp(-θ * t)
-ou_variance(t; θ = 1.0, σ = 1.0) = σ^2 * (1 - exp(-2θ * t)) / (2θ)</code></pre><figure><img src="week09_code_guide_bm_ou.png" alt="Two panels over ten units of time with twenty paths each, driven by the same shocks. Left, Brownian motion: the paths spread out, and an orange band at plus and minus two standard deviations widens to about plus and minus 6.3. Right, Ornstein-Uhlenbeck with theta 0.5: the paths stay between about minus 3 and plus 3, and the orange band levels off at plus and minus 2 after about three units of time."><figcaption>The same shocks, two drifts (slide 13). The band is two standard deviations either side of the mean: $\pm 2\sqrt{t}$ on the left, settling at $\pm 2\sigma/\sqrt{2\theta} = \pm 2$ on the right.</figcaption></figure>
+ou_variance(t; θ = 1.0, σ = 1.0) = σ^2 * (1 - exp(-2θ * t)) / (2θ)</code></pre><figure><img src="week09_code_guide_bm_ou.png" alt="Two panels over ten units of time with twenty paths each, driven by the same shocks. Left, Brownian motion: the paths spread out, and an orange band at plus and minus two standard deviations widens to about plus and minus 6.3. Right, Ornstein-Uhlenbeck with theta 0.5: the paths stay between about minus 3 and plus 3, and the orange band levels off at plus and minus 2 after about three units of time."><figcaption>The same shocks, two drifts (slides 23 and 24). The band is two standard deviations either side of the mean: $\pm 2\sqrt{t}$ on the left, settling at $\pm 2\sigma/\sqrt{2\theta} = \pm 2$ on the right.</figcaption></figure>
 <p><strong>The step matters.</strong> With $\Delta t = 1$, Euler-Maruyama turns Ornstein-Uhlenbeck into the lecture's AR(1), $x_{t+1} = \theta\bar{x} + (1-\theta) x_t + \sigma \varepsilon_t$. Its autocorrelation is $1 - \theta \Delta t$, where the true one is $e^{-\theta\Delta t}$, so its long-run variance is too large:</p>
 $$\operatorname{Var}_{\text{Euler}} = \frac{\sigma^2 \Delta t}{1 - (1 - \theta\Delta t)^2} = \frac{\sigma^2}{\theta\,(2 - \theta\Delta t)} \;>\; \frac{\sigma^2}{2\theta}.$$
 <p>For Ornstein-Uhlenbeck there is also an exact step: given $x(t)$, $x(t + \Delta t)$ is normal with the mean and variance above, with $t$ replaced by $\Delta t$.</p>
@@ -290,7 +290,7 @@ end</code></pre><figure><img src="week09_code_guide_ou_variance.png" alt="The va
 
 <!-- ================= 6 ================= -->
 <h2 id="poisson"><span class="num">PART 6</span>diffusions.jl: the Poisson process</h2>
-<p>In each period of length $\Delta t$, an event arrives with probability $\lambda\Delta t$ (slide 14). The count $N(t)$ of events up to $t$ has $\mathbb{E}[N(t)] = \operatorname{Var}[N(t)] = \lambda t$.</p>
+<p>In each period of length $\Delta t$, an event arrives with probability $\lambda\Delta t$ (slide 28). The count $N(t)$ of events up to $t$ has $\mathbb{E}[N(t)] = \operatorname{Var}[N(t)] = \lambda t$.</p>
 <pre><code>function poisson_count(λ; T = 10.0, Δt = 0.01, paths = 1, seed = 1)
     rng = Xoshiro(seed)
     n = round(Int, T / Δt)
@@ -301,7 +301,7 @@ end</code></pre><figure><img src="week09_code_guide_ou_variance.png" alt="The va
     end
     return t, N
 end</code></pre>
-<p>Income in Part B is a state that switches (slide 15): it leaves $y_1$ at rate $\lambda_1$ and $y_2$ at rate $\lambda_2$. In the long run the flows out of the two states balance, $\lambda_1 g_1 = \lambda_2 g_2$, so a household spends a share $\lambda_2/(\lambda_1 + \lambda_2)$ of its time with low income.</p>
+<p>Income in Part B is a state that switches (slides 30 and 31): it leaves $y_1$ at rate $\lambda_1$ and $y_2$ at rate $\lambda_2$. In the long run the flows out of the two states balance, $\lambda_1 g_1 = \lambda_2 g_2$, so a household spends a share $\lambda_2/(\lambda_1 + \lambda_2)$ of its time with low income.</p>
 <pre><code>function two_state_path(λ1, λ2; T = 100.0, Δt = 0.01, start = 1, seed = 1)
     rng = Xoshiro(seed)
     n = round(Int, T / Δt)
@@ -318,7 +318,7 @@ end</code></pre><pre><code>time_shares(j) = (count(==(1), j) / length(j), count(
 
 <!-- ================= 7 ================= -->
 <h2 id="upwind"><span class="num">PART 7</span>huggett.jl: the household and the upwind scheme</h2>
-<p>Part B is the Huggett model of slides 40 and 41. The HJB equation has one line per income state; the last term is the expected gain from a switch:</p>
+<p>Part B is the Huggett model of slides 75 to 78. The HJB equation has one line per income state; the last term is the expected gain from a switch:</p>
 $$\rho V_1(a) = \max_c \; u(c) + V_1'(a)(y_1 + r a - c) + \lambda_1 \big( V_2(a) - V_1(a) \big),$$
 <p>and the same for state 2 with the indices swapped, with $a \ge -\phi$. The defaults are $\gamma = 2$, $\rho = 0.05$, $y = (0.1, 0.2)$, $\lambda = (1.2, 1.2)$ and $\phi = 0.15$, on 1,000 wealth points from $-\phi$ to 1, so $\Delta a = 0.00115$. Almost no household holds more than 0.5, so the top of the grid is far from where the action is.</p>
 <pre><code>Base.@kwdef struct Huggett
@@ -333,7 +333,7 @@ end</code></pre><pre><code>function asset_grid(m::Households)
     a = collect(range(-m.ϕ, m.amax; length = m.I))
     return a, a[2] - a[1]
 end</code></pre>
-<p>The upwind scheme is week 8's, run on both columns of $V$ at once. What is new is the borrowing limit. Slide 43: it enters as a <strong>boundary condition</strong>, $V_i'(-\phi) \ge u'(y_i - r\phi)$. The code puts $u'(y_i - r\phi)$ in the missing backward difference at $-\phi$, so backward saving there is exactly zero and no one moves below the limit.</p>
+<p>The upwind scheme is week 8's, run on both columns of $V$ at once. What is new is the borrowing limit. Slide 81: it enters as a <strong>boundary condition</strong>, $V_i'(-\phi) \ge u'(y_i - r\phi)$. The code puts $u'(y_i - r\phi)$ in the missing backward difference at $-\phi$, so backward saving there is exactly zero and no one moves below the limit.</p>
 <pre><code>function upwind(V, a, Δa, r, m::Households)
     (; γ) = m
     I, y = length(a), income_grid(m)
@@ -359,7 +359,7 @@ end</code></pre>
 
 <!-- ================= 8 ================= -->
 <h2 id="matrix"><span class="num">PART 8</span>huggett.jl: the matrix A</h2>
-<p>Stack $V_1$ at all $I$ grid points, then $V_2$. The discretised HJB is $\rho \mathbf{V} = \mathbf{u} + \mathbf{A}\mathbf{V}$, with $\mathbf{A}$ a $2I \times 2I$ matrix in two parts (slide 45):</p>
+<p>Stack $V_1$ at all $I$ grid points, then $V_2$. The discretised HJB is $\rho \mathbf{V} = \mathbf{u} + \mathbf{A}\mathbf{V}$, with $\mathbf{A}$ a $2I \times 2I$ matrix in two parts (slides 85 to 87):</p>
 <ul>
 <li>the <strong>drift</strong>, week 8's tridiagonal matrix once for each state: row $k$ moves to the point below at rate $X_k = -\min(s_{k,B}, 0)/\Delta a$ and to the point above at rate $Z_k = \max(s_{k,F}, 0)/\Delta a$, with $-X_k - Z_k$ on the diagonal</li>
 <li>the <strong>switches</strong>: from state 1 to state 2 at rate $\lambda_1$, at the same wealth, so $I$ entries to the right of the diagonal, and back at rate $\lambda_2$</li>
@@ -377,11 +377,11 @@ end</code></pre><pre><code>function switching_matrix(m::Huggett)
     λ1, λ2 = m.λ
     return [-λ1*Id λ1*Id; λ2*Id -λ2*Id]
 end</code></pre><pre><code>transition_matrix(p, Δa, m::Huggett) = drift_matrix(p, Δa) + switching_matrix(m)</code></pre>
-<p>Every off-diagonal entry is a rate of moving to another point, and every row sums to zero (to $4 \times 10^{-15}$ in <code>run/huggett.jl</code>). With $I = 1{,}000$ the matrix has 4 million entries and 5,998 non-zero ones: four diagonals, as on slide 46.</p>
+<p>Every off-diagonal entry is a rate of moving to another point, and every row sums to zero (to $4 \times 10^{-15}$ in <code>run/huggett.jl</code>). With $I = 1{,}000$ the matrix has 4 million entries and 5,998 non-zero ones: four diagonals, as on slide 88.</p>
 
 <!-- ================= 9 ================= -->
 <h2 id="implicit"><span class="num">PART 9</span>huggett.jl: the implicit method</h2>
-<p>$\mathbf{A}$ depends on $\mathbf{V}$ through the saving policy, so the HJB equation is non-linear. Week 8's implicit method holds the policy at $\mathbf{V}^n$ fixed and solves one sparse linear system for all $2I$ values (slide 45):</p>
+<p>$\mathbf{A}$ depends on $\mathbf{V}$ through the saving policy, so the HJB equation is non-linear. Week 8's implicit method holds the policy at $\mathbf{V}^n$ fixed and solves one sparse linear system for all $2I$ values (slides 85 to 87):</p>
 $$\Big[ \Big(\rho + \frac{1}{h}\Big) \mathbf{I} - \mathbf{A}^n \Big] \mathbf{V}^{n+1} = \mathbf{u}^n + \frac{1}{h} \mathbf{V}^n .$$
 <pre><code>function hjb_residual(V, a, Δa, r, m::Households)
     p = upwind(V, a, Δa, r, m)
@@ -408,9 +408,9 @@ end</code></pre>
 
 <!-- ================= 10 ================= -->
 <h2 id="kf"><span class="num">PART 10</span>distribution.jl: A&#x27;g = 0</h2>
-<p>The stationary density solves the Kolmogorov forward equation (slide 44),</p>
+<p>The stationary density solves the Kolmogorov forward equation (slide 77),</p>
 $$0 = -\frac{d}{da}\big[ s_1(a) g_1(a) \big] - \lambda_1 g_1(a) + \lambda_2 g_2(a),$$
-<p>and the same for state 2. On the grid it is $\mathbf{A}'\mathbf{g} = 0$: the same matrix, transposed (slide 47). Row $k$ of $\mathbf{A}$ says where mass at point $k$ goes; column $k$ says where mass arriving at $k$ comes from. The toy example in the lecture appendix (slides 56 to 59) builds this transpose by hand on three grid points.</p>
+<p>and the same for state 2. On the grid it is $\mathbf{A}'\mathbf{g} = 0$: the same matrix, transposed (slide 90). Row $k$ of $\mathbf{A}$ says where mass at point $k$ goes; column $k$ says where mass arriving at $k$ comes from. The toy example in the lecture appendix (slides 102 to 109) builds this transpose by hand on three grid points.</p>
 <p>Every row of $\mathbf{A}$ sums to zero, so $\mathbf{A}'\mathbf{g} = 0$ fixes $\mathbf{g}$ only up to scale. The code replaces the first equation by $\Delta a \sum_k \big( g_1(a_k) + g_2(a_k) \big) = 1$:</p>
 <pre><code>function stationary_density(sol::HJBSolution)
     M = sparse(transpose(sol.A))
@@ -469,10 +469,10 @@ end</code></pre>
 
 <!-- ================= 12 ================= -->
 <h2 id="equilibrium"><span class="num">PART 12</span>equilibrium.jl: the interest rate</h2>
-<p>Bonds are in zero net supply (slide 41): in equilibrium</p>
+<p>Bonds are in zero net supply (slide 78): in equilibrium</p>
 $$S(r) = \int_{-\phi}^{\infty} a\, g_1(a)\, da + \int_{-\phi}^{\infty} a\, g_2(a)\, da = 0 .$$
 <pre><code>asset_supply(sol::HJBSolution, g) = sol.Δa * sum(sol.a .* (g[:, 1] .+ g[:, 2]))</code></pre>
-<p>$S(r)$ rises with $r$ and explodes as $r$ approaches $\rho$ (slide 48). Bisection raises $r$ when households want to borrow on net, $S(r) < 0$, and lowers it when they want to lend:</p>
+<p>$S(r)$ rises with $r$ and explodes as $r$ approaches $\rho$ (slide 91). Bisection raises $r$ when households want to borrow on net, $S(r) < 0$, and lowers it when they want to lend:</p>
 <pre><code>function solve_equilibrium(m::Huggett; rmin = 0.0, rmax = 0.049, tol = 1e-6, maxiter = 60)
     lo, hi = rmin, rmax
     V = nothing
@@ -495,8 +495,8 @@ end</code></pre><figure><img src="week09_code_guide_supply.png" alt="Asset suppl
 
 <!-- ================= 13 ================= -->
 <h2 id="diffusion"><span class="num">PART 13</span>income_diffusion.jl: a continuum of income types</h2>
-<p>Income now follows an Ornstein-Uhlenbeck diffusion, $dz = \theta(\bar{z} - z)\, dt + \sigma\, dW$, kept in $[z_{\min}, z_{\max}]$ by reflecting barriers, instead of switching between two values (slides 47 to 49). The HJB equation gains $V_z\, \theta(\bar{z} - z) + \frac{\sigma^2}{2} V_{zz}$. The type <code>IncomeDiffusion</code> has the same fields as <code>Huggett</code> for the household and the wealth grid, plus $\bar{z} = 1$, $\theta = 0.3$, $\sigma = 0.1$ and $J = 40$ income points on $[0.5, 1.5]$. Both are <code>Households</code>, so <code>upwind</code>, <code>solve_hjb</code> and <code>stationary_density</code> work for either: only the matrix of income moves is new.</p>
-<p>On the income grid, $V_z$ is the upwind difference and $V_{zz}$ the three-point difference of slide 28. Together they give a $J \times J$ matrix $\Lambda$: income moves only to a neighbouring point, and every row sums to zero. The reflecting barriers remove the move below $z_1$ and the move above $z_J$:</p>
+<p>Income now follows an Ornstein-Uhlenbeck diffusion, $dz = \theta(\bar{z} - z)\, dt + \sigma\, dW$, kept in $[z_{\min}, z_{\max}]$ by reflecting barriers, instead of switching between two values (slides 92 to 95). The HJB equation gains $V_z\, \theta(\bar{z} - z) + \frac{\sigma^2}{2} V_{zz}$. The type <code>IncomeDiffusion</code> has the same fields as <code>Huggett</code> for the household and the wealth grid, plus $\bar{z} = 1$, $\theta = 0.3$, $\sigma = 0.1$ and $J = 40$ income points on $[0.5, 1.5]$. Both are <code>Households</code>, so <code>upwind</code>, <code>solve_hjb</code> and <code>stationary_density</code> work for either: only the matrix of income moves is new.</p>
+<p>On the income grid, $V_z$ is the upwind difference and $V_{zz}$ the three-point difference of slide 54. Together they give a $J \times J$ matrix $\Lambda$: income moves only to a neighbouring point, and every row sums to zero. The reflecting barriers remove the move below $z_1$ and the move above $z_J$:</p>
 <pre><code>function income_generator(m::IncomeDiffusion)
     z = income_grid(m)
     Δz = z[2] - z[1]

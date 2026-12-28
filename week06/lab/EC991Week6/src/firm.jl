@@ -3,7 +3,7 @@
     choice_value!(h, i, EV, p, s, eco)
 
 The value of choosing employment n, for a firm with productivity z_i, before any
-firing tax (tutorial slide 7):
+firing tax (tutorial slides 19 and 20):
 
     h(z_i, n) = p z_i n^η - n - p c_f + β max{ -τ n,  Σ_j F_ij V(z_j, n) }.
 
@@ -29,7 +29,7 @@ end
     best_employment!(Vrow, polrow, h, n, τ)
 
 The best employment n for every inherited employment m on the grid, at one z
-(tutorial slide 7):
+(tutorial slides 19 and 20):
 
     V(z, m) = max_n { h(z, n) - τ max{0, m - n} }.
 
@@ -123,7 +123,7 @@ end
 """
     bellman_step!(V1, pol, EV, V0, p, s, eco, work)
 
-One application of the incumbent's Bellman operator (tutorial slides 4 and 7) at
+One application of the incumbent's Bellman operator (tutorial slides 8 to 10, 19 and 20) at
 every (z_i, m = n_k) on the grid: the continuation values EV = F V0 (one matrix
 product), then, at each z_i, the value h of every candidate n and the best n for
 every inherited m.
@@ -199,7 +199,7 @@ end
 """
     inaction_region(sol, s)
 
-The bounds of the inaction region at every z_i (tutorial slides 8, 13 and 14),
+The bounds of the inaction region at every z_i (tutorial slides 24 to 26 and 31 to 33),
 read off the employment policy n^d(z, m):
 
     n_L(z) = n^d(z, 0)       the hiring target: a firm that inherits fewer workers hires up to it

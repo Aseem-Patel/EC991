@@ -3,7 +3,7 @@
     bellman_step_fast!(V1, pol, V0, hh, a, y, P)
 
 The grid-search Bellman step of `bellman_step!`, with the two shortcuts of
-slide 6. Monotone policy: work up the asset grid at each income, and start the
+slides 12 to 15. Monotone policy: work up the asset grid at each income, and start the
 search at the previous state's best choice. Concave objective: stop at the
 first fall. Same arguments, same result, far fewer choices tried.
 """
@@ -41,7 +41,7 @@ end
 """
     howard_update!(W, pol, hh, a, y, P; n_H, interp = :linear)
 
-Howard's evaluation step (slide 5): hold the saving policy fixed and update the
+Howard's evaluation step (slides 9 to 11): hold the saving policy fixed and update the
 value estimate `W` in place `n_H` times, with no maximisation,
 
     W^{k+1}[i, j] = u(R a_i + w y_j - g[i, j]) + β Σ_m P[j, m] W^k(g[i, j], y_m).

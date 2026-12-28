@@ -2,7 +2,7 @@
 """
     LinearInterp(x, v)
 
-Linear interpolation through the points (x_k, v_k), x increasing (slide 28).
+Linear interpolation through the points (x_k, v_k), x increasing (slides 45 and 46).
 Call it like a function: for x_k ≤ x ≤ x_{k+1},
 
     f(x) = v_k + (x - x_k) / (x_{k+1} - x_k) (v_{k+1} - v_k).
@@ -24,7 +24,7 @@ end
 """
     CubicSpline(x, v)
 
-Natural cubic spline through the points (x_k, v_k) (slide 29, backup slides 35 and 36).
+Natural cubic spline through the points (x_k, v_k) (slides 47 and 48, backup slides 58 to 60).
 On each gap [x_k, x_{k+1}] it is the cubic
 
     p_k(x) = b_k0 + b_k1 (x - x_k) + b_k2 (x - x_k)^2 + b_k3 (x - x_k)^3.

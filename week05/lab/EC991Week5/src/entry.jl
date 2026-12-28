@@ -2,7 +2,7 @@
 """
     entry_value(p, ind, s; method = :vfi, V_start = nothing)
 
-Steps 1 to 3 at one price (lecture slides 34 to 36): the static decisions at p,
+Steps 1 to 3 at one price (lecture slides 57 to 61): the static decisions at p,
 the incumbent's value function, then the value of entering,
 
     V^e(p) = -c_e + β Σ_i g_i V(z_i; p).
@@ -27,7 +27,7 @@ end
     solve_price(ind, s; method = :vfi, bracket = (0.1, 10.0), tol_p = 1e-8, warm_start = true,
                 callback = (p, Ve) -> nothing)
 
-Step 4 (slide 36): the price at which free entry holds, V^e(p) = 0, by bisection.
+Step 4 (slides 60 and 61): the price at which free entry holds, V^e(p) = 0, by bisection.
 V is increasing in p, so V^e is too: if V^e(p) > 0 entry is too attractive and p
 falls; if V^e(p) < 0 it rises. The bracket is widened until V^e changes sign
 across it. Stops when the bracket is narrower than `tol_p` times p. `warm_start`

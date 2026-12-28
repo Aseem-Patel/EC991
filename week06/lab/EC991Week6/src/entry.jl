@@ -2,7 +2,7 @@
 """
     entry_value(p, eco, s; V_start = nothing)
 
-The first two steps of the algorithm at one price (tutorial slides 4 and 6): solve
+The first two steps of the algorithm at one price (tutorial slides 8 to 10 and 15 to 18): solve
 the incumbent's problem at p, then the value of entering. An entrant pays c_e,
 draws z with probabilities g_i = G(z_i) and starts next period with no inherited
 workers, m = 0:

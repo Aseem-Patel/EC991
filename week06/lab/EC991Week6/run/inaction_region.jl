@@ -1,5 +1,5 @@
 # EC991 Week 6: the inaction region, at the baseline firing tax and at ten times it
-# (tutorial slides 13 and 14). Solves both equilibria, prints the hiring and firing
+# (tutorial slides 31 to 33). Solves both equilibria, prints the hiring and firing
 # targets at a few productivities, and writes the two graphs to this folder:
 #   inaction_region.png            τ = 0.1
 #   inaction_region_high_tax.png   τ = 1.0

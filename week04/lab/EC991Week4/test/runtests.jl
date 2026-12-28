@@ -28,7 +28,7 @@ end
     # n_y = 2, ρ = 0.4 and a stationary standard deviation of 0.1: log y = ±0.1, p = 0.7
     logy, P = rouwenhorst(2, 0.4, 0.1 * sqrt(1 - 0.4^2))
     @test logy ≈ [-0.1, 0.1] && P ≈ [0.7 0.3; 0.3 0.7]
-    # week 3 slide 16 matrix and slide 17 grid: n = 3, ρ = 0.9, σ = 0.1
+    # week 3 slide 30 matrix and slide 31 grid: n = 3, ρ = 0.9, σ = 0.1
     logy, P = rouwenhorst(3, 0.9, 0.1)
     @test P ≈ [0.9025 0.095 0.0025; 0.0475 0.905 0.0475; 0.0025 0.095 0.9025]
     @test round.(exp.(logy); digits = 3) == [0.723, 1.0, 1.383]
@@ -43,7 +43,7 @@ end
     err(n_y) = abs(chain_moments(tauchen(n_y, 0.5, 0.1)...).sd - 0.1 / sqrt(0.75))
     @test err(21) < err(11) < err(5) && err(21) < 1e-3
     @test abs(chain_moments(tauchen(21, 0.5, 0.1)...).autocorr - 0.5) < 2e-3
-    # at ρ = 0.99 and n_y = 5 the middle state is absorbing to seven digits (week 3 slide 15)
+    # at ρ = 0.99 and n_y = 5 the middle state is absorbing to seven digits (week 3 slide 27)
     logy, P = tauchen(5, 0.99, 0.1)
     @test P[3, :] ≈ [0, 0, 1, 0, 0] atol = 1e-6
 end
@@ -90,7 +90,7 @@ end
     @test all(lin(t) ≈ 3 + 2t && spl(t) ≈ 3 + 2t for t in range(0, 7; length = 50))   # exact on lines
     v = sin.(x)
     @test LinearInterp(x, v).(x) ≈ v && CubicSpline(x, v).(x) ≈ v                    # through the nodes
-    # week 3 slide 28 and 29: the stored values come from V(a) = c + d log(1 + a), V(2) = 10, V(4) = 14
+    # week 3 slides 45 to 48: the stored values come from V(a) = c + d log(1 + a), V(2) = 10, V(4) = 14
     xs = [0.0, 2, 4, 6, 8]
     d = 4 / log(5 / 3); c = 10 - d * log(3)
     vs = c .+ d .* log.(1 .+ xs)
@@ -129,11 +129,11 @@ end
 # ---------------------------------------------------------------- new this week
 # The lecture's worked examples: every number below is printed on a slide.
 @testset "worked examples" begin
-    # slide 10: c̃ = 1.5, a' = 2, w y_3 = 1, R = 1.02
+    # slide 22: c̃ = 1.5, a' = 2, w y_3 = 1, R = 1.02
     @test endogenous_assets(1.5, 2.0, 1.0, 1.02) ≈ 2.5 / 1.02
     @test round(endogenous_assets(1.5, 2.0, 1.0, 1.02); digits = 3) == 2.451
     @test inverse_marginal_utility(marginal_utility(1.5, 2.0), 2.0) ≈ 1.5
-    # slide 19: log utility, β = 0.95, R = 1
+    # slides 36 to 38: log utility, β = 0.95, R = 1
     e = euler_error(2.0, [1.5, 1.8, 2.0, 2.2, 2.5], fill(0.2, 5), 0.95, 1.0, 1.0)
     @test round(e.c_EE; digits = 4) == 2.0425
     @test round(e.ε; digits = 4) == -0.0213
@@ -199,7 +199,7 @@ end
     @test euler_errors(solve_egm(hh, a2, y, P), hh, P).mean_log10 < e_egm.mean_log10
 end
 
-@testset "the lottery and Q (slide 25)" begin
+@testset "the lottery and Q (slides 48 to 50)" begin
     g5 = [0.0, 1.0, 2.0, 3.0, 4.0]
     k, p = young_weights(1.3, g5)
     @test k == 2 && p ≈ 0.7 && p * g5[k] + (1 - p) * g5[k+1] ≈ 1.3

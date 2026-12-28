@@ -2,7 +2,7 @@
 """
     forecast_K(K, z, θ)
 
-The perceived law of motion (slides 13 and 14): log K' = θ[1, z] + θ[2, z] log K,
+The perceived law of motion (slides 20 to 22): log K' = θ[1, z] + θ[2, z] log K,
 with θ[1, z] = θ_{0Z} and θ[2, z] = θ_{1Z} for Z = Z_z.
 """
 forecast_K(K, z, θ) = exp(θ[1, z] + θ[2, z] * log(K))
@@ -32,7 +32,7 @@ At every aggregate state (Z_z, K_k):
 2. tomorrow's capital from the rule, K' = forecast_K(K_k, z, θ), and tomorrow's
    return R' in each Z'; tomorrow's consumption c0(a', y', Z', K') is read off
    the K grid by linear interpolation;
-3. for each y and each choice a'_i on the grid, the Euler equation (slide 10)
+3. for each y and each choice a'_i on the grid, the Euler equation (slides 15 and 16)
 
        u'(c) = β Σ_{y',Z'} P(y', Z' | y, Z) R' u'(c0(a'_i, y', Z', K')),
 
@@ -117,7 +117,7 @@ end
     individual_rule(sol, s, j, z, K)
 
 The saving rule a' = g_a(a, y_j; Z_z, K) on the asset grid, at any aggregate
-capital K (slide 25): linear interpolation between the two nearest points of the
+capital K (slide 38): linear interpolation between the two nearest points of the
 K grid.
 """
 function individual_rule(sol::KSSolution, s, j, z, K)

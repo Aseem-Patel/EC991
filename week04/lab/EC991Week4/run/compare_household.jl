@@ -1,6 +1,6 @@
 # One household solve at a fixed interest rate, by all five methods: the speed-accuracy table.
 # Grid search, grid search with the speed-ups, interpolate-then-optimise, the same with Howard,
-# and EGM (lecture slides 5 to 19). Accuracy is measured two ways: Euler errors between grid
+# and EGM (lecture slides 9 to 38). Accuracy is measured two ways: Euler errors between grid
 # points, and the gap to a reference policy from EGM on a much finer grid, both for assets up to 50.
 # Default: the lab grid, n_a = 300. With EC991_FULL=1 also the dense grid, n_a = 1000.
 # Times are one thread, after a warm-up, the median of three runs; they depend on your machine.

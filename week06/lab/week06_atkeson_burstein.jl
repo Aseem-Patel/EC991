@@ -13,7 +13,7 @@ md"""
 
 **Aseem Patel, University of Essex, Autumn 2026**
 
-This notebook solves the model of the week 6 lecture, *Market Power and Misallocation*, and redraws the lecture's three model graphs: markups against market shares (slide 29), the duopoly under the planner and in equilibrium (slide 38), and the aggregate markup and misallocation against the number of firms per market (slide 41). Slide numbers are the lecture's.
+This notebook solves the model of the week 6 lecture, *Market Power and Misallocation*, and redraws the lecture's three model graphs: markups against market shares (slide 57), the duopoly under the planner and in equilibrium (slide 76), and the aggregate markup and misallocation against the number of firms per market (slides 81 and 82). Slide numbers are the lecture's.
 
 It stands on its own: every function is written out here, and they are the same lines that drew the slides, so the numbers match them. Every section puts the maths first and the code underneath.
 
@@ -36,7 +36,7 @@ TableOfContents()
 
 # ╔═╡ 151c50bc-9f64-5ed5-ab72-ee086d3ee6b3
 md"""
-## 1. Markups and market shares (slides 24 to 29)
+## 1. Markups and market shares (slides 46 to 57)
 
 Output is a nested CES aggregate: a continuum of markets ``s`` with elasticity of substitution ``\theta`` between them, and ``M_s`` firms in each market with elasticity ``\gamma`` between them, ``\gamma > \theta > 1``. Firms compete in quantities within their market (Cournot). Labour is supplied inelastically: total labour ``N`` is exogenous. Firm ``i`` in market ``s`` produces ``y_{is} = z_{is} n_{is}`` and sets its price as a markup over marginal cost:
 
@@ -65,7 +65,7 @@ A firm with no market share faces the within-market elasticity ``\gamma`` and ch
 
 # ╔═╡ e26112e6-7e04-55b6-a08d-7dcf72f2c5dc
 md"""
-**The graph on slide 29.** ``1/\varepsilon`` is linear in the share, so the markup rises slowly at first and then steeply: the largest firms carry most of the markup.
+**The graph on slide 57.** ``1/\varepsilon`` is linear in the share, so the markup rises slowly at first and then steeply: the largest firms carry most of the markup.
 """
 
 # ╔═╡ ba3b7fd8-a8d4-586e-9b27-9a0f13ac83c9
@@ -82,9 +82,9 @@ end
 
 # ╔═╡ fad9fe1a-8a77-5dcf-beec-675fc2e3216d
 md"""
-## 2. One market: the shares are a fixed point (slide 34)
+## 2. One market: the shares are a fixed point (slides 66 to 68)
 
-Shares and markups depend only on the productivities in the market, so we solve one market at a time. Three steps, as on slide 34:
+Shares and markups depend only on the productivities in the market, so we solve one market at a time. Three steps, as on slides 66 to 68:
 
 1. **Sales.** Within-market demand ``y_{is} = y_s (p_{is} / p_s)^{-\gamma}`` gives ``p_{is} y_{is} = p_s^{\gamma} y_s \, p_{is}^{1-\gamma}``, and ``p_s^{\gamma} y_s`` is common to the market.
 2. **Shares.** The common factor cancels: ``\omega_{is} = p_{is}^{1-\gamma} / \sum_j p_{js}^{1-\gamma}``.
@@ -193,7 +193,7 @@ The guesses never settle: they jump between giving the whole market to one firm 
 
 # ╔═╡ 4507994c-b9bd-5a8c-a9e0-136abf2c3a2c
 md"""
-## 3. Aggregating a market (slides 30 and 31)
+## 3. Aggregating a market (slides 58 to 62)
 
 The price index of market ``s`` is a markup over the market's marginal cost, ``p_s = \mu_s W / Z_s``, and its output is ``y_s = \Omega_s Z_s N_s``, with
 
@@ -242,7 +242,7 @@ end
 
 # ╔═╡ 6b962975-345e-5513-94b0-a7bbd7a412b1
 md"""
-## 4. The planner against the equilibrium (slides 36, 37 and 38)
+## 4. The planner against the equilibrium (slides 72 to 76)
 
 A planner who maximises output equalises the marginal product of a worker across firms. Within a market, that gives each firm a share of the market's workers that depends only on productivities. In equilibrium the share also depends on the markup:
 
@@ -265,7 +265,7 @@ end
 
 # ╔═╡ 7ed28220-6997-5a0d-9623-9d3e60f9721b
 md"""
-**The graph on slide 38.** The planner gives firm 2 about 84% of the workers; in equilibrium it has about 52%.
+**The graph on slide 76.** The planner gives firm 2 about 84% of the workers; in equilibrium it has about 52%.
 """
 
 # ╔═╡ d5e4a047-6f53-5eed-b5d6-835937c789e0
@@ -286,7 +286,7 @@ The same fact as a ratio: firm 2 should employ about five times as many workers 
 
 # ╔═╡ 749b3b33-9d70-540c-acb6-5c9cbded8d6f
 md"""
-## 5. Many markets (slides 32, 33 and 35)
+## 5. Many markets (slides 63 to 65 and 69 to 71)
 
 The same steps across markets, with ``\theta`` in place of ``\gamma``. The aggregate price index is ``P = \mu W / Z`` and aggregate output is ``Y = \Omega Z N``:
 
@@ -321,7 +321,7 @@ end
 
 # ╔═╡ 3c1f6a20-5b7e-4d21-9a35-0e6b9f2c7a11
 md"""
-**From the shares to every firm (slide 35).** Once the shares are known, everything else follows in closed form. A firm's wage bill is its sales over its markup, ``W n_{is} = p_{is} y_{is} / \mu_{is}``, so workers split within a market by ``\omega_{is} / \mu_{is}``, and across markets as output does:
+**From the shares to every firm (slides 69 to 71).** Once the shares are known, everything else follows in closed form. A firm's wage bill is its sales over its markup, ``W n_{is} = p_{is} y_{is} / \mu_{is}``, so workers split within a market by ``\omega_{is} / \mu_{is}``, and across markets as output does:
 ```math
 \frac{n_{is}}{N_s} = \frac{\omega_{is} / \mu_{is}}{\sum_{j} \omega_{js} / \mu_{js}},
 \qquad
@@ -332,7 +332,7 @@ Then output ``y_{is} = z_{is} n_{is}`` and prices ``p_{is} = \mu_{is} W / z_{is}
 
 # ╔═╡ 3c1f6a20-5b7e-4d21-9a35-0e6b9f2c7a12
 """
-Slide 35: shares → markups → market and economy aggregates → levels (P = 1, N given)
+Slide 69: shares → markups → market and economy aggregates → levels (P = 1, N given)
 → workers, output and prices at every firm. `zs` holds one productivity vector per market.
 """
 function allocation(zs, N)
@@ -377,7 +377,7 @@ end
 
 # ╔═╡ d0a26fdf-5f91-5a85-be26-f1bc804e4548
 md"""
-## 6. Firms per market, markups and misallocation (slides 40 and 41)
+## 6. Firms per market, markups and misallocation (slides 79 to 82)
 
 Every market has the same number of firms ``M``, and each firm draws ``\log z`` from a normal distribution with mean zero and standard deviation ``\sigma``. Markets are identical before the draws and differ after them. We take 2,000 markets and use the same draws for every ``M``: a market with three firms is the market with two firms plus one more.
 """
@@ -414,7 +414,7 @@ end
 
 # ╔═╡ 48fcfc8e-198e-597d-8960-d035628dbfbd
 md"""
-**The graphs on slide 41.** Left: the aggregate markup. Right: output lost to misallocation, ``100 (1 - \Omega)``.
+**The graphs on slides 81 and 82.** Left: the aggregate markup. Right: output lost to misallocation, ``100 (1 - \Omega)``.
 """
 
 # ╔═╡ 61ff0c2a-c316-5c6a-a07a-c0ff07d3753f

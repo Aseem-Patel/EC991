@@ -3,7 +3,7 @@
     bellman_step_interp!(V1, apol, V0, hh, a, y, P; interp = :linear, routine = :brent, tol = 1e-8)
 
 One application of the Bellman operator with a' chosen off the grid
-(slides 26 and 32): construct once, evaluate many times.
+(slides 43, 52 and 53): construct once, evaluate many times.
 
 1. For each income tomorrow y_m, build one interpolant V̂(·, y_m) through the
    column V0[:, m] (`interp = :linear` or `:cubic`).

@@ -51,14 +51,14 @@ end
 """
     simulate_capital(sol, zpath, eco, s; λ_start)
 
-The slide 15 simulation, with a histogram in place of a panel: the panel of week
+The slide 23 simulation, with a histogram in place of a panel: the panel of week
 4's Monte Carlo with infinitely many households. At each date t:
 
 1. aggregate capital is the mean of the distribution, K_t = Σ a λ_t;
 2. households save by the rule at (Z_t, K_t), interpolated between two points of
    the K grid;
 3. the distribution moves forward: assets by Young's lottery, then endowments by
-   P(y' | y, Z_t, Z_{t+1}). Consistency (slide 22) keeps the unemployment rate
+   P(y' | y, Z_t, Z_{t+1}). Consistency (slide 33) keeps the unemployment rate
    at exactly π(y_l | Z_{t+1}).
 
 Returns the capital path K and the last distribution.

@@ -2,10 +2,10 @@
 # Week-6/Figures/ (prefix week06_hr_, next to the market power lecture's files). As in
 # the lecture, the deck draws the graphs itself with pgfplots, in its own font (Fira
 # Sans); this script writes their data:
-#   1. week06_hr_inaction.dat   z, n_L(z), n_H(z) at τ = 0.1 and τ = 1   (tutorial slides 13, 14)
-#   2. week06_hr_policy.dat     chosen n against inherited m at one z, τ = 0, 0.1, 1  (tutorial slide 9)
+#   1. week06_hr_inaction.dat   z, n_L(z), n_H(z) at τ = 0.1 and τ = 1   (tutorial slides 31 to 33)
+#   2. week06_hr_policy.dat     chosen n against inherited m at one z, τ = 0, 0.1, 1  (tutorial slide 27)
 #      week06_hr_macros.tex     that z and the targets n_L, n_H, as macros for the slide
-#   3. week06_hr_taxes.dat      τ from 0 to 1: misallocation and aggregates   (tutorial slide 17)
+#   3. week06_hr_taxes.dat      τ from 0 to 1: misallocation and aggregates   (tutorial slides 38 and 39)
 #   4. week06_hr_grid.tex       the MPL gap at τ = 0 and 0.1 as the n grid is refined
 #      week06_hr_numbers.tex    numbers quoted on the slides, as comments
 # and, for the code guide, PNGs in Week-6/Tutorial/ (drawn with Plots, run/plotting.jl):
@@ -48,7 +48,7 @@ open(joinpath(figdir, "week06_hr_policy.dat"), "w") do io
     end
 end
 open(joinpath(figdir, "week06_hr_macros.tex"), "w") do io
-    println(io, "% From EC991Week6/run/make_figures.jl: the policy at one z (tutorial slide 9).")
+    println(io, "% From EC991Week6/run/make_figures.jl: the policy at one z (tutorial slide 27).")
     r = Dict(τ => inaction_region(eqs[τ].sol, eqs[τ].s) for τ in (0.0, 0.1, 1.0))
     @printf(io, "\\def\\hrz{%.2f}\n", eq.s.z[i])
     @printf(io, "\\def\\hrNzero{%.0f}\n", r[0.0].nL[i])

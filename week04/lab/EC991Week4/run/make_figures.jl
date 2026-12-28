@@ -1,15 +1,15 @@
 # EC991 Week 4: the lecture's model output, drawn with the package's own
 # functions, into Week-4/Figures/. From the equilibrium on the dense grid, solved by EGM:
-#   1. week04_policy_functions.pdf  g_c and g_a, one line per income state (lecture slide 15)
-#   2. week04_policy_zoom.pdf       g_a near the borrowing limit (lecture slide 16)
+#   1. week04_policy_functions.pdf  g_c and g_a, one line per income state (lecture slides 29 and 30)
+#   2. week04_policy_zoom.pdf       g_a near the borrowing limit (lecture slide 31)
 #   3. week04_distribution.pdf      density of assets at the lowest and highest income, and the
 #                                   joint distribution as a heat map
-#      week04_distribution_3d.pdf   the same with the joint distribution in 3D (lecture slide 26)
-#   4. week04_model_stats.tex       booktabs table (lecture slide 32)
-#   5. week04_mpc.pdf               MPCs at the lowest and highest income (lecture slide 33)
+#      week04_distribution_3d.pdf   the same with the joint distribution in 3D (lecture slides 51 and 52)
+#   4. week04_model_stats.tex       booktabs table (lecture slide 63)
+#   5. week04_mpc.pdf               MPCs at the lowest and highest income (lecture slide 64)
 # and from the lab grid:
 #   6. week04_supply_jumps.pdf      E a(r) near the equilibrium: grid search jumps, EGM does not
-#   7. week04_speed.pdf             time by method (lecture slide 31), read from the tables that compare_household.jl
+#   7. week04_speed.pdf             time by method (lecture slides 61 and 62), read from the tables that compare_household.jl
 #                                   and compare_equilibrium.jl write with EC991_FULL=1
 # and, for the code guide, PNGs written next to it in Week-4/Tutorial/:
 #   week04_code_guide_policy.png    the saving policy near the limit, all methods

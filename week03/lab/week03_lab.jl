@@ -51,7 +51,7 @@ end
 
 # ╔═╡ abf56767-1ad0-402a-a1ab-f95bddf4d938
 md"""
-## 1. From week 2 to week 3 (slides 2, 20 to 23)
+## 1. From week 2 to week 3 (slides 3 to 5 and 35 to 39)
 
 Week 2's household had a constant income. Now the endowment ``y`` follows a Markov chain, and the Bellman equation gains one state and an expectation:
 
@@ -78,7 +78,7 @@ hh = Household()
 
 # ╔═╡ 094accf0-189e-4e3d-b4fc-6f2f97398780
 md"""
-**What changes in the code.** On the grids ``a_1, \dots, a_{n_a}`` and ``y_1, \dots, y_{n_y}``, ``V`` is an ``n_a \times n_y`` table, ``V_{ij} = V(a_i, y_j)``. The expectation for a choice ``a_k`` and income today ``y_j`` is a weighted sum over income tomorrow, and all of them at once are one matrix product (slide 23):
+**What changes in the code.** On the grids ``a_1, \dots, a_{n_a}`` and ``y_1, \dots, y_{n_y}``, ``V`` is an ``n_a \times n_y`` table, ``V_{ij} = V(a_i, y_j)``. The expectation for a choice ``a_k`` and income today ``y_j`` is a weighted sum over income tomorrow, and all of them at once are one matrix product (slides 38 and 39):
 
 ```math
 \mathbb{E}\big[V(a_k, y') \mid y_j\big] \;=\; \sum_{m} V_{km} P_{jm} \;=\; \big(V P^{\top}\big)_{kj}.
@@ -101,7 +101,7 @@ source("bellman_step!")
 
 # ╔═╡ 68c2f283-0245-4ec8-b07e-0b7fc14ce53f
 md"""
-## 2. The asset grid (slides 6 to 9)
+## 2. The asset grid (slides 11 to 16)
 
 The grid runs from the borrowing limit ``a_1 = -\phi`` to an upper bound ``a_{n_a}`` that must never bind. Equal spacing wastes points where the policy is nearly straight; growth-rate spacing makes each gap ``1 + \nu`` times the one before, so points bunch near the constraint, where the policy bends:
 
@@ -133,11 +133,11 @@ end
 
 # ╔═╡ 5b74ea44-b005-4e4c-8e54-bc67efcd8b69
 md"""
-## 3. The income process (slides 10 to 18)
+## 3. The income process (slides 18 to 32)
 
 Log income follows an AR(1), ``\log y' = \rho \log y + \sigma \varepsilon``, ``\varepsilon \sim N(0, 1)``. To use it in the Bellman equation we replace it with a Markov chain: a grid ``\log y_1, \dots, \log y_{n_y}`` and a transition matrix ``P``.
 
-**Tauchen (slides 11 to 13).** Put ``n_y`` equally spaced points on ``\pm m \sigma/\sqrt{1-\rho^2}``, at distance ``d``. Given ``\log y_j``, tomorrow's log income is normal with mean ``\rho \log y_j`` and standard deviation ``\sigma``; ``P_{jk}`` is the area under that density in the bin around ``\log y_k``:
+**Tauchen (slides 19 to 24).** Put ``n_y`` equally spaced points on ``\pm m \sigma/\sqrt{1-\rho^2}``, at distance ``d``. Given ``\log y_j``, tomorrow's log income is normal with mean ``\rho \log y_j`` and standard deviation ``\sigma``; ``P_{jk}`` is the area under that density in the bin around ``\log y_k``:
 
 ```math
 P_{jk} = \Phi\!\left(\frac{\log y_k - \rho \log y_j + d/2}{\sigma}\right) - \Phi\!\left(\frac{\log y_k - \rho \log y_j - d/2}{\sigma}\right),
@@ -163,7 +163,7 @@ end
 
 # ╔═╡ 617980f8-5244-4fec-bbc2-63bca7c41aef
 md"""
-**Rouwenhorst (slides 14 to 17, backup slide 34).** Put ``n_y`` equally spaced points on ``\pm\sqrt{n_y - 1}\,\sigma/\sqrt{1-\rho^2}``. Start from the ``2 \times 2`` matrix with ``p = (1+\rho)/2`` on the diagonal; to go from ``n - 1`` to ``n`` states, place ``p P``, ``(1-p) P``, ``(1-p) P`` and ``p P`` in the four corners of an ``n \times n`` matrix, add them, and halve the interior rows.
+**Rouwenhorst (slides 28 to 31, backup slide 57).** Put ``n_y`` equally spaced points on ``\pm\sqrt{n_y - 1}\,\sigma/\sqrt{1-\rho^2}``. Start from the ``2 \times 2`` matrix with ``p = (1+\rho)/2`` on the diagonal; to go from ``n - 1`` to ``n`` states, place ``p P``, ``(1-p) P``, ``(1-p) P`` and ``p P`` in the four corners of an ``n \times n`` matrix, add them, and halve the interior rows.
 """
 
 # ╔═╡ f830df32-3557-4739-bd20-d6e5d211cc0f
@@ -174,7 +174,7 @@ rouwenhorst(2, 0.9, 0.1)
 
 # ╔═╡ 79ab9f42-5759-4bad-a790-d33ed5145c62
 md"""
-The three-state chain with ``\rho = 0.9`` and ``\sigma = 0.1`` is the one on slides 16 and 17: the matrix below, and ``y \approx \{0.723, 1, 1.383\}``.
+The three-state chain with ``\rho = 0.9`` and ``\sigma = 0.1`` is the one on slides 30 and 31: the matrix below, and ``y \approx \{0.723, 1, 1.383\}``.
 """
 
 # ╔═╡ 2ec569bf-dce2-44b4-932a-d820b202c105
@@ -203,7 +203,7 @@ end
 
 # ╔═╡ 2534480c-89e3-4125-9921-bf319d11c04b
 md"""
-Rouwenhorst matches both moments exactly, at every ``\rho``. Tauchen is close at ``\rho = 0.5``; at ``\rho = 0.99`` its grid is so wide that the middle state is absorbing, ``P_{33} = 1.000`` (slide 15): the chain never moves. Driving the AR(1) and both chains with the same shocks shows it (slide 18):
+Rouwenhorst matches both moments exactly, at every ``\rho``. Tauchen is close at ``\rho = 0.5``; at ``\rho = 0.99`` its grid is so wide that the middle state is absorbing, ``P_{33} = 1.000`` (slide 27): the chain never moves. Driving the AR(1) and both chains with the same shocks shows it (slide 32):
 """
 
 # ╔═╡ 5fd4f5b6-14e1-4ea0-8b62-818e39a28944
@@ -221,7 +221,7 @@ end
 
 # ╔═╡ 0a0ec04d-2c81-4ece-aac8-9acf7a16e406
 md"""
-## 4. VFI with grid search (slides 21 to 25)
+## 4. VFI with grid search (slides 36 to 41)
 
 The lab default income process is the three-state Rouwenhorst chain above.
 """
@@ -234,7 +234,7 @@ y = exp.(chain[1])
 
 # ╔═╡ aec4c763-fc25-4b25-a037-ca14cdd1ac23
 md"""
-**The ``3 \times 3`` example by hand (slides 22 and 23).** Three asset points ``\{0, 1, 2\}`` and the three income levels. Starting from the guess ``V^0(a, y) = u(r a + w y)/(1-\beta)``, the update at a state tries each of the three choices and keeps the best; a choice with ``c \leq 0`` gets ``-\infty``. At ``(a_1, y_1)`` only ``a' = 0`` is affordable; at ``(a_3, y_3)`` all three are:
+**The ``3 \times 3`` example by hand (slides 37 to 39).** Three asset points ``\{0, 1, 2\}`` and the three income levels. Starting from the guess ``V^0(a, y) = u(r a + w y)/(1-\beta)``, the update at a state tries each of the three choices and keeps the best; a choice with ``c \leq 0`` gets ``-\infty``. At ``(a_1, y_1)`` only ``a' = 0`` is affordable; at ``(a_3, y_3)`` all three are:
 """
 
 # ╔═╡ b79ddbe4-9dd2-4468-bb27-f8136fe11c7b
@@ -251,7 +251,7 @@ end
 
 # ╔═╡ 706e57cd-2d29-4d41-9c64-953d6ca75532
 md"""
-**The iteration (slide 24).** Guess ``V^0``, apply the Bellman step, stop when ``\max_{i,j} |V^{n+1}_{ij} - V^n_{ij}|`` is below the tolerance. The operator is a contraction with modulus ``\beta``, so the distance falls at least geometrically. The same `solve_vfi` takes either Bellman step; grid search is the default.
+**The iteration (slide 40).** Guess ``V^0``, apply the Bellman step, stop when ``\max_{i,j} |V^{n+1}_{ij} - V^n_{ij}|`` is below the tolerance. The operator is a contraction with modulus ``\beta``, so the distance falls at least geometrically. The same `solve_vfi` takes either Bellman step; grid search is the default.
 """
 
 # ╔═╡ e62546fd-82e0-415d-b6d5-2fd1e8508d4d
@@ -278,16 +278,16 @@ end
 
 # ╔═╡ 888ee8f2-3ce8-465e-94e2-8e72c9e045f9
 md"""
-The policy rises in assets and in income, the constraint binds only at low assets with low income, and the upper bound does not bind. The saw-tooth in net saving is the issue on slide 25: the policy can only take grid values, so where the grid is coarse the choice jumps from one point to the next.
+The policy rises in assets and in income, the constraint binds only at low assets with low income, and the upper bound does not bind. The saw-tooth in net saving is the issue on slide 41: the policy can only take grid values, so where the grid is coarse the choice jumps from one point to the next.
 """
 
 # ╔═╡ 2e7f3267-9e42-4769-85bc-ab777278f1d4
 md"""
-## 5. Interpolate, then optimise (slides 26 to 33)
+## 5. Interpolate, then optimise (slides 43 to 55)
 
 To choose ``a'`` between grid points we need ``V^n`` between grid points. For each income level tomorrow, interpolate the column ``V^n(\cdot, y_m)`` over ``a'``; today's ``y_j`` enters only through the weights ``P_{jm}``.
 
-**Linear interpolation (slide 28).** For ``a_k \leq a' \leq a_{k+1}``,
+**Linear interpolation (slides 45 and 46).** For ``a_k \leq a' \leq a_{k+1}``,
 
 ```math
 \hat V^n(a', y_m) = V^n_{km} + \frac{a' - a_k}{a_{k+1} - a_k}\big(V^n_{k+1,m} - V^n_{km}\big).
@@ -299,7 +299,7 @@ source("LinearInterp")
 
 # ╔═╡ 54ffe7d4-d54a-40d6-82b2-164b1ecb2ba1
 md"""
-The worked number from slide 28: stored values ``10`` at ``a = 2`` and ``14`` at ``a = 4``.
+The worked number from slide 45: stored values ``10`` at ``a = 2`` and ``14`` at ``a = 4``.
 """
 
 # ╔═╡ ce1014b0-99c3-4631-98fe-8a6f73d1df29
@@ -307,7 +307,7 @@ LinearInterp([2.0, 4.0], [10.0, 14.0])(2.5)
 
 # ╔═╡ b2183834-2454-4d89-b667-ab0750bf1e45
 md"""
-**Cubic spline (slide 29, backup slides 35 and 36).** Each gap gets its own cubic; the pieces pass through the dots and share slope and curvature where they meet; zero curvature at both ends closes the system. The coefficients come from one tridiagonal linear system, solved once when the spline is built:
+**Cubic spline (slides 47 and 48, backup slides 58 to 60).** Each gap gets its own cubic; the pieces pass through the dots and share slope and curvature where they meet; zero curvature at both ends closes the system. The coefficients come from one tridiagonal linear system, solved once when the spline is built:
 """
 
 # ╔═╡ 4032f226-5852-4fea-829d-dbb3ef52e24a
@@ -333,7 +333,7 @@ end
 
 # ╔═╡ 1427cc97-3839-45d9-8bf4-c5876ccb1b98
 md"""
-**The objective and the optimiser (slides 26 and 32).** At a state ``(a_i, y_j)`` the objective is now a continuous function of ``a'``,
+**The objective and the optimiser (slides 43, 52 and 53).** At a state ``(a_i, y_j)`` the objective is now a continuous function of ``a'``,
 
 ```math
 \varphi(a') = u\big(R a_i + w y_j - a'\big) + \beta \sum_m P_{jm}\, \hat V^n(a', y_m),
@@ -392,7 +392,7 @@ end
 
 # ╔═╡ 66979a6a-b3e4-4c37-a717-476746df3ebc
 md"""
-The two interpolated policies agree with each other to about 0.01, and each differs from grid search by at most about one grid gap, mostly by less than half of one: grid search can only land on a grid point, the interpolated policies can land anywhere. That is slide 33's "more accurate at the same ``n_a``".
+The two interpolated policies agree with each other to about 0.01, and each differs from grid search by at most about one grid gap, mostly by less than half of one: grid search can only land on a grid point, the interpolated policies can land anywhere. That is slide 55's "more accurate at the same ``n_a``".
 
 **The libraries.** `Interpolations.jl` and `Optim.jl` do the same jobs. They are not in this lab's environment; in an environment of your own you could check them against ours:
 
@@ -410,9 +410,9 @@ md"""
 Work in new cells below; each reuses the functions above.
 
 1. **Tauchen freezes.** Set ``\rho = 0.99`` with ``n_y = 5`` and simulate both chains on common shocks. How often does Tauchen's chain change state in 200 periods? Rouwenhorst's?
-2. **Chebyshev.** Using the formulas on backup slide 37, write a function that interpolates one column of ``V`` on ``[0, a_{n_a}]`` through ``n`` Chebyshev nodes. Compare it with the 300-point solution for ``n = 5, 9, 15``. Where does it do worst, and why there?
+2. **Chebyshev.** Using the formulas on backup slides 61 and 62, write a function that interpolates one column of ``V`` on ``[0, a_{n_a}]`` through ``n`` Chebyshev nodes. Compare it with the 300-point solution for ``n = 5, 9, 15``. Where does it do worst, and why there?
 3. **Golden section against Brent.** Solve with `routine = :golden` instead of `:brent`. Do the policies change? Count the evaluations each routine needs at one state (both return the count).
-4. **The practical check (slide 33).** Double ``n_a`` to 600 and solve again with grid search and with linear + Brent. How much does each saving policy move? Which method's answer is more stable?
+4. **The practical check (slides 54 and 55).** Double ``n_a`` to 600 and solve again with grid search and with linear + Brent. How much does each saving policy move? Which method's answer is more stable?
 """
 
 # ╔═╡ Cell order:

@@ -3,7 +3,7 @@
     law_of_motion!(μ1, μ0, sol, s, M, tmp)
 
 One period of the law of motion for the measure of firms over (z, m) (tutorial
-slides 5 and 10), with m the employment a firm inherits:
+slides 11 to 13, 21 and 22), with m the employment a firm inherits:
 
     μ_{t+1}(z_j, m) = Σ_i Σ_k μ_t(z_i, n_k) (1 - χ(z_i, n_k)) F_ij 1[m = n^d(z_i, n_k)]  +  M g_j 1[m = 0].
 
@@ -33,7 +33,7 @@ end
 
 The stationary measure μ(z, m) for a mass M of entrants, by iterating the law of
 motion from μ = 0 until it stops changing (non-stochastic simulation,
-tutorial slide 10). With inherited employment a state, the matrix of the law of motion has
+tutorial slides 21 and 22). With inherited employment a state, the matrix of the law of motion has
 (n_z n_n)² entries, so we do not invert it as in week 5. μ is proportional to M.
 """
 function stationary_distribution(sol::FirmSolution, s; M = 1.0, tol = 1e-12, maxiter = 100_000)

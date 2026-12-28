@@ -2,7 +2,7 @@
 """
     Economy(; β, γ, ϕ, α, δ, ρ, σ, n_y, n_a, a_max, ν, n_dist = n_a, ν_dist = ν)
 
-Everything fixed before the interest rate loop (slide 28): preferences, the firm,
+Everything fixed before the interest rate loop (slides 55 and 56): preferences, the firm,
 the AR(1) for log income (log y' = ρ log y + σ ε, Rouwenhorst with n_y states) and
 the two asset grids. The defaults are the lab grid, 300 × 7 on [0, 250], where the
 distribution uses the policy grid. `dense_economy()` is the grid behind the
@@ -30,7 +30,7 @@ dense_economy(; kwargs...) = Economy(; n_a = 1000, ν = 0.008, n_dist = 5000, ν
 """
     setup(econ)
 
-The objects that stay fixed as r is updated (slide 28): the income states y, their
+The objects that stay fixed as r is updated (slides 55 and 56): the income states y, their
 transition matrix P and stationary distribution π, labour supply N = Σ_j y_j π_j,
 the policy grid `a` and the distribution grid `a_dist`.
 """
@@ -49,7 +49,7 @@ end
 """
     capital_demand(r, N; α = 0.33, δ = 0.05)
 
-Step 2 (slide 28): capital demand K(r) = (α / (r + δ))^(1/(1-α)) N from the firm's
+Step 2 (slides 55 and 56): capital demand K(r) = (α / (r + δ))^(1/(1-α)) N from the firm's
 first-order condition. The wage that goes with it is `w_from_r(r; α, δ)`.
 """
 capital_demand(r, N; α = 0.33, δ = 0.05) = (α / (r + δ))^(1 / (1 - α)) * N
@@ -59,7 +59,7 @@ capital_demand(r, N; α = 0.33, δ = 0.05) = (α / (r + δ))^(1 / (1 - α)) * N
 """
     solve_household(hh, s; method = :egm, n_H = 50, start = nothing)
 
-Step 3 (slide 29), the one thing the methods change. Every method returns a
+Step 3 (slides 57 and 58), the one thing the methods change. Every method returns a
 `Solution` holding the saving policy, which is all Step 4 needs.
 
   :vfi_grid           VFI by grid search, no interpolation (week 3)
@@ -86,7 +86,7 @@ end
 """
     excess_demand(r, econ, s; method = :egm, start = nothing, λ_start = nothing)
 
-Steps 2 to 5 at one interest rate (slides 28 to 30): prices, the household problem,
+Steps 2 to 5 at one interest rate (slides 55 to 60): prices, the household problem,
 the stationary distribution on `a_dist`, and Φ(r) = E a(r) - K(r), asset supply
 minus capital demand. Returns all of them, and whether the distribution converged.
 """
@@ -136,7 +136,7 @@ end
     solve_equilibrium(econ = Economy(); method = :egm, bracket, tol_Φ = 1e-3, tol_r = 1e-6,
                       warm_start = true, n_H = 50, callback = (r, Φ) -> nothing)
 
-The equilibrium interest rate by bisection (slide 30, Step 6). The initial bracket
+The equilibrium interest rate by bisection (slides 59 and 60, Step 6). The initial bracket
 is the theory's (backup slide): just above -δ and just below 1/β - 1. If Φ(r) > 0,
 assets exceed capital demand, so r falls; if Φ(r) < 0 it rises. Stop when
 |Φ| < `tol_Φ` or the bracket is narrower than `tol_r`. The second test matters for

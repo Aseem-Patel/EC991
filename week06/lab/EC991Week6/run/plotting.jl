@@ -16,7 +16,7 @@ base(; kwargs...) = plot(; framestyle = :grid, grid = :y, gridlinewidth = 0.8, f
 """
     plot_inaction(eq; title, zmax = 12, nmax = 1000)
 
-Tutorial slides 13 and 14: the hiring target n_L(z) and the firing target n_H(z),
+Tutorial slides 31 to 33: the hiring target n_L(z) and the firing target n_H(z),
 with the inaction region between them shaded.
 """
 function plot_inaction(eq; title = "", zmax = 12, nmax = 1000)

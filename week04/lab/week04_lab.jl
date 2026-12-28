@@ -52,7 +52,7 @@ end
 
 # ╔═╡ 9c34ddbb-2c7f-5c9f-9791-702db2329575
 md"""
-## 1. Set up once (slide 28)
+## 1. Set up once (slides 55 and 56)
 
 Before the interest rate loop we fix the income process, labour supply and the asset grids. `Economy` holds the choices and `setup` builds the objects. The defaults are the lab grid: 300 points on ``[0, 250]`` with ``\nu = 0.025``, and 7 income states.
 """
@@ -76,7 +76,7 @@ hh = Household(r = 0.0377)
 md"""
 We solve the household at ``r = 0.0377``, close to the equilibrium, until section 7. The wage comes from the firm through `w_from_r`, as in week 3.
 
-## 2. Without interpolation: grid search and its speed-ups (slides 5 and 6)
+## 2. Without interpolation: grid search and its speed-ups (slides 9 to 15)
 
 Week 3's grid search tries every ``a'_k`` at every state. Two shortcuts make each sweep cheaper. If the policy is monotone, start at the previous state's best choice. If the objective is concave, stop at the first fall.
 """
@@ -113,7 +113,7 @@ The speed-ups do not change the answer here. The next cell gives the sweeps each
 
 # ╔═╡ 8e788b11-f14b-5439-87bc-e5ce475793db
 md"""
-## 3. With interpolation (slides 26 and 32 of week 3)
+## 3. With interpolation (slides 43, 52 and 53 of week 3)
 
 Interpolating ``V`` lets the search choose ``a'`` between grid points. This is week 3's step. Howard's updates work here too, with one caution: the interpolated objective has kinks and Brent's method assumes one peak, so far from the solution the policy can jump between sweeps, and evaluating a poor policy many times can stop the iteration from settling. So `:vfi_interp_howard` waits until the distance has fallen below 0.01.
 """
@@ -126,7 +126,7 @@ sol_interp = solve_household(hh, s; method = :vfi_interp_howard)
 
 # ╔═╡ 2ccf620e-2a02-5976-9857-931cf8107208
 md"""
-## 4. The endogenous grid method (slides 8 to 14)
+## 4. The endogenous grid method (slides 17 to 28)
 
 **EGM does not search, and it is not a grid search. It does interpolate.** Read each grid point as tomorrow's assets ``a'_i``. Then, for every pair ``(a'_i, y_j)``:
 
@@ -144,7 +144,7 @@ The pairs ``(\hat a_i, a'_i)`` describe the policy at the generated assets. Inte
 | `inverse_marginal_utility(β * R * EMU[i, j], γ)` | ``\tilde c = u'^{-1}(\text{RHS})`` |
 | `endogenous_assets(c̃, a[i], w * y[j], R)` | ``\hat a_i = (\tilde c + a'_i - w y_j) / R`` |
 | `ĝ = LinearInterp(â, a)` | the policy ``a'(\hat a)``, read at the grid points |
-| `max(ĝ(a[i]), a[1])` | the borrowing constraint (slide 14) |
+| `max(ĝ(a[i]), a[1])` | the borrowing constraint (slide 28) |
 """
 
 # ╔═╡ a4e5f69c-ce29-5572-90cb-cf1e4d160dda
@@ -152,7 +152,7 @@ source("egm_step!")
 
 # ╔═╡ 3f264f3f-92a0-5531-83ff-12fd2cbcc235
 md"""
-**The worked number on slide 10.** With ``\tilde c = 1.5``, ``a' = 2``, ``w y_3 = 1`` and ``R = 1.02``:
+**The worked number on slide 22.** With ``\tilde c = 1.5``, ``a' = 2``, ``w y_3 = 1`` and ``R = 1.02``:
 """
 
 # ╔═╡ 5182999a-4d17-53d6-8eef-9eab12822a1f
@@ -176,13 +176,13 @@ end
 
 # ╔═╡ 148bf57f-f005-5a4a-84e7-039fa2fd47de
 md"""
-## 5. How accurate? Euler equation errors (slides 18 and 19)
+## 5. How accurate? Euler equation errors (slides 34 to 38)
 
 ```math
 \varepsilon \;=\; 1 - \frac{u'^{-1}\big(\beta R\, \mathbb{E}[u'(c')]\big)}{c}.
 ```
 
-Check it against slide 19's example: consumption 2 today, five equally likely values tomorrow, log utility, ``\beta = 0.95``, ``R = 1``.
+Check it against the example on slides 36 to 38: consumption 2 today, five equally likely values tomorrow, log utility, ``\beta = 0.95``, ``R = 1``.
 """
 
 # ╔═╡ 163f7ddb-a9f1-594f-acf6-b1cec4d689bc
@@ -201,9 +201,9 @@ Markdown.parse(join(vcat(["| method | mean ``\\log_{10}|\\varepsilon|`` | worst 
 
 # ╔═╡ 800d0d7a-8793-51c3-a9b6-dc264f5cfe17
 md"""
-## 6. The joint distribution of wealth and income (slides 20 to 26)
+## 6. The joint distribution of wealth and income (slides 40 to 52)
 
-**The lottery (slide 23).** A choice ``a'`` between two grid points splits the mass so that the mean is preserved. Slide 25's example: ``a' = 1.3`` between nodes 1 and 2 sends 0.7 down and 0.3 up.
+**The lottery (slides 44 and 45).** A choice ``a'`` between two grid points splits the mass so that the mean is preserved. The example on slides 48 to 50: ``a' = 1.3`` between nodes 1 and 2 sends 0.7 down and 0.3 up.
 """
 
 # ╔═╡ 200af993-5b91-56a5-b2d3-ba75e911faf6
@@ -240,7 +240,7 @@ end
 
 # ╔═╡ 28cccb72-a7f7-55cc-8df5-74d46e5264f7
 md"""
-**The same thing by Monte Carlo.** Method 1 on slide 20 follows households through time under the same policy. The final cross-section should agree with the histogram, up to sampling noise. It takes far longer and is noisier, which is why we use the histogram. This cell uses a small panel so the notebook stays quick.
+**The same thing by Monte Carlo.** Method 1 on slide 40 follows households through time under the same policy. The final cross-section should agree with the histogram, up to sampling noise. It takes far longer and is noisier, which is why we use the histogram. This cell uses a small panel so the notebook stays quick.
 """
 
 # ╔═╡ 2e2d20a3-5e1a-5380-be7c-10c794e5e490
@@ -267,7 +267,7 @@ source("absorbing_states")
 
 # ╔═╡ 5b35101d-35cb-5434-af78-e81076f33db6
 md"""
-## 7. The equilibrium (slides 27 to 30)
+## 7. The equilibrium (slides 53 to 60)
 
 Steps 2 to 5 give excess demand at one interest rate, ``\Phi(r) = \mathbb{E}a(r) - K(r)``. `solve_household` is the only line that knows which method you chose.
 """
@@ -302,7 +302,7 @@ end
 
 # ╔═╡ 1e3fe368-cc1b-5126-a4b1-4830fe869f21
 md"""
-## 8. What the model delivers (slides 15, 16, 26, 32 and 33)
+## 8. What the model delivers (slides 29 to 31, 51, 52, 63 and 64)
 
 These are the lecture's results on the lab grid. The slides use the dense grid, `dense_economy()`, with the same code.
 """
@@ -324,7 +324,7 @@ stats = model_stats(eq)
 
 # ╔═╡ bfd7523a-cd83-5eed-92ba-775910818c96
 md"""
-**The MPC (slide 33).** Extra assets of ``\Delta a`` are ``R \Delta a`` of extra resources, so the MPC is ``\Delta c / (R \Delta a)``. It is one where the household spends any windfall.
+**The MPC (slide 64).** Extra assets of ``\Delta a`` are ``R \Delta a`` of extra resources, so the MPC is ``\Delta c / (R \Delta a)``. It is one where the household spends any windfall.
 """
 
 # ╔═╡ 1e3e934c-63fe-5219-a482-e3f7e00c017e

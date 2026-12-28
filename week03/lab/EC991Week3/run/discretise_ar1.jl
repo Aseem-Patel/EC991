@@ -1,5 +1,5 @@
 # Tauchen vs Rouwenhorst for log y' = ρ log y + σ ε at ρ = 0.5, 0.9, 0.99, with
-# n_y = 5 and σ = 0.1 (slides 10 to 18). Prints the chain's standard deviation and
+# n_y = 5 and σ = 0.1 (slides 18 to 32). Prints the chain's standard deviation and
 # autocorrelation against the AR(1)'s, and draws the AR(1) and both chains on
 # common shocks, one panel per ρ, into output/discretise_ar1_paths.pdf.
 # Run from the package folder:  julia --project=. run/discretise_ar1.jl

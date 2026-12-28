@@ -8,11 +8,11 @@ From this folder:
 
 ```
 julia --project=. -e "using Pkg; Pkg.instantiate()"   # once
-julia --project=. run/solve_krusell_smith.jl          # Part A: the rule, slides 23, 29, 30; graphs for slides 24 and 25
-julia --project=. run/mit_shock.jl                    # Part B: the steady state, then an MIT shock (slides 35, 36)
+julia --project=. run/solve_krusell_smith.jl          # Part A: the rule, slides 35, 36, 43 and 44; graphs for slides 37 and 38
+julia --project=. run/mit_shock.jl                    # Part B: the steady state, then an MIT shock (slides 52 and 53)
 julia --project=. run/mit_shock.jl 0.5                # the same with dampening ω = 0.5: it does not converge
-julia --project=. run/labour_tax.jl                   # the transition after a labour tax of 0.2 (slide 38)
-julia --project=. run/bkm_simulation.jl               # linearity, then 200 years by adding up responses (slide 44)
+julia --project=. run/labour_tax.jl                   # the transition after a labour tax of 0.2 (slide 55)
+julia --project=. run/bkm_simulation.jl               # linearity, then 200 years by adding up responses (slide 67)
 julia --project=. run/make_figures.jl                 # the code guide's figures into ../
 julia --project=. -e "using Pkg; Pkg.test()"          # the checks
 ```
@@ -29,6 +29,6 @@ tr = mit_shock(ss; ε = 0.01, ρ_Z = 0.9)
 tr.K
 ```
 
-Part A defaults (lecture slides 18 to 22, quarterly): β = 0.99, log utility, α = 0.36, δ = 0.025; Z ∈ {0.99, 1.01} with P(Z' = Z | Z) = 0.875; y ∈ {0.25, 1}; unemployment 10% in recessions and 4% in booms. Assets on 100 points from 0 to 500, aggregate capital on 7 points within ±15% of the representative-agent steady state; the distribution on 1,000 points; 11,000 quarters simulated, the first 1,000 discarded. Change any of them by name, as in `KSEconomy(T_sim = 4_000)`.
+Part A defaults (lecture slides 28 to 33, quarterly): β = 0.99, log utility, α = 0.36, δ = 0.025; Z ∈ {0.99, 1.01} with P(Z' = Z | Z) = 0.875; y ∈ {0.25, 1}; unemployment 10% in recessions and 4% in booms. Assets on 100 points from 0 to 500, aggregate capital on 7 points within ±15% of the representative-agent steady state; the distribution on 1,000 points; 11,000 quarters simulated, the first 1,000 discarded. Change any of them by name, as in `KSEconomy(T_sim = 4_000)`.
 
 Part B defaults: week 4's economy (β = 0.96, γ = 2, ϕ = 0, α = 0.33, δ = 0.05; 7-state Rouwenhorst with ρ = 0.9, σ = 0.1; 300 asset points on [0, 250]), annual, with productivity Z = 1 and no tax in the steady state. The MIT shock is log Z_1 = 0.01, dying out at ρ_Z = 0.9; transitions last T = 300 years; dampening ω = 0.2.

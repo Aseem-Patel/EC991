@@ -49,7 +49,7 @@ end
 """
     model_stats(eq)
 
-The statistics of slide 32. `at_limit` is the mass at the first grid point; it
+The statistics of slide 63. `at_limit` is the mass at the first grid point; it
 depends on the grid, because the lottery sends mass there
 from just above. `constrained` is the mass of households whose policy actually
 chooses a' = a_1.
@@ -73,7 +73,7 @@ end
 """
     mpc(sol, hh)
 
-The marginal propensity to consume out of a windfall (slide 33), by finite
+The marginal propensity to consume out of a windfall (slide 64), by finite
 differences on the grid: MPC[i, j] = (c[i+1, j] - c[i, j]) / (R (a[i+1] - a[i])),
 because a unit of extra assets today is R units of extra resources. It belongs
 to the interval starting at a[i], and is one where the household consumes all of

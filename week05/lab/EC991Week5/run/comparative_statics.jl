@@ -1,4 +1,4 @@
-# EC991 Week 5: comparative statics (lecture slides 42 and 43):
+# EC991 Week 5: comparative statics (lecture slides 73 to 77):
 # the baseline, a higher entry cost (c_e = 60) and a higher fixed cost (c_f = 30).
 # Then the exit rate as c_e rises, with the exit rule on the grid and with the lottery.
 # Run from the package folder:  julia --project=. run/comparative_statics.jl

@@ -2,10 +2,10 @@
 """
     Economy(; β, γ, ϕ, α, δ, ρ, σ, n_y, n_a, a_max, ν, Z, τ)
 
-The standard Aiyagari economy of the sequence-space part (lecture slides 33 to
-38): week 4's lab economy, with aggregate productivity Z in front of the
+The standard Aiyagari economy of the sequence-space part (lecture slides 49 to
+55): week 4's lab economy, with aggregate productivity Z in front of the
 production function, Y = Z K^α N^(1-α), and a labour tax τ whose revenue is paid
-back as a lump sum, T = τ w N (slide 37). The defaults are week 4's: β = 0.96,
+back as a lump sum, T = τ w N (slide 54). The defaults are week 4's: β = 0.96,
 γ = 2, ϕ = 0, α = 0.33, δ = 0.05; 7-state Rouwenhorst with ρ = 0.9, σ = 0.1;
 300 asset points on [0, 250], growth rate ν = 0.025. One period is a year. In
 the steady state Z = 1 and τ = 0, and the economy is exactly week 4's.
@@ -59,7 +59,7 @@ prices(Z, K, N, α, δ) = (1 + α * Z * (K / N)^(α - 1) - δ, (1 - α) * Z * (K
     income(w, τ, y, N)
 
 Non-asset income at each endowment: labour income after the tax plus the lump
-sum, (1 - τ) w y_j + τ w N (slide 37).
+sum, (1 - τ) w y_j + τ w N (slide 54).
 """
 income(w, τ, y, N) = w .* ((1 - τ) .* y .+ τ * N)
 # <<< income

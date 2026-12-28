@@ -2,7 +2,7 @@
 """
     Economy(; η, β, c_e, c_f, τ, D̄, ρ, σ, logz_mean, n_z, m, n_n, n_min, n_max)
 
-The parameters of the Hopenhayn-Rogerson economy (tutorial slides 3, 4 and 12).
+The parameters of the Hopenhayn-Rogerson economy (tutorial slides 5 to 10, 29 and 30).
 
 Firms produce y = z n^η and pay the fixed cost c_f in units of output every period
 they produce. A firm that inherits m workers and chooses n pays the firing tax

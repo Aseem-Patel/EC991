@@ -3,7 +3,7 @@
     marginal_utility(c, γ)  and  inverse_marginal_utility(m, γ)
 
 CRRA marginal utility u'(c) = c^(-γ) and its inverse u'^(-1)(m) = m^(-1/γ).
-The inverse exists in closed form, which is what makes EGM cheap (slide 17).
+The inverse exists in closed form, which is what makes EGM cheap (slides 32 and 33).
 """
 marginal_utility(c, γ) = c^(-γ)
 inverse_marginal_utility(m, γ) = m^(-1 / γ)
@@ -13,7 +13,7 @@ inverse_marginal_utility(m, γ) = m^(-1 / γ)
 """
     endogenous_assets(c̃, a′, wy, R)
 
-Step 4 of EGM (slide 13): the assets â the household must hold today to consume
+Step 4 of EGM (slide 27): the assets â the household must hold today to consume
 c̃ and carry a′ into tomorrow, from the budget constraint c̃ + a′ = R â + wy.
 """
 endogenous_assets(c̃, a′, wy, R) = (c̃ + a′ - wy) / R
@@ -23,7 +23,7 @@ endogenous_assets(c̃, a′, wy, R) = (c̃ + a′ - wy) / R
 """
     egm_step!(c1, apol, c0, hh, a, y, P)
 
-One EGM update of the consumption policy c0 on the grid `a` (slides 12 to 14).
+One EGM update of the consumption policy c0 on the grid `a` (slides 25 to 28).
 Read each grid point as tomorrow's assets a'_i. For every pair (a'_i, y_j):
 
 1. the right-hand side of the Euler equation, RHS = β R Σ_m P[j, m] u'(c0[i, m]);
@@ -53,7 +53,7 @@ function egm_step!(c1, apol, c0, hh::Household, a, y, P)
         ĝ = LinearInterp(â, a)                   # a' as a function of today's assets
         # back on the grid: a[i] now means today's assets
         for i in eachindex(a)
-            apol[i, j] = max(ĝ(a[i]), a[1])      # the borrowing constraint (slide 14)
+            apol[i, j] = max(ĝ(a[i]), a[1])      # the borrowing constraint (slide 28)
             # consumption from the budget constraint
             c1[i, j] = R * a[i] + w * y[j] - apol[i, j]
         end
@@ -66,7 +66,7 @@ end
 """
     solve_egm(hh, a, y, P; c_start = nothing, tol = 1e-7, maxiter = 5000)
 
-Iterate `egm_step!` until max |c^{n+1} - c^n| < `tol` (slide 13, Step 6). The
+Iterate `egm_step!` until max |c^{n+1} - c^n| < `tol` (slide 27, Step 6). The
 first guess is `c_start`, or else consuming the interest and labour income, as
 in `initial_guess`. Returns a `Solution` with `V = nothing`.
 """

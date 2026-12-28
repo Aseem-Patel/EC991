@@ -3,14 +3,14 @@
     KSEconomy(; β, γ, α, δ, Z, y, u, p_ZZ, stay_unemployed, n_a, a_max, ν,
                 n_K, K_band, n_dist, ν_dist, T_sim, T_burn, seed)
 
-The Krusell-Smith economy of lecture slides 18 to 22. One period is a quarter.
+The Krusell-Smith economy of lecture slides 28 to 33. One period is a quarter.
 
   preferences   β = 0.99, log utility (γ = 1)
   firms         Y = Z K^α N^(1-α), α = 0.36, δ = 0.025
   aggregate     Z ∈ (Z_l, Z_h) = (0.99, 1.01), P(Z' = Z | Z) = 0.875
   idiosyncratic y ∈ (y_l, y_h) = (0.25, 1): unemployed and employed
   unemployment  π(y_l | Z_l) = 0.10, π(y_l | Z_h) = 0.04
-  stay_unemployed[z, z′] = P(y' = y_l | Z' = Z_{z′}, y = y_l, Z = Z_z), slides 20 and 21
+  stay_unemployed[z, z′] = P(y' = y_l | Z' = Z_{z′}, y = y_l, Z = Z_z), slides 31 and 32
 
 Index 1 is always the low state: Z_l (recession) and y_l (unemployed).
 
@@ -47,9 +47,9 @@ end
 """
     employment_transitions(eco)
 
-The 2 × 2 matrices P(y' | y, Z, Z'), stored as Py[j, j′, z, z′] (slides 18 to 21).
+The 2 × 2 matrices P(y' | y, Z, Z'), stored as Py[j, j′, z, z′] (slides 28 to 32).
 The unemployed rows are given. The employed rows follow from aggregate
-consistency (slide 22): the unemployed share tomorrow must be π(y_l | Z'),
+consistency (slide 33): the unemployed share tomorrow must be π(y_l | Z'),
 
     u(Z') = P(y_l | y_l, Z, Z') u(Z) + P(y_l | y_h, Z, Z') (1 - u(Z)),
 
@@ -59,7 +59,7 @@ function employment_transitions(eco::KSEconomy)
     (; u, stay_unemployed) = eco
     Py = zeros(2, 2, 2, 2)
     for z in 1:2, z′ in 1:2
-        # the unemployed: given on slides 20 and 21
+        # the unemployed: given on slides 31 and 32
         p_ll = stay_unemployed[z, z′]
         Py[1, :, z, z′] = [p_ll, 1 - p_ll]
         # the employed: the job-loss probability that keeps the unemployment rate at u(Z')
@@ -75,7 +75,7 @@ end
 """
     joint_transition(eco)
 
-The 4 × 4 matrix P(y', Z' | y, Z) = P(y' | y, Z, Z') P(Z' | Z) of slides 6 and 18,
+The 4 × 4 matrix P(y', Z' | y, Z) = P(y' | y, Z, Z') P(Z' | Z) of slides 9, 10, 28 and 29,
 with the states numbered (y_l, Z_l), (y_h, Z_l), (y_l, Z_h), (y_h, Z_h). The
 code never builds it: it uses the two factors. It is here to look at and test.
 """
@@ -94,7 +94,7 @@ end
 """
     ks_prices(Z, K, N, eco)
 
-Factor prices from the firm's first-order conditions (slide 3): the interest
+Factor prices from the firm's first-order conditions (slides 5 and 6): the interest
 rate r = α Z (K/N)^(α-1) - δ, so the rental rate is r + δ, and the wage
 w = (1-α) Z (K/N)^α. Returns (R, w) with R = 1 + r.
 """
@@ -112,7 +112,7 @@ end
 
 The objects that stay fixed while the forecasting rule is updated: P(Z' | Z) in
 PZ, P(y' | y, Z, Z') in Py, labour N(Z) = Σ_y y π(y | Z) (it depends on Z only,
-slide 10), the representative-agent steady state K_ra, the grids for
+slides 15 and 16), the representative-agent steady state K_ra, the grids for
 individual assets `a`, for aggregate capital `Kgrid`, and for the distribution
 `a_dist`.
 """

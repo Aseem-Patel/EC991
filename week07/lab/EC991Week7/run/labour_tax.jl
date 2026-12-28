@@ -1,5 +1,5 @@
-# EC991 Week 7, Part B: the transition after a labour tax reform (lecture slides 37 and
-# 38). The economy is in its steady state with τ = 0; at t = 1 the tax rises to 0.2 for
+# EC991 Week 7, Part B: the transition after a labour tax reform (lecture slides 54 and
+# 55). The economy is in its steady state with τ = 0; at t = 1 the tax rises to 0.2 for
 # ever, and the revenue goes back to households as a lump sum. Solves both steady
 # states and the transition between them, and writes labour_tax.png to this folder.
 # Run from the package folder:

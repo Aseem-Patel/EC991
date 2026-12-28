@@ -16,7 +16,7 @@ end
 
 # ---------------------------------------------------------------- the static economy
 @testset "static economy: the two-firm example" begin
-    # slide 12 example: z = (1, 2), η = 2/3, N = 9. n2/n1 = 2^3 = 8, so n = (1, 8)
+    # slide 22 example: z = (1, 2), η = 2/3, N = 9. n2/n1 = 2^3 = 8, so n = (1, 8)
     z, η = [1.0, 2.0], 2 / 3
     e = efficient_allocation(z, 9.0; η)
     @test e.n ≈ [1.0, 8.0] && e.Y ≈ 9.0
@@ -61,7 +61,7 @@ s = setup(ind)
     p, η, c_f = 1.3, ind.η, ind.c_f
     d = static_decisions(p, s.z; η, c_f)
     @test η .* p .* s.z .* d.n .^ (η - 1) ≈ ones(length(s.z))     # first-order condition, w = 1
-    @test d.π ≈ (1 - η) .* (p .* s.z) .^ (1 / (1 - η)) .* η^(η / (1 - η)) .- c_f   # slide 26
+    @test d.π ≈ (1 - η) .* (p .* s.z) .^ (1 / (1 - η)) .* η^(η / (1 - η)) .- c_f   # slides 44 and 45
 end
 
 @testset "Bellman: three methods, one answer" begin
@@ -78,7 +78,7 @@ end
     # exit is a threshold rule: exit below z̃, stay above
     k = findfirst(.!sol.χ)
     @test all(sol.χ[1:k-1]) && !any(sol.χ[k:end])
-    # some firms stay with negative profits, expecting z to recover (slide 28)
+    # some firms stay with negative profits, expecting z to recover (slide 48)
     @test any((d.π .< 0) .& .!sol.χ)
     # the exit threshold lies between the last exiting and the first staying grid point
     z̃ = exit_threshold(sol, s.z).z̃

@@ -1,4 +1,4 @@
-# EC991 Week 7, Part B: from one shock to many (lecture slides 42 to 45). Solves the
+# EC991 Week 7, Part B: from one shock to many (lecture slides 63 to 69). Solves the
 # MIT shock for three sizes of innovation and compares their impulse responses per
 # unit of shock (are they linear?), then simulates 200 years of capital and output by
 # adding up impulse responses (Boppart, Krusell and Mitman, 2018). Writes

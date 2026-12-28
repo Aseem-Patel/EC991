@@ -183,11 +183,11 @@ git pull</code></pre>
 
 <!-- ================= 2 ================= -->
 <h2 id="idea"><span class="num">PART 2</span>What changes from week 5</h2>
-<p>A firm starts the period with productivity $z$ and <strong>inherited employment</strong> $m$, and chooses employment $n$. Letting workers go costs $\tau \max\{0, m - n\}$, so its value depends on $(z, m)$ (tutorial slides 3 and 4):</p>
+<p>A firm starts the period with productivity $z$ and <strong>inherited employment</strong> $m$, and chooses employment $n$. Letting workers go costs $\tau \max\{0, m - n\}$, so its value depends on $(z, m)$ (tutorial slides 5 to 10):</p>
 $$V(z, m) = \max_{n \ge 0} \Big\{ p z n^{\eta} - n - p c_f - \tau \max\{0, m - n\} + \beta \max\Big\{ -\tau n,\ \mathbb{E}\big[V(z_{t+1}, n) \mid z_t = z\big] \Big\} \Big\} .$$
 <p>In calendar time $m = n_{t-1}$ and $n = n_t$. Exit is decided after producing, and costs $\tau n$ next period: the firm fires everyone.</p>
 <div class="tbl"><table>
-<thead><tr><th>Step (slide 6)</th><th>Week 5</th><th>Week 6</th></tr></thead>
+<thead><tr><th>Step (slides 15 to 18)</th><th>Week 5</th><th>Week 6</th></tr></thead>
 <tbody>
 <tr><td>Set-up: grids, $F$, $g$</td><td><code>Industry</code>, <code>setup</code></td><td><code>Economy</code>, <code>setup</code>: adds the grid for employment</td></tr>
 <tr><td>1. The firm's problem at a trial price $p$</td><td><code>static_decisions</code>, <code>solve_firm</code></td><td><code>solve_firm</code>: employment is now a dynamic choice</td></tr>
@@ -206,20 +206,20 @@ eq = solve_equilibrium(Economy(τ = 1.0))        <span class="c"># ten times the
 <div class="tbl"><table>
 <thead><tr><th>File</th><th>What it holds</th><th>Slides</th></tr></thead>
 <tbody>
-<tr><td><code>markov.jl</code></td><td>Tauchen around a mean and <code>stationary</code>, from week 5</td><td>12</td></tr>
-<tr><td><code>economy.jl</code></td><td><code>Economy</code>, <code>setup</code>, <code>firing_cost</code></td><td>3, 12</td></tr>
-<tr><td><code>firm.jl</code></td><td><code>choice_value!</code>, <code>best_employment!</code>, <code>best_employment_fast!</code>, <code>bellman_step!</code>, <code>solve_firm</code>, <code>inaction_region</code></td><td>4, 7 to 9</td></tr>
-<tr><td><code>entry.jl</code></td><td><code>entry_value</code>, <code>solve_price</code></td><td>4, 6</td></tr>
-<tr><td><code>distribution.jl</code></td><td><code>law_of_motion!</code>, <code>stationary_distribution</code></td><td>5, 10</td></tr>
-<tr><td><code>equilibrium.jl</code></td><td><code>output_per_firm</code>, <code>Equilibrium</code>, <code>solve_equilibrium</code></td><td>6</td></tr>
-<tr><td><code>aggregates.jl</code></td><td><code>aggregates</code>, <code>misallocation</code>, <code>size_distribution</code></td><td>5, 16, 17</td></tr>
+<tr><td><code>markov.jl</code></td><td>Tauchen around a mean and <code>stationary</code>, from week 5</td><td>29, 30</td></tr>
+<tr><td><code>economy.jl</code></td><td><code>Economy</code>, <code>setup</code>, <code>firing_cost</code></td><td>5 to 7, 29, 30</td></tr>
+<tr><td><code>firm.jl</code></td><td><code>choice_value!</code>, <code>best_employment!</code>, <code>best_employment_fast!</code>, <code>bellman_step!</code>, <code>solve_firm</code>, <code>inaction_region</code></td><td>8 to 10, 19 to 27</td></tr>
+<tr><td><code>entry.jl</code></td><td><code>entry_value</code>, <code>solve_price</code></td><td>8 to 10, 15 to 18</td></tr>
+<tr><td><code>distribution.jl</code></td><td><code>law_of_motion!</code>, <code>stationary_distribution</code></td><td>11 to 13, 21, 22</td></tr>
+<tr><td><code>equilibrium.jl</code></td><td><code>output_per_firm</code>, <code>Equilibrium</code>, <code>solve_equilibrium</code></td><td>15 to 18</td></tr>
+<tr><td><code>aggregates.jl</code></td><td><code>aggregates</code>, <code>misallocation</code>, <code>size_distribution</code></td><td>11 to 13, 35 to 39</td></tr>
 </tbody>
 </table></div>
 <p>In <code>run/</code>, <code>plotting.jl</code> holds the plotting helpers that the other scripts include.</p>
 
 <!-- ================= 4 ================= -->
 <h2 id="choice"><span class="num">PART 4</span>firm.jl: choosing employment</h2>
-<p>Employment lives on a grid $n_1 = 0 &lt; n_2 &lt; \dots &lt; n_{n_n}$, used twice: inherited employment is $m = n_k$ and a candidate choice is $n = n_\ell$. So $V$ is a matrix, <code>V[i, k]</code> $= V(z_i, n_k)$, and value function iteration updates it from guess $V^{(r)}$ to $V^{(r+1)}$ (tutorial slide 7). First, the value of choosing $n_\ell$ before any firing tax:</p>
+<p>Employment lives on a grid $n_1 = 0 &lt; n_2 &lt; \dots &lt; n_{n_n}$, used twice: inherited employment is $m = n_k$ and a candidate choice is $n = n_\ell$. So $V$ is a matrix, <code>V[i, k]</code> $= V(z_i, n_k)$, and value function iteration updates it from guess $V^{(r)}$ to $V^{(r+1)}$ (tutorial slides 19 and 20). First, the value of choosing $n_\ell$ before any firing tax:</p>
 $$h^{(r)}[i, \ell] = p z_i n_\ell^{\eta} - n_\ell - p c_f + \beta \max\Big\{ -\tau n_\ell,\ EV^{(r)}[i, \ell] \Big\}, \qquad EV^{(r)}[i, \ell] = \sum_j F_{ij} V^{(r)}[j, \ell] .$$
 <pre><code>function choice_value!(h, i, EV, p, s, eco::Economy)
     (; η, β, c_f, τ) = eco
@@ -352,13 +352,13 @@ pol1 == pol2                                         <span class="c"># true</spa
 
 <!-- ================= 5 ================= -->
 <h2 id="inaction"><span class="num">PART 5</span>The inaction region</h2>
-<p>With $\tau &gt; 0$ the employment policy can exhibit a hiring target and a firing target (tutorial slide 8). The hiring target $n_L(z)$ maximises $h(z, n)$; the firing target $n_H(z)$ maximises $h(z, n) + \tau n$. If $h$ is differentiable and strictly concave in $n$, then $n_H \ge n_L$: a firm that inherits $m &lt; n_L$ hires up to $n_L$, a firm with $m &gt; n_H$ fires down to $n_H$, and a firm in between keeps its workers, $n = m$. The code does not use this: it reads both targets off the policy that the search found.</p>
+<p>With $\tau &gt; 0$ the employment policy can exhibit a hiring target and a firing target (tutorial slides 24 to 26). The hiring target $n_L(z)$ maximises $h(z, n)$; the firing target $n_H(z)$ maximises $h(z, n) + \tau n$. If $h$ is differentiable and strictly concave in $n$, then $n_H \ge n_L$: a firm that inherits $m &lt; n_L$ hires up to $n_L$, a firm with $m &gt; n_H$ fires down to $n_H$, and a firm in between keeps its workers, $n = m$. The code does not use this: it reads both targets off the policy that the search found.</p>
 <pre><code>function inaction_region(sol::FirmSolution, s)
     nL = s.n[sol.pol[:, 1]]          <span class="c"># n^d(z, 0): a firm that inherits no workers hires up to n_L(z)</span>
     nH = s.n[sol.pol[:, end]]        <span class="c"># n^d(z, n_max): a firm that inherits n_max fires down to n_H(z)</span>
     return (; z = s.z, nL, nH)
 end</code></pre>
-<p>The tests check the rule "hire up to $n_L$, keep, fire down to $n_H$" at every one of the 50,500 states. <code>run/inaction_region.jl</code> draws the two graphs on tutorial slides 13 and 14:</p>
+<p>The tests check the rule "hire up to $n_L$, keep, fire down to $n_H$" at every one of the 50,500 states. <code>run/inaction_region.jl</code> draws the two graphs on tutorial slides 31 to 33:</p>
 <figure><img src="week06_code_guide_inaction.png" alt="Two panels of employment against productivity from 0 to 12. Each shows the hiring target n_L(z) as a solid line, the firing target n_H(z) as a dashed line, and the inaction region between them shaded. With tau = 0.1 the band is narrow: n_H is about 28 percent above n_L. With tau = 1 the band is about four times as wide, and both curves jump near z = 3, where firms start to exit."></figure>
 <p>With $\tau = 1$ the band widens, and both curves jump near $z = 3$. Below that, firms plan to exit, and every worker they keep will cost $\tau$ when they do: they hire less now and put off firing until they exit. For $z$ from 2.72 to 3.03 firms that inherit few workers exit but large ones stay, because firing everyone costs too much: there is no single productivity cutoff for exit.</p>
 
@@ -373,7 +373,7 @@ $$V^e(p) = -c_e + \beta \sum_i g_i V(z_i, 0;\, p) .$$
     Ve = -eco.c_e + eco.β * sum(s.g .* sol.V[:, 1])
     return (; Ve, sol, p)
 end</code></pre>
-<p><code>solve_price</code> is week 5's bisection, unchanged, with each value function starting from the last price's. Then the measure for one unit of entrants and the goods market (tutorial slide 6):</p>
+<p><code>solve_price</code> is week 5's bisection, unchanged, with each value function starting from the last price's. Then the measure for one unit of entrants and the goods market (tutorial slides 15 to 18):</p>
 $$M = \frac{\bar D / p}{\sum_{i,k} \mu(z_i, n_k;\, p, 1)\, \big( z_i\, n^d(z_i, n_k)^{\eta} - c_f \big)} .$$
 <pre><code>function solve_equilibrium(eco::Economy = Economy(); kwargs...)
     <span class="c"># the grids z and n, the transition matrix F and the entrants' probabilities g</span>
@@ -393,7 +393,7 @@ end</code></pre>
 
 <!-- ================= 7 ================= -->
 <h2 id="measure"><span class="num">PART 7</span>distribution.jl: firms over (z, m)</h2>
-<p>Week 5 solved $\mu = (I - \hat F^{\top})^{-1} g$. With 50,500 states that matrix would have 2.6 billion entries, so we iterate the law of motion from $\mu_0 = 0$ instead (tutorial slides 5 and 10). $\mu_t(z, m)$ is the mass of firms that start period $t$ with productivity $z$ and inherited employment $m$:</p>
+<p>Week 5 solved $\mu = (I - \hat F^{\top})^{-1} g$. With 50,500 states that matrix would have 2.6 billion entries, so we iterate the law of motion from $\mu_0 = 0$ instead (tutorial slides 11 to 13, 21 and 22). $\mu_t(z, m)$ is the mass of firms that start period $t$ with productivity $z$ and inherited employment $m$:</p>
 $$\mu_{t+1}(z_j, m) = \sum_{i,k} \mu_t(z_i, n_k)\, \big[1 - \chi(z_i, n_k)\big]\, F_{ij}\, \mathbf{1}\big[m = n^d(z_i, n_k)\big] + M g_j \mathbf{1}[m = 0] .$$
 <pre><code>function law_of_motion!(μ1, μ0, sol::FirmSolution, s, M, tmp)
     fill!(tmp, 0.0)
@@ -412,7 +412,7 @@ end</code></pre>
 
 <!-- ================= 8 ================= -->
 <h2 id="misalloc"><span class="num">PART 8</span>aggregates.jl: misallocation</h2>
-<p><code>aggregates(eq)</code> sums over the measure: output $Y$, labour demand $N^d$, firing taxes $T$, profits $\Pi$, entry and exit rates, job creation and destruction (tutorial slide 5). <code>misallocation(eq)</code> gives two measures (tutorial slide 16). The first is the average gap between each firm's marginal product and the real wage $1/p$, with $n = n^d(z, m)$ and weights $\mu(z, m)$:</p>
+<p><code>aggregates(eq)</code> sums over the measure: output $Y$, labour demand $N^d$, firing taxes $T$, profits $\Pi$, entry and exit rates, job creation and destruction (tutorial slides 11 to 13). <code>misallocation(eq)</code> gives two measures (tutorial slides 35 to 37). The first is the average gap between each firm's marginal product and the real wage $1/p$, with $n = n^d(z, m)$ and weights $\mu(z, m)$:</p>
 $$\text{gap}(z, m) = \big| p\, \eta\, z\, n^{\eta - 1} - 1 \big| \times 100 .$$
 <p>The second is week 5's $\Omega$: keep the same firms and the same production workers, reallocate the workers efficiently, and compare output.</p>
 <pre><code>function misallocation(eq::Equilibrium)
@@ -431,7 +431,7 @@ $$\text{gap}(z, m) = \big| p\, \eta\, z\, n^{\eta - 1} - 1 \big| \times 100 .$$
     Ω = sum(μ .* z .* n_new .^ η) / (Z * N^η)
     …
 end</code></pre>
-<p><code>run/firing_taxes.jl</code> solves the model at $\tau = 0$, 0.1 and 1, then for $\tau$ from 0 to 1 (tutorial slide 17):</p>
+<p><code>run/firing_taxes.jl</code> solves the model at $\tau = 0$, 0.1 and 1, then for $\tau$ from 0 to 1 (tutorial slides 38 and 39):</p>
 <figure><img src="week06_code_guide_taxes.png" alt="Left panel: misallocation against the firing tax from 0 to 1. The average MPL gap rises steeply, to about 24 percent; output lost rises slowly, to about 3.8 percent. Right panel: percentage change from tau = 0. Output and output per worker fall by about 9 to 10 percent; job reallocation falls by about 68 percent."></figure>
 <p>Output lost grows much faster than the gap (5 times the gap, 21 times the loss, from $\tau = 0.1$ to 1): losses from wedges are second order. And output per worker falls by 10% at $\tau = 1$ while $1 - \Omega$ is only 3.8%. The rest is selection: unproductive firms stay, and average productivity falls from 4.32 to 4.18.</p>
 <div class="callout warn"><span class="tag">Grid error</span><p>At $\tau = 0$ the MPL gap should be zero, but it is 0.19%: firms want the $n$ that solves their first-order condition and must pick a grid point. It halves each time the $n$ grid doubles (0.38%, 0.19%, 0.09% for 250, 500, 1000 points), while the gap at $\tau = 0.1$ stays at 4.54%.</p></div>
@@ -442,9 +442,9 @@ end</code></pre>
 <pre><code>julia --project=. -e "using Pkg; Pkg.instantiate()"   <span class="c"># once</span>
 julia --project=. run/solve_equilibrium.jl            <span class="c"># the equilibrium at τ = 0.1, step by step</span>
 julia --project=. run/solve_equilibrium.jl 0          <span class="c"># the same at any other τ</span>
-julia --project=. run/inaction_region.jl              <span class="c"># slides 13 and 14, as PNG files</span>
+julia --project=. run/inaction_region.jl              <span class="c"># slides 31 to 33, as PNG files</span>
 julia --project=. run/inaction_region.jl 0.5          <span class="c"># the second graph at another τ</span>
-julia --project=. run/firing_taxes.jl                 <span class="c"># τ = 0, 0.1, 1 side by side, then slide 17 (14 equilibria)</span>
+julia --project=. run/firing_taxes.jl                 <span class="c"># τ = 0, 0.1, 1 side by side, then slides 38 and 39 (14 equilibria)</span>
 julia --project=. -e "using Pkg; Pkg.test()"          <span class="c"># the checks</span></code></pre>
 <div class="callout warn"><span class="tag">Be patient</span><p>These runs are slow, because the solver tries every employment choice at every state (Part 4). <code>run/inaction_region.jl</code> solves two equilibria, <code>run/firing_taxes.jl</code> fourteen, and the tests three. Nothing is printed while an equilibrium is being solved, so a quiet terminal does not mean the run is stuck: leave it alone until the prompt comes back.</p></div>
 <h3>In the REPL</h3>
@@ -485,7 +485,7 @@ misallocation(solve_equilibrium(Economy(τ = 1.0)))    <span class="c"># any par
   <li><input type="checkbox" id="w6-copy"><label for="w6-copy">Copied the lab folder into <code>ec991-work</code> and committed it</label></li>
   <li><input type="checkbox" id="w6-inst"><label for="w6-inst"><code>Pkg.instantiate()</code> finished without errors</label></li>
   <li><input type="checkbox" id="w6-eq"><label for="w6-eq"><code>run/solve_equilibrium.jl</code> ends with $p = 1.4847$ and an average MPL gap of 4.541%</label></li>
-  <li><input type="checkbox" id="w6-fig"><label for="w6-fig"><code>run/inaction_region.jl</code> wrote <code>inaction_region.png</code> and <code>inaction_region_high_tax.png</code>, and they match tutorial slides 13 and 14</label></li>
+  <li><input type="checkbox" id="w6-fig"><label for="w6-fig"><code>run/inaction_region.jl</code> wrote <code>inaction_region.png</code> and <code>inaction_region_high_tax.png</code>, and they match tutorial slides 31 to 33</label></li>
   <li><input type="checkbox" id="w6-tax"><label for="w6-tax"><code>run/firing_taxes.jl</code> shows output lost rising to 3.77% at $\tau = 1$</label></li>
   <li><input type="checkbox" id="w6-test"><label for="w6-test"><code>Pkg.test()</code> ends with "tests passed"</label></li>
 </ul>

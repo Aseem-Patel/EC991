@@ -53,7 +53,7 @@ end
 md"""
 # Part A: simulating randomness in continuous time
 
-## 1. From a random walk to Brownian motion (slides 5 to 8)
+## 1. From a random walk to Brownian motion (slides 6 to 12)
 
 Let a period last ``\Delta t``. A random walk whose change over one unit of time is ``N(0, 1)`` must move by ``\sqrt{\Delta t}`` times a standard normal each period:
 
@@ -100,7 +100,7 @@ end
 
 # ╔═╡ a1759b35-90cd-591f-bcd9-c3ac39050939
 md"""
-## 2. Brownian motion fans out; Ornstein-Uhlenbeck settles (slides 10 to 13)
+## 2. Brownian motion fans out; Ornstein-Uhlenbeck settles (slides 13 to 24)
 
 Brownian motion is not stationary: its variance ``\sigma^2 t`` grows without bound. Make the drift pull ``x`` back towards ``\bar{x}``, more strongly the further away it is:
 
@@ -149,7 +149,7 @@ end
 
 # ╔═╡ 68fec8d0-71c9-5db5-8325-e4f82e2e0747
 md"""
-## 3. The step matters: Euler-Maruyama against the exact step (slide 12)
+## 3. The step matters: Euler-Maruyama against the exact step (slides 20 and 21)
 
 With ``\Delta t = 1``, Euler-Maruyama turns Ornstein-Uhlenbeck into the lecture's AR(1), ``x_{t+1} = \theta \bar{x} + (1 - \theta) x_t + \sigma \varepsilon_t``. Its autocorrelation is ``1 - \theta\Delta t`` where the true one is ``e^{-\theta \Delta t}``, so its long-run variance is off:
 
@@ -181,7 +181,7 @@ end
 
 # ╔═╡ 294ef3a1-1b76-5426-b5a9-9d6a5694432f
 md"""
-## 4. The Poisson process (slides 14 to 16)
+## 4. The Poisson process (slides 25 to 33)
 
 In each period of length ``\Delta t`` an event arrives with probability ``\lambda \Delta t``. ``\lambda`` is the **arrival rate**, the expected number of events per unit of time. The count ``N(t)`` of events up to ``t`` has ``\mathbb{E}[N(t)] = \operatorname{Var}[N(t)] = \lambda t``.
 """
@@ -212,7 +212,7 @@ end
 md"""
 # Part B: the Huggett model in continuous time
 
-## 5. Households (slides 40 and 41)
+## 5. Households (slides 75 to 78)
 
 Households differ in wealth ``a`` and income ``y \in \{y_1, y_2\}``, which switches at rates ``\lambda_1, \lambda_2`` as in section 4:
 
@@ -239,7 +239,7 @@ m = Huggett()
 
 # ╔═╡ 5c57b4fd-7811-5fba-93af-725a563f6c9f
 md"""
-## 6. The upwind scheme and the borrowing limit (slides 43 to 45)
+## 6. The upwind scheme and the borrowing limit (slides 81 to 87)
 
 Week 8's upwind scheme, run on both income states at once: the forward difference of ``V`` where saving is positive, the backward one where it is negative. The borrowing limit enters as a **boundary condition** at ``a = -\phi``:
 
@@ -255,7 +255,7 @@ source("upwind")
 
 # ╔═╡ 46c6d0ab-353b-5b73-8647-92bcd0fbbae3
 md"""
-## 7. The matrix ``\mathbf{A}`` (slides 45 and 46)
+## 7. The matrix ``\mathbf{A}`` (slides 85 to 88)
 
 Stack ``V_1`` on all ``I`` grid points, then ``V_2``. The discretised HJB is ``\rho \mathbf{V} = \mathbf{u} + \mathbf{A}\mathbf{V}``, where ``\mathbf{A}`` has two parts:
 
@@ -287,7 +287,7 @@ end
 
 # ╔═╡ f183a451-7a69-55d6-b54b-aac0e56b9eb4
 md"""
-## 8. The implicit method (slide 45)
+## 8. The implicit method (slides 85 to 87)
 
 ``\mathbf{A}`` depends on ``\mathbf{V}`` through the policy, so the HJB is non-linear. Week 8's implicit method: hold the policy at ``\mathbf{V}^n`` fixed and solve one sparse linear system for all ``2I`` values,
 
@@ -319,7 +319,7 @@ plot_policies(sol)
 
 # ╔═╡ bc079537-e7e8-51f7-bc46-4e0394850781
 md"""
-## 9. The Kolmogorov forward equation: ``\mathbf{A}'\mathbf{g} = 0`` (slide 47)
+## 9. The Kolmogorov forward equation: ``\mathbf{A}'\mathbf{g} = 0`` (slides 89 and 90)
 
 The stationary density solves
 
@@ -327,7 +327,7 @@ The stationary density solves
 0 = -\frac{d}{da}\big[ s_1(a) g_1(a) \big] - \lambda_1 g_1(a) + \lambda_2 g_2(a),
 ```
 
-and the same for state 2. On the grid this is ``\mathbf{A}' \mathbf{g} = 0``: the same matrix, transposed. Row ``k`` of ``\mathbf{A}`` says where mass at point ``k`` goes; column ``k`` says where mass arriving at point ``k`` comes from (the toy example in the appendix, slides 56 to 59).
+and the same for state 2. On the grid this is ``\mathbf{A}' \mathbf{g} = 0``: the same matrix, transposed. Row ``k`` of ``\mathbf{A}`` says where mass at point ``k`` goes; column ``k`` says where mass arriving at point ``k`` comes from (the toy example in the appendix, slides 102 to 109).
 
 ``\mathbf{A}'\mathbf{g} = 0`` fixes ``\mathbf{g}`` only up to scale, since every row of ``\mathbf{A}`` sums to zero. Replace one equation with ``\Delta a \sum_k (g_1(a_k) + g_2(a_k)) = 1``:
 """
@@ -346,7 +346,7 @@ g = stationary_density(sol)
 md"""
 The share with low income is ``\lambda_2/(\lambda_1 + \lambda_2)``, as in section 4. Some households sit exactly at ``-\phi``: a point mass, which the grid puts in its first point.
 
-## 10. A check: simulate the households (slide 15)
+## 10. A check: simulate the households (slides 30 and 31)
 
 Draw 20,000 households, start them at ``a = 0``, and run each one forward: wealth moves by ``s_i(a)\, \Delta t``, and income switches with probability ``\lambda_i \Delta t``, Part A's Poisson step. After 200 years their wealth should be distributed as ``\mathbf{g}``.
 """
@@ -395,7 +395,7 @@ plot_kf_path(sim.eq0.sol, kf, 0.5, sim.eq0.g)
 
 # ╔═╡ fdebc24d-dc69-576d-9c5b-98a25c6bef25
 md"""
-## 12. The equilibrium interest rate (slide 48)
+## 12. The equilibrium interest rate (slide 91)
 
 Asset supply ``S(r)`` rises with ``r`` and explodes as ``r \to \rho``. Bisection: raise ``r`` when ``S(r) < 0``, lower it when ``S(r) > 0``. Each HJB solve starts from the last ``\mathbf{V}``, so it takes a few iterations only.
 """
@@ -440,7 +440,7 @@ end
 
 # ╔═╡ 8a04633a-55c6-4cb2-b590-2621fd01896c
 md"""
-## 14. A continuum of income types (slides 28 and 47 to 49)
+## 14. A continuum of income types (slides 54 and 92 to 95)
 
 Income now follows an Ornstein-Uhlenbeck diffusion instead of switching between two values, kept in ``[z_{\min}, z_{\max}]`` by reflecting barriers:
 
@@ -454,7 +454,7 @@ The HJB equation gains the two terms of the income diffusion:
 \rho V(a, z) = \max_c\; u(c) + V_a(a, z)\, (z + r a - c) + V_z(a, z)\, \theta (\bar{z} - z) + \frac{\sigma^2}{2}\, V_{zz}(a, z)
 ```
 
-On a grid of ``J`` income points, ``V_z`` is the upwind difference and ``V_{zz}`` the three-point difference of slide 28. Together they give a ``J \times J`` matrix ``\Lambda`` of income moves: income moves only to a neighbouring point, and every row sums to zero. Stack ``\mathbf{V} = (\mathbf{V}_1, \ldots, \mathbf{V}_J)``, with ``\mathbf{V}_j`` the ``I`` values at income ``z_j``:
+On a grid of ``J`` income points, ``V_z`` is the upwind difference and ``V_{zz}`` the three-point difference of slide 54. Together they give a ``J \times J`` matrix ``\Lambda`` of income moves: income moves only to a neighbouring point, and every row sums to zero. Stack ``\mathbf{V} = (\mathbf{V}_1, \ldots, \mathbf{V}_J)``, with ``\mathbf{V}_j`` the ``I`` values at income ``z_j``:
 
 ```math
 \underbrace{\mathbf{A}}_{IJ \times IJ} = \begin{pmatrix} \mathbf{A}_1 & & \\ & \ddots & \\ & & \mathbf{A}_J \end{pmatrix} + \Lambda \otimes \mathbf{I}_I
@@ -492,7 +492,7 @@ md"""
 md"""
 ## 15. Try
 
-1. **Part A.** Simulate a geometric Brownian motion, `simulate(geometric_brownian_motion(μ = 0.05, σ = 0.2), 1.0; T = 10, paths = 10_000)`. Itô's lemma (slide 34) gives ``d \log x = (\mu - \sigma^2/2)\, dt + \sigma\, dW``. Check the mean and the variance of ``\log x(10)``.
+1. **Part A.** Simulate a geometric Brownian motion, `simulate(geometric_brownian_motion(μ = 0.05, σ = 0.2), 1.0; T = 10, paths = 10_000)`. Itô's lemma (slide 64) gives ``d \log x = (\mu - \sigma^2/2)\, dt + \sigma\, dW``. Check the mean and the variance of ``\log x(10)``.
 2. **Part A.** Set `θ_ou` to 0.05 and to 5. How long until the variance reaches half its stationary value? Compare with ``\log 2 / (2\theta)``.
 3. **Part B.** Income switches more often: `Huggett(λ = (3.0, 3.0))`. Does ``r^*`` rise or fall? Why?
 4. **Part B.** Loosen the borrowing limit to ``\phi = 0.3``, then raise ``\gamma`` to 4. Which way does ``r^*`` move each time?

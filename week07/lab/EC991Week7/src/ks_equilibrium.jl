@@ -2,7 +2,7 @@
 """
     regress_law_of_motion(K, zpath, T_burn)
 
-The regression of slides 15 and 16, run separately for each aggregate state:
+The regression of slides 23 to 25, run separately for each aggregate state:
 
     log K_{t+1} = θ_{0Z} + θ_{1Z} log K_t + ε_{t+1},   over the dates t with Z_t = Z,
 
@@ -54,9 +54,9 @@ end
     solve_krusell_smith(eco = KSEconomy(); θ_start, ω = 0.3, tol = 1e-6, maxiter = 200,
                         callback = (n, θ, d) -> nothing)
 
-The Krusell-Smith algorithm of slides 15 and 16:
+The Krusell-Smith algorithm of slides 23 to 25:
 
-1. Guess θ. The default is slide 17's: θ_{0Z} = log K_ss, θ_{1Z} = 0, with
+1. Guess θ. The default is slide 26's: θ_{0Z} = log K_ss, θ_{1Z} = 0, with
    K_ss the representative agent's steady state.
 2. Solve the household problem given the rule (`solve_ks_household`).
 3. Simulate the economy (`simulate_capital`), with the same shocks every time.
@@ -99,7 +99,7 @@ end
 """
     forecast_errors(eq; horizon = 100)
 
-How good is the rule? Two checks after the burn-in (slide 23, and Den Haan 2010):
+How good is the rule? Two checks after the burn-in (slides 35 and 36, and Den Haan 2010):
 
   dynamic      start from the actual K once and iterate the rule forward for the
                whole sample, never looking at the actual K again. The rule only

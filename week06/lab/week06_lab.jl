@@ -24,7 +24,7 @@ This notebook follows the week 6 tutorial slides, *Firing Costs: Hopenhayn and R
 
 **The one idea.** Firing a worker costs ``\tau``, so the employment a firm inherits, ``m``, is a state next to its productivity ``z``. Firms then keep their workers inside an **inaction region**, marginal products differ across firms, and labour is misallocated.
 
-| Step (slide 6) | What | Function |
+| Step (slides 15 to 18) | What | Function |
 |---|---|---|
 | set-up | grids for ``z`` and employment, transition matrix ``F``, entrants' probabilities ``g_i = G(z_i)`` | `Economy`, `setup` |
 | 1 | the firm's problem over ``(z, m)`` at a trial price | `solve_firm` |
@@ -52,7 +52,7 @@ end
 
 # ╔═╡ c152910f-03e7-580c-9508-66f79f8e94ff
 md"""
-## 1. The firm's problem (slides 4 and 7)
+## 1. The firm's problem (slides 8 to 10, 19 and 20)
 
 A firm with productivity ``z`` that inherits ``m`` workers chooses employment ``n``, pays ``\tau`` for every worker it lets go, produces, and then decides whether to exit, which means firing all ``n`` workers:
 
@@ -88,7 +88,7 @@ end
 
 # ╔═╡ 21aa4366-7255-55ee-94b4-00cbb347abc4
 md"""
-## 2. The equilibrium (slides 6 and 12)
+## 2. The equilibrium (slides 15 to 18, 29 and 30)
 
 The default `Economy()` has ``\tau = 0.1``. Change any parameter by name, as in `Economy(τ = 1.0)`.
 """
@@ -110,7 +110,7 @@ Check the output:
 
 # ╔═╡ 735f9a89-6778-5cac-99df-7e101fe42365
 md"""
-## 3. The inaction region (slides 8 and 9)
+## 3. The inaction region (slides 24 to 27)
 
 The hiring target ``n_L(z)`` is what a firm that inherits no workers chooses; the firing target ``n_H(z)`` is what a firm that inherits the largest workforce on the grid chooses. In between, firms keep their workers, ``n = m``:
 """
@@ -133,7 +133,7 @@ end
 
 # ╔═╡ 57f76af2-7f96-5dbf-89d7-27cc025adf30
 md"""
-## 4. Your turn: the graphs on slides 13 and 14
+## 4. Your turn: the graphs on slides 31 to 33
 
 `plot_inaction` draws the two targets against ``z``. The first graph uses `eq`, at ``\tau = 0.1``. The second uses `τ_high`: edit it, and the graph redraws.
 """
@@ -169,7 +169,7 @@ With ``\tau = 1`` both curves jump near ``z = 3``. That is where firms start to 
 
 # ╔═╡ a5f55edc-aca8-594b-8002-6e9373bfd1b5
 md"""
-## 5. Misallocation (slides 16 and 17)
+## 5. Misallocation (slides 35 to 39)
 
 Two measures. The average **MPL gap**, ``|p \eta z n^{\eta-1} - 1| \times 100`` with ``n = n^d(z, m)``, is how far each firm's marginal product is from the real wage ``1/p``. **Output lost**, ``1 - \Omega``, compares output with what the same firms and workers would produce if the workers were allocated efficiently.
 """

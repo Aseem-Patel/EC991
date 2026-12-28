@@ -2,7 +2,7 @@
 """
     exit_transition(F, χ)
 
-F̂ (lecture slide 37): the transition matrix with the rows of exiting firms set
+F̂ (lecture slides 62 to 64): the transition matrix with the rows of exiting firms set
 to zero, F̂_ij = (1 - χ_i) F_ij. Rows of firms that stay still sum to one; rows of
 firms that exit sum to zero, because they leave the industry.
 """
@@ -13,7 +13,7 @@ exit_transition(F, χ) = (1 .- χ) .* F
 """
     stationary_measure(F̂, g; M = 1.0, method = :linear, tol = 1e-12, maxiter = 100_000)
 
-The stationary measure of firms over the grid (slide 37), from the law of motion
+The stationary measure of firms over the grid (slides 62 to 64), from the law of motion
 
     μ' = F̂' μ + M g.
 

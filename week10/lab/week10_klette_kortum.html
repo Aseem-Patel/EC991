@@ -125,7 +125,7 @@ dl.read dt{color:var(--muted)} dl.read dd{margin:0;font-weight:500;font-variant-
 
 <!-- =================================================================== PART 1 -->
 <h2 id="static">Part 1. The economy at one date</h2>
-<p class="src">Starts from lecture slides 11 to 21</p>
+<p class="src">Starts from lecture slides 17 to 36</p>
 <div class="goal">
   <div class="lab">Goal</div>
   <p>Take the productivities $A_j$ and the wage $w$ as given at one date. Find the price, sales, profit and employment of each product line.</p>
@@ -149,7 +149,7 @@ $$\frac{Y}{y_j}=p_j\qquad\Longleftrightarrow\qquad p_j\,y_j=Y$$
 </div>
 
 <h3 id="s3"><span class="n">1.3</span>Limit pricing and profit</h3>
-<p class="src">Lecture slides 17 to 19</p>
+<p class="src">Lecture slides 27 to 32</p>
 <p>The current producer of line $j$ has productivity $A_j$: one worker makes $A_j$ units.</p>
 <div class="eq">
 $$y_j=A_j\,\ell_j\qquad\Longrightarrow\qquad\text{cost of one unit}=\frac{w}{A_j}$$
@@ -182,7 +182,7 @@ $$\ell_j=\frac{1}{\gamma\,\omega}\qquad\text{on every line}$$
 
 <!-- =================================================================== PART 2 -->
 <h2 id="innov">Part 2. Innovation moves lines between firms</h2>
-<p class="src">Starts from lecture slides 6 and 7</p>
+<p class="src">Starts from lecture slides 8 and 9</p>
 <div class="goal">
   <div class="lab">Goal</div>
   <p>Describe who innovates, at what cost in researchers, and what an innovation does. The result is the rate at which a firm with $n$ lines gains a line and the rate at which it loses one.</p>
@@ -248,7 +248,7 @@ $$n\ \longrightarrow\ n+1\quad\text{at rate }nz,\qquad\qquad n\ \longrightarrow\
 
 <!-- =================================================================== PART 3 -->
 <h2 id="eqm">Part 3. The firm's problem and the equilibrium</h2>
-<p class="src">Starts from lecture slides 22 to 29</p>
+<p class="src">Starts from lecture slides 38 to 54</p>
 <div class="goal">
   <div class="lab">Goal</div>
   <p>Find a <b>balanced growth path</b>: output $Y_t$ and the wage $w_t$ grow at the same constant rate $g$, and the innovation rates are constant. There are four unknowns: the wage relative to output $\omega$, the value of a line relative to output $v$, and the innovation rates $z$ and $z_e$.</p>
@@ -268,7 +268,7 @@ $$r-g=\rho$$
 </div>
 
 <h3 id="e2"><span class="n">3.2</span>The Bellman equation</h3>
-<p class="src">Lecture slides 22 to 26</p>
+<p class="src">Lecture slides 38 to 46</p>
 <p>Let $V(n,t)$ be the value at date $t$ of a firm with $n$ lines. The firm takes $Y_t$, $w_t$, the interest rate $r$ and the rate of creative destruction $x$ as given, and chooses its innovation rate per line $z$. A firm with no line is worth nothing: $V(0,t)=0$.</p>
 <div class="eq">
 $$\begin{aligned}
@@ -307,7 +307,7 @@ $$v=\zeta\,\omega\,\eta\,z^{\eta-1}\qquad\Longleftrightarrow\qquad z=\Big(\frac{
 <p>In the code: <code>incumbent_intensity(m, v, ω)</code>.</p>
 
 <h3 id="e4"><span class="n">3.4</span>Free entry</h3>
-<p class="src">Lecture slides 27 and 28</p>
+<p class="src">Lecture slides 48 to 51</p>
 <p>One entrant needs $\psi$ researchers, at a cost of $\psi w_t$, and gets one line worth $vY_t$. If firms enter, the two are equal:</p>
 <div class="eq">
 $$v\,Y_t=\psi\,w_t\qquad\Longleftrightarrow\qquad v=\psi\,\omega$$
@@ -390,7 +390,7 @@ $$\omega=\frac{1}{L+\rho\psi},\qquad v=\psi\,\omega,\qquad z=\Big(\frac{\psi}{\z
 
 <!-- =================================================================== PART 4 -->
 <h2 id="growth">Part 4. Growth</h2>
-<p class="src">Starts from lecture slides 32 and 33</p>
+<p class="src">Starts from lecture slides 59 to 62</p>
 <div class="goal">
   <div class="lab">Goal</div>
   <p>Find the growth rate $g$ of output on the balanced growth path, and see what the entry cost does to it.</p>

@@ -2,7 +2,7 @@
 """
     backward_pass(K, Z, τ, ss1)
 
-Steps (ii) and (iii) of the algorithm (slide 39). Prices at every date
+Steps (ii) and (iii) of the algorithm (slides 56 and 57). Prices at every date
 from the guessed capital path, r_t + δ = α Z_t (K_t/N)^(α-1) and
 w_t = (1-α) Z_t (K_t/N)^α. Then the households, backwards: at T they follow the
 final steady state's policy, and for t = T-1, ..., 1 one EGM step gives the
@@ -33,7 +33,7 @@ end
 """
     forward_pass(apol, ss0)
 
-Steps (iv) and (v) (slide 40). Start from the initial steady state's
+Steps (iv) and (v) (slides 58 and 59). Start from the initial steady state's
 distribution, λ_1 = λ^{initial ss}, and move it forward with each date's policy,
 λ_{t+1} = Q_t' λ_t. The capital households supply at each date is the mean of the
 distribution, K^s_t = Σ_j a_j λ_{t,j}. Returns K^s and the distributions.
@@ -61,7 +61,7 @@ the tax τ, capital K (the guess that clears the market), the capital households
 supply Ks, the interest rate r, the wage w, output Y, consumption C, the Gini of
 wealth for everyone and within the lowest and highest endowments, the share of
 households at the borrowing constraint, the number of iterations and the
-distance at each one. `end_gap` = K^s_T - K_T is slide 41's check on the last
+distance at each one. `end_gap` = K^s_T - K_T is slide 60's check on the last
 transition: if T is long enough, the capital households supply at T is the
 final steady state's.
 """
@@ -91,7 +91,7 @@ end
     solve_transition(ss0, ss1, Z, τ; ω = 0.2, tol = 1e-8, maxiter = 2_000, K_start = nothing,
                      callback = (n, d) -> nothing)
 
-The shooting algorithm of slides 39 and 40, for given paths of productivity Z_t
+The shooting algorithm of slides 56 to 59, for given paths of productivity Z_t
 and the tax τ_t, t = 1, ..., T. Households learn the paths at t = 1 (an MIT shock
 or an unexpected reform) and expect them for sure.
 
@@ -135,7 +135,7 @@ end
 
 Everything that is reported along a converged transition: output
 Y_t = Z_t K_t^α N^(1-α), consumption C_t = Σ c_t λ_t, the Gini of wealth for
-everyone, for the lowest and for the highest endowment (lecture slide 36), and
+everyone, for the lowest and for the highest endowment (lecture slide 53), and
 the share of households who choose a' = a_1, the borrowing limit.
 """
 function transition_paths(ss0, ss1, Z, τ, K, Ks, bw, λ, n, history)
@@ -158,7 +158,7 @@ end
 """
     mit_shock(ss; ε = 0.01, ρ_Z = 0.9, T = 300, kwargs...)
 
-The MIT shock of slide 33. The economy is in its steady state at t = 0; at
+The MIT shock of slide 49. The economy is in its steady state at t = 0; at
 t = 1 productivity jumps unexpectedly, log Z_1 = ε, and then returns,
 log Z_t = ρ_Z log Z_{t-1}. Nobody expected the shock, and nobody expects
 another. The transition starts and ends in the same steady state.
@@ -174,7 +174,7 @@ end
 """
     tax_reform(ss0, ss1; T = 300, kwargs...)
 
-The reform of slides 37 and 38: the economy is in the steady state ss0 (τ = 0)
+The reform of slides 54 and 55: the economy is in the steady state ss0 (τ = 0)
 and at t = 1 the tax rises, unexpectedly and for ever, to ss1's (τ = 0.2).
 """
 function tax_reform(ss0::SteadyState, ss1::SteadyState; T = 300, kwargs...)

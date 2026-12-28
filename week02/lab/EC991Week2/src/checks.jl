@@ -2,7 +2,7 @@
 """
     euler_residuals(cpath, hh)
 
-The Euler inequality along a path (slide 7):  u'(c_t) - β R u'(c_{t+1}),
+The Euler inequality along a path (slide 18):  u'(c_t) - β R u'(c_{t+1}),
 for t = 1, ..., T-1. Theory predicts it is ≥ 0, with equality while the
 borrowing limit is slack. On a grid the equality holds only approximately.
 """
@@ -18,7 +18,7 @@ end
     cake_eating_consumption(a, t, T, β)
 
 Closed form for the cake-eating problem (y_t = 0, R = 1, u = log),
-slide 15:  c_t = (1 - β) / (1 - β^(T - t + 1)) · a_t.
+slide 25:  c_t = (1 - β) / (1 - β^(T - t + 1)) · a_t.
 """
 cake_eating_consumption(a, t, T, β) = (1 - β) / (1 - β^(T - t + 1)) * a
 

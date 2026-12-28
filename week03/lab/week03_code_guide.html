@@ -189,10 +189,10 @@ git pull</code></pre>
   <thead><tr><th>New</th><th>Where</th><th>Why</th></tr></thead>
   <tbody>
     <tr><td>one more state, $y$: $V$ is an $n_a \times n_y$ matrix</td><td><code>bellman.jl</code>, <code>vfi.jl</code></td><td>income is now risky</td></tr>
-    <tr><td>a transition matrix $P$; the expectation is $V P^\top$</td><td><code>bellman.jl</code></td><td>slide 23</td></tr>
-    <tr><td>two ways to discretise the AR(1): Tauchen and Rouwenhorst</td><td><code>markov.jl</code></td><td>slides 10 to 18</td></tr>
-    <tr><td>two interpolants: linear and the natural cubic spline</td><td><code>interpolation.jl</code></td><td>slides 27 to 29</td></tr>
-    <tr><td>a one-dimensional optimiser: golden section and Brent</td><td><code>optimise.jl</code></td><td>slides 26 and 32</td></tr>
+    <tr><td>a transition matrix $P$; the expectation is $V P^\top$</td><td><code>bellman.jl</code></td><td>slides 38 and 39</td></tr>
+    <tr><td>two ways to discretise the AR(1): Tauchen and Rouwenhorst</td><td><code>markov.jl</code></td><td>slides 18 to 32</td></tr>
+    <tr><td>two interpolants: linear and the natural cubic spline</td><td><code>interpolation.jl</code></td><td>slides 44 to 48</td></tr>
+    <tr><td>a one-dimensional optimiser: golden section and Brent</td><td><code>optimise.jl</code></td><td>slides 43 and 55</td></tr>
   </tbody>
 </table></div>
 <p>The household now takes an interest rate $r$ and a wage $w$ instead of a fixed income. The lab default is $r = 0.03$, and $w$ follows from the firm's first-order conditions through <code>w_from_r</code>, which week 5 reuses when $r$ is solved for. The other defaults are $\beta = 0.96$, $\gamma = 2$ and $\phi = 0$.</p>
@@ -204,15 +204,15 @@ git pull</code></pre>
 <div class="tbl"><table>
   <thead><tr><th>File</th><th>What it does</th><th>Slides</th></tr></thead>
   <tbody>
-    <tr><td><code>household.jl</code></td><td>$\beta, \gamma, \phi, r, w$, $R = 1 + r$, CRRA utility, <code>w_from_r</code></td><td>2</td></tr>
-    <tr><td><code>grids.jl</code></td><td>the asset grid, equal or growth-rate spacing</td><td>6 to 9</td></tr>
-    <tr><td><code>markov.jl</code></td><td>Tauchen, Rouwenhorst, stationary distribution, chain moments, simulation</td><td>10 to 18</td></tr>
-    <tr><td><code>bellman.jl</code></td><td>one Bellman step by grid search</td><td>21 to 25</td></tr>
-    <tr><td><code>interpolation.jl</code></td><td><code>LinearInterp</code> and <code>CubicSpline</code></td><td>27 to 29</td></tr>
-    <tr><td><code>optimise.jl</code></td><td><code>golden_section</code> and <code>brent</code></td><td>26</td></tr>
-    <tr><td><code>bellman_interp.jl</code></td><td>one Bellman step by interpolate-then-optimise</td><td>26, 32</td></tr>
-    <tr><td><code>vfi.jl</code></td><td>the initial guess and the iteration, for either step</td><td>24</td></tr>
-    <tr><td><code>checks.jl</code></td><td>chain against AR(1), monotone policy, the gap between two policies</td><td>18, 33</td></tr>
+    <tr><td><code>household.jl</code></td><td>$\beta, \gamma, \phi, r, w$, $R = 1 + r$, CRRA utility, <code>w_from_r</code></td><td>3 to 5</td></tr>
+    <tr><td><code>grids.jl</code></td><td>the asset grid, equal or growth-rate spacing</td><td>11 to 16</td></tr>
+    <tr><td><code>markov.jl</code></td><td>Tauchen, Rouwenhorst, stationary distribution, chain moments, simulation</td><td>18 to 32</td></tr>
+    <tr><td><code>bellman.jl</code></td><td>one Bellman step by grid search</td><td>36 to 41</td></tr>
+    <tr><td><code>interpolation.jl</code></td><td><code>LinearInterp</code> and <code>CubicSpline</code></td><td>44 to 48</td></tr>
+    <tr><td><code>optimise.jl</code></td><td><code>golden_section</code> and <code>brent</code></td><td>43, 55</td></tr>
+    <tr><td><code>bellman_interp.jl</code></td><td>one Bellman step by interpolate-then-optimise</td><td>43, 52, 53</td></tr>
+    <tr><td><code>vfi.jl</code></td><td>the initial guess and the iteration, for either step</td><td>40</td></tr>
+    <tr><td><code>checks.jl</code></td><td>chain against AR(1), monotone policy, the gap between two policies</td><td>32, 55</td></tr>
   </tbody>
 </table></div>
 <p>The marker comments <code># &gt;&gt;&gt; name</code> and <code># &lt;&lt;&lt; name</code> are back too: the notebook uses them to show each block next to its maths.</p>
@@ -220,7 +220,7 @@ git pull</code></pre>
 <!-- ================= 4 ================= -->
 <h2 id="markov"><span class="num">PART 4</span>markov.jl: Tauchen and Rouwenhorst</h2>
 <p>Both functions turn $\log y' = \rho \log y + \sigma \varepsilon$ into a grid <code>logy</code> $= (\log y_1, \dots, \log y_{n_y})$ and a transition matrix <code>P</code>, with <code>P[j, k]</code> the probability of moving from $y_j$ to $y_k$. Each row sums to one.</p>
-<h3>Tauchen (slides 11 to 13)</h3>
+<h3>Tauchen (slides 19 to 24)</h3>
 <p>The end points are $-\log y_1 = \log y_{n_y} = m\, \sigma/\sqrt{1-\rho^2}$ with $m = 3$, the points are a distance $d$ apart, and $P_{jk}$ is the area of the conditional density in the bin around $\log y_k$:</p>
 $$P_{jk} = \Phi\!\left(\frac{\log y_k - \rho \log y_j + d/2}{\sigma}\right) - \Phi\!\left(\frac{\log y_k - \rho \log y_j - d/2}{\sigma}\right).$$
 <pre><code>function tauchen(n_y, ρ, σ; m = 3.0)
@@ -243,7 +243,7 @@ end</code></pre>
   <li>The first and last columns use one side of the bin only: the outer bins run to $\pm\infty$.</li>
   <li><code>normal_cdf</code> is $\Phi$. Base Julia has no error function, so the package carries a standard approximation accurate to about $10^{-7}$.</li>
 </ul>
-<h3>Rouwenhorst (slides 14 to 17, backup slide 34)</h3>
+<h3>Rouwenhorst (slides 28 to 31, backup slide 57)</h3>
 <p>The end points are $\pm\sqrt{n_y - 1}\, \sigma/\sqrt{1-\rho^2}$. The matrix starts at $2 \times 2$ with $p = (1+\rho)/2$ on the diagonal and grows one state at a time:</p>
 <pre><code>function rouwenhorst(n_y, ρ, σ)
     p = (1 + ρ) / 2
@@ -274,11 +274,11 @@ n_y = 5, σ = 0.1: standard deviation and autocorrelation of log y
   0.99    0.7089   0.9900    0.9656   1.0000  1.000    0.7089   0.9900
 
 paths on common shocks written to output/discretise_ar1_paths.pdf</div>
-<p>Rouwenhorst matches both moments exactly at every $\rho$. At $\rho = 0.99$, Tauchen's middle state is absorbing, $P_{33} = 1.000$: the chain never moves (slide 15).</p>
+<p>Rouwenhorst matches both moments exactly at every $\rho$. At $\rho = 0.99$, Tauchen's middle state is absorbing, $P_{33} = 1.000$: the chain never moves (slide 27).</p>
 
 <!-- ================= 5 ================= -->
 <h2 id="grids"><span class="num">PART 5</span>grids.jl: the asset grid</h2>
-<p>The grid starts at the borrowing limit, $a_1 = -\phi$, and ends at $a_{n_a}$, an upper bound that must never bind. Growth-rate spacing (slide 8) makes each gap $1 + \nu$ times the previous one:</p>
+<p>The grid starts at the borrowing limit, $a_1 = -\phi$, and ends at $a_{n_a}$, an upper bound that must never bind. Growth-rate spacing (slides 13 and 14) makes each gap $1 + \nu$ times the previous one:</p>
 $$a_i = a_1 + \big(a_{n_a} - a_1\big)\, \frac{(1+\nu)^{i-1} - 1}{(1+\nu)^{n_a - 1} - 1}, \qquad i = 1, \dots, n_a .$$
 <pre><code>function asset_grid(n_a, a_max; ϕ = 0.0, spacing = :growth, ν = 0.02)
     a_1 = -ϕ
@@ -298,7 +298,7 @@ plots written to output/compare_grids.pdf</div>
 
 <!-- ================= 6 ================= -->
 <h2 id="max"><span class="num">PART 6</span>Two ways to do the maximisation</h2>
-<h3>Grid search: <code>bellman_step!</code> (slides 23 and 25)</h3>
+<h3>Grid search: <code>bellman_step!</code> (slides 38, 39 and 41)</h3>
 <p>Week 2's double loop, with one more loop over income today and the expectation computed once, as a matrix product:</p>
 $$V^{n+1}_{ij} = \max_k \ u\big(R a_i + w y_j - a_k\big) + \beta \sum_m V^n_{km} P_{jm}, \qquad \sum_m V^n_{km} P_{jm} = (V^n P^\top)_{kj} .$$
 <pre><code>function bellman_step!(V1, pol, V0, hh::Household, a, y, P)
@@ -322,9 +322,9 @@ end</code></pre>
 <ul>
   <li><code>EV = V0 * P'</code> computes every continuation value at once: row $k$ is the choice $a_k$, column $j$ is income today.</li>
   <li><code>(; β, R, w) = hh</code> unpacks three fields of the household.</li>
-  <li><code>pol[i, j]</code> stores the index of the best $a_k$, so the policy can only take grid values. That is the issue on slide 25.</li>
+  <li><code>pol[i, j]</code> stores the index of the best $a_k$, so the policy can only take grid values. That is the issue on slide 41.</li>
 </ul>
-<h3>Linear interpolation: <code>LinearInterp</code> (slide 28)</h3>
+<h3>Linear interpolation: <code>LinearInterp</code> (slides 45 and 46)</h3>
 <p>For $a_k \leq a' \leq a_{k+1}$: $\hat V(a') = V_k + \frac{a' - a_k}{a_{k+1} - a_k}(V_{k+1} - V_k)$.</p>
 <pre><code>struct LinearInterp{T&lt;:Real}
     x::Vector{T}
@@ -335,7 +335,7 @@ function (f::LinearInterp)(x)
     return f.v[k] + (x - f.x[k]) / (f.x[k+1] - f.x[k]) * (f.v[k+1] - f.v[k])
 end</code></pre>
 <p>A <code>struct</code> that you can call like a function: <code>f = LinearInterp(a, V[:, 1])</code> stores the points, and <code>f(2.5)</code> evaluates. <code>searchsortedlast</code> finds the gap $k$ with $a_k \leq a'$.</p>
-<h3>The natural cubic spline: <code>CubicSpline</code> (slide 29, backup slides 35 and 36)</h3>
+<h3>The natural cubic spline: <code>CubicSpline</code> (slides 47 and 48, backup slides 58 to 60)</h3>
 <p>Building the spline solves one tridiagonal linear system for the curvatures $M_k$, then turns them into the four coefficients of each piece. Calling it only finds the gap and evaluates a cubic:</p>
 <pre><code>struct CubicSpline{T&lt;:Real}
     x::Vector{T}
@@ -380,7 +380,7 @@ function (f::CubicSpline)(x)
 end</code></pre>
 <ul>
   <li>The loops in the middle solve the system by elimination down the diagonal, then back substitution. It solves a tridiagonal system in a number of steps proportional to $n_a$, cheap enough to repeat every iteration.</li>
-  <li>The last function evaluates $b_{k0} + t(b_{k1} + t(b_{k2} + t\, b_{k3}))$ with $t = a' - a_k$: the cubic on slide 29, written to need three multiplications.</li>
+  <li>The last function evaluates $b_{k0} + t(b_{k1} + t(b_{k2} + t\, b_{k3}))$ with $t = a' - a_k$: the cubic on slide 47, written to need three multiplications.</li>
 </ul>
 <h3>The optimisers: <code>golden_section</code> and <code>brent</code></h3>
 <p>Both maximise a function of one variable on an interval and return the maximiser, the maximum and the number of evaluations. Golden section shrinks the bracket by the same factor, 0.618, every step:</p>
@@ -402,7 +402,7 @@ end</code></pre>
     return f1 &gt;= f2 ? (x1, f1, evals) : (x2, f2, evals)
 end</code></pre>
 <p>Brent's method tries a parabola through the best three points first and falls back on a golden-section step when the parabola cannot be trusted; near a smooth peak it needs far fewer evaluations. The code is longer and you do not need to follow every line; the docstring in <code>src/optimise.jl</code> explains each part.</p>
-<h3>Interpolate, then optimise: <code>bellman_step_interp!</code> (slides 26 and 32)</h3>
+<h3>Interpolate, then optimise: <code>bellman_step_interp!</code> (slides 43, 52 and 53)</h3>
 $$\varphi(a') = u\big(R a_i + w y_j - a'\big) + \beta \sum_m P_{jm}\, \hat V^n(a', y_m), \qquad V^{n+1}_{ij} = \max_{a_1 \leq a' \leq a_{n_a}} \varphi(a').$$
 <pre><code>function bellman_step_interp!(V1, apol, V0, hh::Household, a, y, P;
                               interp = :linear, routine = :brent, tol = 1e-8)
@@ -462,7 +462,7 @@ sol_lin  = solve_vfi(hh, a, y, P; step = bellman_step_interp!)           <span c
 sol_cub  = solve_vfi(hh, a, y, P; step = bellman_step_interp!, interp = :cubic)
 sol_gold = solve_vfi(hh, a, y, P; step = bellman_step_interp!, routine = :golden)</code></pre>
 <p>Keywords after <code>step</code> are passed on to the step. The <code>Solution</code> holds <code>V</code>, <code>apol</code>, <code>cpol</code>, the iteration count and every distance; <code>pol</code> holds grid indices after grid search and is <code>nothing</code> otherwise.</p>
-<p><code>checks.jl</code> has three functions: <code>chain_vs_ar1</code> for slide 18, <code>policy_monotone</code> for what theory says about the policy (increasing in $a$ and in $y$), and <code>compare_policies</code>, which reads one policy off at the other's grid points by linear interpolation and reports the largest gap.</p>
+<p><code>checks.jl</code> has three functions: <code>chain_vs_ar1</code> for slide 32, <code>policy_monotone</code> for what theory says about the policy (increasing in $a$ and in $y$), and <code>compare_policies</code>, which reads one policy off at the other's grid points by linear interpolation and reports the largest gap.</p>
 
 <!-- ================= 8 ================= -->
 <h2 id="run"><span class="num">PART 8</span>Run it: scripts, tests, notebook</h2>
@@ -551,9 +551,9 @@ one-dimensional optimisers |    <span class="ok">4</span>      4  0.1s
 Test Summary:              | <span class="ok">Pass</span>  Total  Time
 interpolate, then optimise |    <span class="ok">6</span>      6  0.2s
      Testing EC991Week3 tests passed </div>
-<p>Every test checks against a known answer: Rouwenhorst's moments exactly, the matrix and grid on slides 16 and 17, Tauchen's absorbing state at $\rho = 0.99$, the worked number 11 from slide 28, the contraction, the shape of the policy, and the gap between the two maximisation methods.</p>
+<p>Every test checks against a known answer: Rouwenhorst's moments exactly, the matrix and grid on slides 30 and 31, Tauchen's absorbing state at $\rho = 0.99$, the worked number 11 from slide 45, the contraction, the shape of the policy, and the gap between the two maximisation methods.</p>
 <h3>The notebook</h3>
-<p>Open <code>ec991-work/week03/week03_lab.jl</code> in Pluto, as in week 2. It follows the slides section by section, with the source of each function next to its maths, and ends with four exercises, one of them Chebyshev interpolation from backup slide 37.</p>
+<p>Open <code>ec991-work/week03/week03_lab.jl</code> in Pluto, as in week 2. It follows the slides section by section, with the source of each function next to its maths, and ends with four exercises, one of them Chebyshev interpolation from backup slides 61 and 62.</p>
 
 <!-- ================= 9 ================= -->
 <h2 id="checklist"><span class="num">PART 9</span>Checklist and common problems</h2>
@@ -572,7 +572,7 @@ interpolate, then optimise |    <span class="ok">6</span>      6  0.2s
 <div class="tbl"><table>
   <thead><tr><th>You see</th><th>Cause and fix</th></tr></thead>
   <tbody>
-    <tr><td>A Tauchen chain that never changes state</td><td>At high $\rho$ the grid is so wide that each bin holds nearly all of the conditional density: the state is absorbing. Use Rouwenhorst for $\rho$ above about 0.9 (slide 15).</td></tr>
+    <tr><td>A Tauchen chain that never changes state</td><td>At high $\rho$ the grid is so wide that each bin holds nearly all of the conditional density: the state is absorbing. Use Rouwenhorst for $\rho$ above about 0.9 (slide 27).</td></tr>
     <tr><td><code>-Inf</code> in <code>V</code></td><td>A state with no affordable choice: $R a_i + w y_j \leq a_1$. With $\phi = 0$ and positive income it cannot happen; with a large $\phi$ and low income it can. Check the borrowing limit against the lowest income.</td></tr>
     <tr><td>The policy sits on $a_{n_a}$</td><td>The upper bound binds: households want more assets than the grid allows. Raise <code>a_max</code>, or check $\beta R$: close to 1 (for example $r = 0.04$ with $\beta = 0.96$) and saving may not stop inside any reasonable grid.</td></tr>
     <tr><td>The spline policy wiggles near the constraint</td><td>The value function bends sharply near $a_1$, and a cubic spline can overshoot there. Add points near the constraint (growth-rate spacing), or use linear interpolation, which cannot overshoot.</td></tr>

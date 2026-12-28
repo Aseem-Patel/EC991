@@ -1,4 +1,4 @@
-# Figures for the lab deck (slide 12) and the notebook, written to Week-2/Figures/.
+# Figures for the lab deck (slides 17 and 18) and the notebook, written to Week-2/Figures/.
 # Run from the package folder:  julia --project=. run/make_figures.jl
 using EC991Week2, Plots
 

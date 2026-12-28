@@ -1,10 +1,10 @@
 # EC991 Week 7: the code guide's figures, from the package's own functions, as PNGs in
 # Week-7/Tutorial/ (drawn with Plots, run/plotting.jl):
-#   week07_code_guide_aggregate.png    K' against K               (lecture slide 24)
-#   week07_code_guide_individual.png   a' against a               (slide 25)
-#   week07_code_guide_irf.png          the MIT shock              (slide 35)
-#   week07_code_guide_tax.png          the labour tax reform      (slide 38)
-#   week07_code_guide_bkm.png          adding up responses        (slide 44)
+#   week07_code_guide_aggregate.png    K' against K               (lecture slide 37)
+#   week07_code_guide_individual.png   a' against a               (slide 38)
+#   week07_code_guide_irf.png          the MIT shock              (slide 52)
+#   week07_code_guide_tax.png          the labour tax reform      (slide 55)
+#   week07_code_guide_bkm.png          adding up responses        (slide 67)
 # Run from the package folder:
 #   julia --project=. run/make_figures.jl
 using EC991Week7, Printf, LinearAlgebra, Random

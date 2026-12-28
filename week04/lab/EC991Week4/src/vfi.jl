@@ -34,12 +34,12 @@ initial_guess(hh::Household, a, y) = [utility(max(hh.r, 0) * ai + hh.w * yj, hh)
 """
     solve_vfi(hh, a, y, P; step = bellman_step!, n_H = 0, howard_from = Inf, V_start = nothing, tol = 1e-7, maxiter = 1200, kwargs...)
 
-Steps 1 to 4 of VFI (week 3 slide 24): start from `V_start`, or from
+Steps 1 to 4 of VFI (week 3 slide 40): start from `V_start`, or from
 `initial_guess` if there is none, apply `step` (Steps 2 and 3), stop when
 max |V^{n+1} - V^n| < `tol` (Step 4). `step` is `bellman_step!` (grid search),
 `bellman_step_fast!` (grid search with monotonicity and concavity) or
 `bellman_step_interp!` (interpolate, then optimise); any keywords are passed on
-to it. Between two steps, `n_H > 0` runs that many Howard updates (slide 5); the
+to it. Between two steps, `n_H > 0` runs that many Howard updates (slides 9 to 11); the
 distance is always measured across a maximisation, so `tol` means the same with
 and without them. Howard's updates run only when that distance is below
 `howard_from` and the lowest so far. With interpolation, the objective has kinks

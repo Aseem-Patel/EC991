@@ -53,7 +53,7 @@ end
 
 # ╔═╡ 06ba8b5b-be2e-41be-9ec0-02b97b2f66d9
 md"""
-## 1. The problem and its state (slides 2 to 4)
+## 1. The problem and its state (slides 4 to 8)
 
 The household chooses savings to maximise lifetime utility. Income is constant at ``y`` (the wage is normalised to one), the gross interest rate is ``R = 1 + r``, and borrowing is limited to ``\phi``:
 
@@ -100,7 +100,7 @@ md"""
 
 # ╔═╡ 42f6a448-0688-47a8-aabe-ec62316abfc2
 md"""
-## 2. The Bellman equation on a grid (slides 3, 5 and 10)
+## 2. The Bellman equation on a grid (slides 7 and 12)
 
 Split the problem into today and everything after. If ``V(a)`` is the best lifetime utility attainable with assets ``a``, then
 
@@ -122,7 +122,7 @@ a = asset_grid(hh; amax = 3.0, na = 300)
 
 # ╔═╡ fe8810c3-1dcf-44fc-a99d-7b8b804bc5d8
 md"""
-## 3. One application of the Bellman operator (slide 11)
+## 3. One application of the Bellman operator (slide 14)
 
 Write the right-hand side of the Bellman equation as an operator ``T`` that takes a candidate ``V`` and returns a new function ``TV``. On the grid, with ``a'`` restricted to grid points,
 
@@ -180,7 +180,7 @@ end
 
 # ╔═╡ 1a01fa34-0054-42f0-be93-75a20fb15867
 md"""
-## 4. Iterate to the fixed point (slides 8 to 10)
+## 4. Iterate to the fixed point (slides 11 and 12)
 
 A solution of the Bellman equation is a fixed point, ``V = TV``. Under our assumptions ``T`` is a contraction with modulus ``\beta``: for any two candidates,
 
@@ -240,7 +240,7 @@ end
 
 # ╔═╡ 1937b938-6d95-4bda-9f19-5fe9e9d48dc9
 md"""
-## 5. The solution (slide 12)
+## 5. The solution (slides 17 and 18)
 
 The converged ``V`` and the policies ``a'(a)`` and ``c(a) = y + Ra - a'(a)``. The savings policy lies below the 45-degree line everywhere: with ``\beta R < 1`` the household always runs assets down. The consumption function is a staircase, because ``a'`` can only jump between grid points. That is the inaccuracy week 3 removes.
 """
@@ -256,7 +256,7 @@ end
 
 # ╔═╡ e5061e0c-8a60-4858-bc2d-9776ef31ea0a
 md"""
-## 6. Test the output against theory (slides 7 and 12)
+## 6. Test the output against theory (slides 16 and 18)
 
 Never trust numerical output you have not tested against a prediction. The slides give two.
 
@@ -271,7 +271,7 @@ apath, cpath = simulate(sol, 2.5, 120)
 
 # ╔═╡ 57ed20f0-98c3-45da-9e58-43047dc9ad7a
 md"""
-**Prediction 2.** The Euler equation derived from the Bellman equation (slide 7) is
+**Prediction 2.** The Euler equation derived from the Bellman equation (slide 4) is
 
 ```math
 u'(c_t) \;=\; \beta R\, u'(c_{t+1}) + \mu_t \;\geq\; \beta R\, u'(c_{t+1}),
@@ -299,7 +299,7 @@ end
 
 # ╔═╡ 3feb576f-c756-4ea2-9a30-61fcb9718a05
 md"""
-## 7. Finite horizon: backward induction (slides 13 and 14)
+## 7. Finite horizon: backward induction (slides 20 to 23)
 
 Now the household lives ``T`` periods, income ``y_t`` may vary by date, and the horizon shortens as time passes. The value function carries a time subscript (the state ``a`` still does not):
 
@@ -342,7 +342,7 @@ end
 
 # ╔═╡ 8940a1bc-1125-4eac-bf2f-69a39088c410
 md"""
-## 8. Validate against a known answer: cake eating (slide 15)
+## 8. Validate against a known answer: cake eating (slides 25 and 26)
 
 Set ``y_t = 0``, ``R = 1`` and ``u = \log``. The household eats a cake of size ``a_1`` over ``T`` periods. Two lines of algebra give the exact answer:
 

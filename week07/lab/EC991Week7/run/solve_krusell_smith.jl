@@ -1,10 +1,10 @@
-# EC991 Week 7, Part A: the Krusell-Smith economy of lecture slides 18 to 22, step by
-# step. Prints the forecasting rule at every iteration of the algorithm (slide 15),
-# then the lecture's tables: the law of motion and its accuracy (slide 23), the
-# wealth distribution (slide 29) and the aggregate time series (slide 30). Writes
+# EC991 Week 7, Part A: the Krusell-Smith economy of lecture slides 28 to 33, step by
+# step. Prints the forecasting rule at every iteration of the algorithm (slides 23 and 24),
+# then the lecture's tables: the law of motion and its accuracy (slides 35 and 36), the
+# wealth distribution (slide 43) and the aggregate time series (slide 44). Writes
 # three graphs to this folder:
-#   ks_aggregate_rule.png     K' against K, by aggregate state       (slide 24)
-#   ks_individual_rules.png   a' against a, by employment and state  (slide 25)
+#   ks_aggregate_rule.png     K' against K, by aggregate state       (slide 37)
+#   ks_individual_rules.png   a' against a, by employment and state  (slide 38)
 #   ks_simulation.png         400 quarters of K and Y
 # Run from the package folder:
 #   julia --project=. run/solve_krusell_smith.jl
@@ -26,7 +26,7 @@ show_step(n, θ, d) = @printf("  %4d   %8.5f  %8.5f   %8.5f  %8.5f   %.2e\n", n,
 time = @elapsed eq = solve_krusell_smith(eco; callback = show_step)
 @printf("converged in %d iterations, %.0f s\n", length(eq.history), time)
 
-println("\nLaw of motion (slide 23)")
+println("\nLaw of motion (slides 35 and 36)")
 for (z, name) in ((2, "Z = Z_h"), (1, "Z = Z_l"))
     @printf("  %s:  log K' = %.4f + %.4f log K    R² = %.7f   σ = %.5f%%\n",
             name, eq.θ[1, z], eq.θ[2, z], eq.R2[z], 100 * eq.σ[z])
@@ -39,13 +39,13 @@ K_sim = eq.K[eco.T_burn+1:end]
 @printf("  simulated K in [%.3f, %.3f], inside the K grid [%.3f, %.3f]\n", extrema(K_sim)..., extrema(s.Kgrid)...)
 
 w = wealth_stats(eq)
-println("\nWealth distribution (slide 29), at the end of the simulation")
+println("\nWealth distribution (slide 43), at the end of the simulation")
 println("  top 1%   top 5%  top 10%  top 20%  top 30%   at a = 0    Gini")
 @printf("  %5.1f    %5.1f    %5.1f    %5.1f    %5.1f     %6.3f    %.3f\n",
         w.top1, w.top5, w.top10, w.top20, w.top30, w.at_limit, w.gini)
 
 b = business_cycle_stats(eq)
-println("\nAggregate time series (slide 30)")
+println("\nAggregate time series (slide 44)")
 println("  Mean(K)   corr(C, Y)   s.d.(I)   corr(Y, Y_-4)")
 @printf("  %7.3f   %8.3f    %7.4f   %9.3f\n", b.mean_K, b.corr_CY, b.sd_I, b.corr_YY4)
 

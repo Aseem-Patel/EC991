@@ -2,7 +2,7 @@
 """
     aggregates(eq)
 
-The equilibrium's aggregates (tutorial slide 5), with m = n_k the employment a
+The equilibrium's aggregates (tutorial slides 11 to 13), with m = n_k the employment a
 firm inherits and n = n^d(z_i, n_k) the employment it chooses:
 
     Y   = Σ μ(z, m) (z n^η - c_f)                     output, net of fixed costs
@@ -52,7 +52,7 @@ end
 """
     misallocation(eq)
 
-How far the allocation of labour is from the efficient one (tutorial slide 16).
+How far the allocation of labour is from the efficient one (tutorial slides 35 to 37).
 
 Without firing costs every firm hires until p z f'(n) = 1: the marginal product
 of labour equals the real wage 1/p everywhere. With them, firms inside the

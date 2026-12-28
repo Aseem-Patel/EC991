@@ -7,7 +7,7 @@
 """
     efficient_allocation(z, N; η, m = ones)
 
-The planner's split of N workers across firms (lecture slide 9): marginal
+The planner's split of N workers across firms (lecture slide 17): marginal
 products are equal, η z_i n_i^(η-1) = μ, so n_i ∝ z_i^(1/(1-η)). Returns the
 employment of each firm, its output and total output Y.
 """
@@ -26,7 +26,7 @@ end
 """
     aggregate_tfp(z; η, m = ones)
 
-Aggregate TFP in Y = Z N^η (slide 11): Z = (Σ_i m_i z_i^(1/(1-η)))^(1-η). Firms
+Aggregate TFP in Y = Z N^η (slides 20 and 21): Z = (Σ_i m_i z_i^(1/(1-η)))^(1-η). Firms
 with high z count for more than their share, because they hire more: Z is a
 power mean of productivity, scaled by the number of firms.
 """
@@ -37,7 +37,7 @@ aggregate_tfp(z; η, m = ones(length(z))) = sum(m .* z .^ (1 / (1 - η)))^(1 - �
 """
     allocation_with_wedges(z, τ, N; η, m = ones)
 
-Firms facing wedges τ_i (slide 14) hire until η (1 + τ_i) z_i n_i^(η-1) = w.
+Firms facing wedges τ_i (slides 25 and 26) hire until η (1 + τ_i) z_i n_i^(η-1) = w.
 The wage clears the labour market, so n_i ∝ ((1 + τ_i) z_i)^(1/(1-η)). Returns
 employment, output and total output.
 """
@@ -54,7 +54,7 @@ end
 """
     misallocation(z, τ; η, m = ones)
 
-The misallocation term Ω in Y = Z Ω N^η (slide 15), Ω ∈ (0, 1]. With
+The misallocation term Ω in Y = Z Ω N^η (slides 27 and 28), Ω ∈ (0, 1]. With
 x_i = z_i^(1/(1-η)) and t_i = 1 + τ_i:
 
     Ω = Σ m x t^(η/(1-η)) / [ (Σ m x t^(1/(1-η)))^η (Σ m x)^(1-η) ]
@@ -75,7 +75,7 @@ end
 """
     planner_entry(N, c_e; η, Z = 1.0)
 
-Slides 20 to 22: each firm costs c_e workers to create, so the planner chooses
+Slides 35 to 39: each firm costs c_e workers to create, so the planner chooses
 the number of firms M and production workers N_p to maximise Z M^(1-η) N_p^η
 subject to c_e M + N_p = N. Solution: N_p = η N and M = (1-η) N / c_e, and output
 Y = Z η^η (1-η)^(1-η) c_e^(-(1-η)) N.

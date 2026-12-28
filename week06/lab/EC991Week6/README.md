@@ -10,7 +10,7 @@ From this folder:
 julia --project=. -e "using Pkg; Pkg.instantiate()"   # once
 julia --project=. run/solve_equilibrium.jl            # the equilibrium at τ = 0.1, step by step
 julia --project=. run/solve_equilibrium.jl 0          # the same at any other τ
-julia --project=. run/inaction_region.jl              # slides 13 and 14: inaction_region.png, inaction_region_high_tax.png
+julia --project=. run/inaction_region.jl              # slides 31 to 33: inaction_region.png, inaction_region_high_tax.png
 julia --project=. run/inaction_region.jl 0.5          # the second graph at another τ
 julia --project=. run/firing_taxes.jl                 # τ = 0, 0.1, 1 side by side; τ from 0 to 1, firing_taxes.png (14 equilibria)
 julia --project=. run/make_figures.jl                 # the slides' figures into ../../Figures/

@@ -18,7 +18,7 @@ end
 """
     solve_backward(hh, a, y; terminal = zeros(length(a)))
 
-Finite horizon by backward induction (slides 13 and 14). `y[t]` is income
+Finite horizon by backward induction (slides 20 to 23). `y[t]` is income
 at date t = 1, ..., T. Column T+1 of V holds the terminal condition,
 V_{T+1}(a) = 0 unless a bequest motive is supplied through `terminal`.
 

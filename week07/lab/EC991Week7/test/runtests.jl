@@ -19,13 +19,13 @@ end
 eco = KSEconomy()
 s = ks_setup(eco)
 
-@testset "the 4 × 4 transition matrix (slides 18 to 22)" begin
+@testset "the 4 × 4 transition matrix (slides 28 to 33)" begin
     Π = joint_transition(eco)
     Py = employment_transitions(eco)
     # every row is a probability distribution
     @test all(Π .>= 0)
     @test all(sum(Π; dims = 2) .≈ 1)
-    # the unemployed rows of slides 20 and 21
+    # the unemployed rows of slides 31 and 32
     @test Py[1, 1, 2, 2] ≈ 1 / 3     # boom to boom: spell of 1.5 quarters
     @test Py[1, 1, 1, 1] ≈ 0.6       # recession to recession: 2.5 quarters
     @test Py[1, 1, 2, 1] ≈ 0.75      # boom to recession
@@ -33,11 +33,11 @@ s = ks_setup(eco)
     # an employed row worked by hand: boom to boom, (0.04 - 0.04 / 3) / 0.96
     @test Py[2, 1, 2, 2] ≈ (0.04 - 0.04 / 3) / 0.96
     for z in 1:2, z′ in 1:2
-        # adding up (slide 6): summing over y' gives P(Z' | Z), whatever y
+        # adding up (slides 9 and 10): summing over y' gives P(Z' | Z), whatever y
         for j in 1:2
             @test sum(Π[(z-1)*2+j, (z′-1)*2+1:(z′-1)*2+2]) ≈ s.PZ[z, z′]
         end
-        # consistency (slide 22): unemployment moves from u(Z) to u(Z')
+        # consistency (slide 33): unemployment moves from u(Z) to u(Z')
         πy = [eco.u[z], 1 - eco.u[z]]
         @test (πy' * Py[:, :, z, z′])' ≈ [eco.u[z′], 1 - eco.u[z′]]
     end
@@ -77,7 +77,7 @@ eq = solve_krusell_smith(KSEconomy(T_sim = 4_000, T_burn = 500))
 @testset "Krusell-Smith: the approximate equilibrium" begin
     # the rule reproduces itself: one more pass gives the same coefficients
     @test eq.history[end] < 1e-6
-    # quasi-aggregation (slide 23): R² near one, tiny residuals, slopes just below one
+    # quasi-aggregation (slides 35 and 36): R² near one, tiny residuals, slopes just below one
     @test all(eq.R2 .> 0.99999)
     @test all(eq.σ .< 1e-4)
     @test all(0.9 .< eq.θ[2, :] .< 1)

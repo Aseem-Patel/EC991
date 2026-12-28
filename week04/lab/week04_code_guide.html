@@ -186,7 +186,7 @@ git pull</code></pre>
 
 <!-- ================= 2 ================= -->
 <h2 id="idea"><span class="num">PART 2</span>One loop, five household methods</h2>
-<p>The lecture's algorithm has six steps, and only Step 3 depends on how you solve the household problem. Every method hands the same object to Step 4: the saving policy (slide 29). So you choose the method with one word:</p>
+<p>The lecture's algorithm has six steps, and only Step 3 depends on how you solve the household problem. Every method hands the same object to Step 4: the saving policy (slides 57 and 58). So you choose the method with one word:</p>
 <pre><code>eq = solve_equilibrium(Economy(); method = :vfi_grid)     <span class="c"># no interpolation</span>
 eq = solve_equilibrium(Economy(); method = :vfi_interp)   <span class="c"># interpolate V, then optimise</span>
 eq = solve_equilibrium(Economy(); method = :egm)          <span class="c"># invert the Euler equation</span></code></pre>
@@ -208,19 +208,19 @@ eq = solve_equilibrium(Economy(); method = :egm)          <span class="c"># inve
 <div class="tbl"><table>
   <thead><tr><th>File</th><th>What it holds</th><th>Slides</th></tr></thead>
   <tbody>
-    <tr><td><code>vfi_speedups.jl</code></td><td><code>bellman_step_fast!</code>, <code>howard_update!</code></td><td>5, 6</td></tr>
-    <tr><td><code>egm.jl</code></td><td><code>egm_step!</code>, <code>solve_egm</code></td><td>8 to 14</td></tr>
-    <tr><td><code>euler_errors.jl</code></td><td><code>euler_error</code>, <code>euler_errors</code></td><td>18, 19</td></tr>
-    <tr><td><code>distribution.jl</code></td><td><code>young_weights</code>, <code>policy_on_grid</code>, <code>build_Q</code>, <code>stationary_distribution</code>, <code>absorbing_states</code></td><td>20 to 25</td></tr>
-    <tr><td><code>simulate.jl</code></td><td><code>simulate_panel</code>: Monte Carlo</td><td>20</td></tr>
-    <tr><td><code>equilibrium.jl</code></td><td><code>Economy</code>, <code>setup</code>, <code>capital_demand</code>, <code>solve_household</code>, <code>excess_demand</code>, <code>solve_equilibrium</code></td><td>27 to 30</td></tr>
-    <tr><td><code>statistics.jl</code></td><td><code>model_stats</code>, <code>mpc</code>, <code>conditional_density</code>, <code>joint_table</code></td><td>26, 32, 33</td></tr>
+    <tr><td><code>vfi_speedups.jl</code></td><td><code>bellman_step_fast!</code>, <code>howard_update!</code></td><td>9 to 15</td></tr>
+    <tr><td><code>egm.jl</code></td><td><code>egm_step!</code>, <code>solve_egm</code></td><td>17 to 28</td></tr>
+    <tr><td><code>euler_errors.jl</code></td><td><code>euler_error</code>, <code>euler_errors</code></td><td>34 to 38</td></tr>
+    <tr><td><code>distribution.jl</code></td><td><code>young_weights</code>, <code>policy_on_grid</code>, <code>build_Q</code>, <code>stationary_distribution</code>, <code>absorbing_states</code></td><td>40 to 50</td></tr>
+    <tr><td><code>simulate.jl</code></td><td><code>simulate_panel</code>: Monte Carlo</td><td>40</td></tr>
+    <tr><td><code>equilibrium.jl</code></td><td><code>Economy</code>, <code>setup</code>, <code>capital_demand</code>, <code>solve_household</code>, <code>excess_demand</code>, <code>solve_equilibrium</code></td><td>53 to 60</td></tr>
+    <tr><td><code>statistics.jl</code></td><td><code>model_stats</code>, <code>mpc</code>, <code>conditional_density</code>, <code>joint_table</code></td><td>51, 52, 63, 64</td></tr>
   </tbody>
 </table></div>
 
 <!-- ================= 4 ================= -->
 <h2 id="speed"><span class="num">PART 4</span>Without interpolation: speeding up the search</h2>
-<h3><code>bellman_step_fast!</code> (slide 6)</h3>
+<h3><code>bellman_step_fast!</code> (slides 12 to 15)</h3>
 <p>Week 3's <code>bellman_step!</code>, with two shortcuts. If $k^*$ is the best choice at $a_{i-1}$, the search starts there:</p>
 $$V^{n+1}_{ij} = \max_{k \geq k^*} \ u\big(R a_i + w y_j - a_k\big) + \beta \sum_m V^n_{km} P_{jm} .$$
 <pre><code>function bellman_step_fast!(V1, pol, V0, hh::Household, a, y, P)
@@ -259,7 +259,7 @@ end</code></pre>
     <tr><td><code>v &lt; best &amp;&amp; break</code></td><td>concave objective: the first fall is past the peak</td></tr>
   </tbody>
 </table></div>
-<h3><code>howard_update!</code> (slide 5)</h3>
+<h3><code>howard_update!</code> (slides 9 to 11)</h3>
 <p>Hold the policy fixed and update the value $n_H$ times with no maximisation:</p>
 <p>$$W^{k+1}_{ij} = u\big(R a_i + w y_j - g_{ij}\big) + \beta \sum_m P_{jm} W^k\big(g_{ij}, y_m\big).$$</p>
 <pre><code>function howard_update!(W, pol::Matrix{Int}, hh::Household, a, y, P; n_H, interp = :linear)
@@ -326,7 +326,7 @@ end</code></pre>
 
 <!-- ================= 6 ================= -->
 <h2 id="egm"><span class="num">PART 6</span>egm.jl: the endogenous grid method</h2>
-<p>Read each grid point as tomorrow's assets $a'_i$ (slides 12 to 14). Then nothing on the right-hand side of the Euler equation is unknown:</p>
+<p>Read each grid point as tomorrow's assets $a'_i$ (slides 25 to 28). Then nothing on the right-hand side of the Euler equation is unknown:</p>
 $$\text{RHS}(a'_i, y_j) = \beta R \sum_m P_{jm}\, u'\big(g^n_c(a'_i, y_m)\big), \qquad \tilde c = u'^{-1}\big(\text{RHS}(a'_i, y_j)\big), \qquad \hat a_i = \frac{\tilde c + a'_i - w y_j}{R} .$$
 <p>This is <code>egm_step!</code>:</p>
 <pre><code>function egm_step!(c1, apol, c0, hh::Household, a, y, P)
@@ -347,7 +347,7 @@ $$\text{RHS}(a'_i, y_j) = \beta R \sum_m P_{jm}\, u'\big(g^n_c(a'_i, y_m)\big), 
         ĝ = LinearInterp(â, a)                   <span class="c"># a' as a function of today's assets</span>
         <span class="c"># back on the grid: a[i] now means today's assets</span>
         for i in eachindex(a)
-            apol[i, j] = max(ĝ(a[i]), a[1])      <span class="c"># the borrowing constraint (slide 14)</span>
+            apol[i, j] = max(ĝ(a[i]), a[1])      <span class="c"># the borrowing constraint (slide 28)</span>
             <span class="c"># consumption from the budget constraint</span>
             c1[i, j] = R * a[i] + w * y[j] - apol[i, j]
         end
@@ -362,11 +362,11 @@ end</code></pre>
     <tr><td><code>inverse_marginal_utility(β * R * EMU[i, j], γ)</code></td><td>$\tilde c = u'^{-1}(\text{RHS}(a'_i, y_j))$</td></tr>
     <tr><td><code>endogenous_assets(c̃, a[i], w * y[j], R)</code></td><td>$\hat a_i = (\tilde c + a'_i - w y_j) / R$</td></tr>
     <tr><td><code>ĝ = LinearInterp(â, a)</code></td><td>the policy through the pairs $(\hat a_i, a'_i)$</td></tr>
-    <tr><td><code>max(ĝ(a[i]), a[1])</code></td><td>the borrowing constraint (slide 14)</td></tr>
+    <tr><td><code>max(ĝ(a[i]), a[1])</code></td><td>the borrowing constraint (slide 28)</td></tr>
     <tr><td><code>R * a[i] + w * y[j] - apol[i, j]</code></td><td>consumption from the budget constraint</td></tr>
   </tbody>
 </table></div>
-<p>The worked number on slide 10 is a test: <code>endogenous_assets(1.5, 2.0, 1.0, 1.02)</code> returns $2.451$.</p>
+<p>The worked number on slide 22 is a test: <code>endogenous_assets(1.5, 2.0, 1.0, 1.02)</code> returns $2.451$.</p>
 <p>EGM takes about as many iterations as plain VFI (319 against 295 on the lab grid). The gain is the cost per iteration: no search, one matrix product and one interpolation per income state. It has no value function, so <code>sol.V</code> is <code>nothing</code>.</p>
 <p>At very high assets the saving policy can come out just above the top of the grid (250.15 at the highest income on the dense grid). This does no harm inside EGM, where the grid only ever holds tomorrow's assets, and <code>policy_on_grid</code> caps it before the distribution uses it.</p>
 
@@ -380,7 +380,7 @@ $$c^{EE} = u'^{-1}\Big(\beta R \sum_m P_{jm}\, u'\big(c'_m\big)\Big), \qquad \va
     <span class="c"># ε = 0 means the Euler equation holds exactly</span>
     return (c_EE = c_EE, ε = 1 - c_EE / c)
 end</code></pre>
-<p><code>euler_error</code> is slide 18's formula at one state, and reproduces slide 19's numbers: $c^{EE} = 2.0425$, $\varepsilon = -0.0213$. <code>euler_errors</code> repeats it at 2000 equally spaced asset levels up to 50 at every income, reading the policies by linear interpolation, and leaves out states where the constraint binds:</p>
+<p><code>euler_error</code> is slide 34's formula at one state, and reproduces slides 36 to 38's numbers: $c^{EE} = 2.0425$, $\varepsilon = -0.0213$. <code>euler_errors</code> repeats it at 2000 equally spaced asset levels up to 50 at every income, reading the policies by linear interpolation, and leaves out states where the constraint binds:</p>
 <pre><code><span class="c"># every income, at equally spaced test assets x off the solution grid</span>
 for j in eachindex(y), x in range(a[1], a_hi; length = n_test)
     <span class="c"># the policy's consumption at x, by interpolation</span>
@@ -396,7 +396,7 @@ end</code></pre>
 
 <!-- ================= 8 ================= -->
 <h2 id="dist"><span class="num">PART 8</span>distribution.jl and simulate.jl: the joint distribution</h2>
-<p><code>young_weights</code> is the lottery of slide 23. With $a_k \leq a' \leq a_{k+1}$, it returns $k$ and the probability of going to the point below:</p>
+<p><code>young_weights</code> is the lottery of slides 44 and 45. With $a_k \leq a' \leq a_{k+1}$, it returns $k$ and the probability of going to the point below:</p>
 $$p = \frac{a_{k+1} - a'}{a_{k+1} - a_k}, \qquad p\, a_k + (1-p)\, a_{k+1} = a' .$$
 <pre><code>function young_weights(a′, a)
     <span class="c"># below the grid: all the mass goes to the first point</span>
@@ -408,7 +408,7 @@ $$p = \frac{a_{k+1} - a'}{a_{k+1} - a_k}, \qquad p\, a_k + (1-p)\, a_{k+1} = a' 
     <span class="c"># the point below, and the probability of going to it</span>
     return k, (a[k+1] - a′) / (a[k+1] - a[k])
 end</code></pre>
-<p><code>build_Q</code> writes $Q$ out for small grids, and reproduces slide 25: 0.14 and 0.06. <code>stationary_distribution</code> applies $Q'$ in two parts without storing it: move the mass in assets within each income, then apply the income chain with one matrix product:</p>
+<p><code>build_Q</code> writes $Q$ out for small grids, and reproduces slides 48 to 50: 0.14 and 0.06. <code>stationary_distribution</code> applies $Q'$ in two parts without storing it: move the mass in assets within each income, then apply the income chain with one matrix product:</p>
 $$\mu_{kj} = \sum_i \lambda^{\ell}_{ij}\, \Pr\big(g_{ij} \to a_k\big), \qquad \lambda^{\ell+1}_{km} = \sum_j \mu_{kj} P_{jm} .$$
 <p>$\Pr(g_{ij} \to a_k)$ is the lottery's probability of sending the choice $g_{ij}$ to the node $a_k$. This is the loop:</p>
 <pre><code><span class="c"># each pass moves the distribution forward one period</span>
@@ -443,7 +443,7 @@ end</code></pre>
 <div class="tbl"><table>
   <thead><tr><th>Lecture</th><th>Function</th></tr></thead>
   <tbody>
-    <tr><td>Set-up (slide 28)</td><td><code>Economy</code>, <code>setup</code></td></tr>
+    <tr><td>Set-up (slides 55 and 56)</td><td><code>Economy</code>, <code>setup</code></td></tr>
     <tr><td>Step 1: guess $r$</td><td><code>solve_equilibrium</code></td></tr>
     <tr><td>Step 2: firm</td><td><code>capital_demand</code>, <code>w_from_r</code></td></tr>
     <tr><td>Step 3: household</td><td><code>solve_household</code></td></tr>
@@ -486,7 +486,7 @@ while hi - lo &gt; tol_r &amp;&amp; abs(best.Φ) &gt; tol_Φ
     <span class="c"># Φ &gt; 0: too many assets, so r must fall. Otherwise it must rise</span>
     e.Φ &gt; 0 ? (hi = e.r) : (lo = e.r)
 end</code></pre>
-<p><code>model_stats(eq)</code> gives slide 32's table. <code>at_limit</code> is the mass at the first grid point, which depends on the grid because the lottery sends mass there from just above; <code>constrained</code> is the mass of households who actually choose $a' = a_1$. <code>mpc</code> is $\Delta c / (R \Delta a)$, since extra assets of $\Delta a$ are $R \Delta a$ of extra resources.</p>
+<p><code>model_stats(eq)</code> gives slide 63's table. <code>at_limit</code> is the mass at the first grid point, which depends on the grid because the lottery sends mass there from just above; <code>constrained</code> is the mass of households who actually choose $a' = a_1$. <code>mpc</code> is $\Delta c / (R \Delta a)$, since extra assets of $\Delta a$ are $R \Delta a$ of extra resources.</p>
 
 <!-- ================= 10 ================= -->
 <h2 id="run"><span class="num">PART 10</span>Run it: scripts, the REPL, tests, notebook</h2>

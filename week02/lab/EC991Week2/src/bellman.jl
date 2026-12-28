@@ -4,7 +4,7 @@
 
 One application of the Bellman operator T on the grid `a`:
 
-    V1[i] = max_k  u(y + R a[i] - a[k]) + β V0[k]        (slide 11)
+    V1[i] = max_k  u(y + R a[i] - a[k]) + β V0[k]        (slide 14)
 
 For every state a[i], try every candidate a[k], skip the ones that leave
 no consumption, and keep the best. `pol[i]` records the index k of the

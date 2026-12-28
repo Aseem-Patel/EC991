@@ -3,7 +3,7 @@
     chain_vs_ar1(logy, P, ρ, σ)
 
 The chain's standard deviation and autocorrelation next to the AR(1)'s,
-σ/√(1-ρ²) and ρ (week 3 slides 14 and 15).
+σ/√(1-ρ²) and ρ (week 3 slide 28).
 """
 function chain_vs_ar1(logy, P, ρ, σ)
     m = chain_moments(logy, P)

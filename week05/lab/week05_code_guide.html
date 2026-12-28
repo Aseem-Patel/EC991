@@ -185,11 +185,11 @@ git pull</code></pre>
 
 <!-- ================= 2 ================= -->
 <h2 id="idea"><span class="num">PART 2</span>Two blocks: the price, then the firms</h2>
-<p>In Aiyagari, every guess of $r$ needed the household problem, the distribution and the market in turn. Here the law of motion of the measure of firms is linear in the mass of entrants $M$, so the price can be found without knowing $M$ (slide 32):</p>
+<p>In Aiyagari, every guess of $r$ needed the household problem, the distribution and the market in turn. Here the law of motion of the measure of firms is linear in the mass of entrants $M$, so the price can be found without knowing $M$ (slides 54 and 55):</p>
 <div class="tbl"><table>
 <thead><tr><th>Block</th><th>Lecture</th><th>Function</th></tr></thead>
 <tbody>
-<tr><td>Set-up</td><td>grid, $F$, $g$ (slide 34)</td><td><code>Industry</code>, <code>setup</code></td></tr>
+<tr><td>Set-up</td><td>grid, $F$, $g$ (slide 57)</td><td><code>Industry</code>, <code>setup</code></td></tr>
 <tr><td rowspan="4">1. The price</td><td>Step 1: profits at $p$</td><td><code>static_decisions</code></td></tr>
 <tr><td>Step 2: the incumbent's Bellman equation</td><td><code>solve_firm</code></td></tr>
 <tr><td>Step 3: the value of entry</td><td><code>entry_value</code></td></tr>
@@ -210,21 +210,21 @@ eq = solve_equilibrium(Industry(); exit = :lottery)         <span class="c"># Pa
 <div class="tbl"><table>
 <thead><tr><th>File</th><th>What it holds</th><th>Slides</th></tr></thead>
 <tbody>
-<tr><td><code>markov.jl</code></td><td>week 3's Tauchen, now around a mean; <code>stationary</code>; <code>discretise_normal</code></td><td>34</td></tr>
-<tr><td><code>static.jl</code></td><td><code>efficient_allocation</code>, <code>aggregate_tfp</code>, <code>allocation_with_wedges</code>, <code>misallocation</code>, <code>planner_entry</code></td><td>7 to 22</td></tr>
-<tr><td><code>industry.jl</code></td><td><code>Industry</code>, <code>setup</code>, <code>static_decisions</code></td><td>26, 34, 41</td></tr>
-<tr><td><code>bellman.jl</code></td><td><code>bellman_step!</code>, <code>solve_firm</code>, <code>evaluate_policy</code>, <code>solve_policy_iteration</code>, <code>exit_threshold</code>, <code>exit_lottery</code></td><td>27, 28, 35; tutorial 5, 6, 13 to 15</td></tr>
-<tr><td><code>entry.jl</code></td><td><code>entry_value</code>, <code>solve_price</code></td><td>29, 36</td></tr>
-<tr><td><code>distribution.jl</code></td><td><code>exit_transition</code>, <code>stationary_measure</code>, <code>cohorts</code></td><td>30, 37</td></tr>
-<tr><td><code>equilibrium.jl</code></td><td><code>mass_of_entrants</code>, <code>Equilibrium</code>, <code>solve_equilibrium</code></td><td>32, 38, 39</td></tr>
-<tr><td><code>statistics.jl</code></td><td><code>industry_stats</code>, <code>size_distribution</code>, <code>age_profile</code></td><td>45; tutorial 11, 12</td></tr>
+<tr><td><code>markov.jl</code></td><td>week 3's Tauchen, now around a mean; <code>stationary</code>; <code>discretise_normal</code></td><td>57</td></tr>
+<tr><td><code>static.jl</code></td><td><code>efficient_allocation</code>, <code>aggregate_tfp</code>, <code>allocation_with_wedges</code>, <code>misallocation</code>, <code>planner_entry</code></td><td>14 to 39</td></tr>
+<tr><td><code>industry.jl</code></td><td><code>Industry</code>, <code>setup</code>, <code>static_decisions</code></td><td>44, 45, 57, 71, 72</td></tr>
+<tr><td><code>bellman.jl</code></td><td><code>bellman_step!</code>, <code>solve_firm</code>, <code>evaluate_policy</code>, <code>solve_policy_iteration</code>, <code>exit_threshold</code>, <code>exit_lottery</code></td><td>46 to 48, 58, 59; tutorial 12 to 14, 23 to 28</td></tr>
+<tr><td><code>entry.jl</code></td><td><code>entry_value</code>, <code>solve_price</code></td><td>49, 50, 60, 61</td></tr>
+<tr><td><code>distribution.jl</code></td><td><code>exit_transition</code>, <code>stationary_measure</code>, <code>cohorts</code></td><td>51, 52, 62 to 64</td></tr>
+<tr><td><code>equilibrium.jl</code></td><td><code>mass_of_entrants</code>, <code>Equilibrium</code>, <code>solve_equilibrium</code></td><td>54, 55, 65 to 69</td></tr>
+<tr><td><code>statistics.jl</code></td><td><code>industry_stats</code>, <code>size_distribution</code>, <code>age_profile</code></td><td>79, 80; tutorial 20 to 22</td></tr>
 <tr><td><code>simulate.jl</code></td><td><code>simulate_panel</code></td><td>Part 12</td></tr>
 </tbody>
 </table></div>
 
 <!-- ================= 4 ================= -->
 <h2 id="static"><span class="num">PART 4</span>static.jl: the static economy</h2>
-<p>A fixed set of firms, $y_i = z_i n_i^{\eta}$. Every function takes the productivities <code>z</code> and, optionally, weights <code>m</code>: the mass of firms at each $z$. With equal marginal products, $n_i \propto z_i^{1/(1-\eta)}$ (slide 9):</p>
+<p>A fixed set of firms, $y_i = z_i n_i^{\eta}$. Every function takes the productivities <code>z</code> and, optionally, weights <code>m</code>: the mass of firms at each $z$. With equal marginal products, $n_i \propto z_i^{1/(1-\eta)}$ (slide 17):</p>
 <pre><code>function efficient_allocation(z, N; η, m = ones(length(z)))
     <span class="c"># each firm's weight: employment is proportional to z^(1/(1-η))</span>
     s = z .^ (1 / (1 - η))
@@ -234,8 +234,8 @@ eq = solve_equilibrium(Industry(); exit = :lottery)         <span class="c"># Pa
     y = z .* n .^ η
     return (; n, y, Y = sum(m .* y))
 end</code></pre>
-<p>The two-firm example on slide 12 is a test: <code>efficient_allocation([1.0, 2.0], 9.0; η = 2/3)</code> gives $n = (1, 8)$ and $Y = 9$, and <code>aggregate_tfp</code> gives $Z = 9^{1/3}$, so $Z N^{\eta} = 9$.</p>
-<p>With wedges, a firm hires as if its productivity were $(1+\tau_i) z_i$, but produces with $z_i$ (slides 14 and 15). The misallocation term, with $x_i = z_i^{1/(1-\eta)}$:</p>
+<p>The two-firm example on slide 22 is a test: <code>efficient_allocation([1.0, 2.0], 9.0; η = 2/3)</code> gives $n = (1, 8)$ and $Y = 9$, and <code>aggregate_tfp</code> gives $Z = 9^{1/3}$, so $Z N^{\eta} = 9$.</p>
+<p>With wedges, a firm hires as if its productivity were $(1+\tau_i) z_i$, but produces with $z_i$ (slides 25 to 28). The misallocation term, with $x_i = z_i^{1/(1-\eta)}$:</p>
 $$\Omega = \frac{\sum_i m_i x_i (1+\tau_i)^{\eta/(1-\eta)}}{\big(\sum_i m_i x_i (1+\tau_i)^{1/(1-\eta)}\big)^{\eta}\big(\sum_i m_i x_i\big)^{1-\eta}} .$$
 <pre><code>function misallocation(z, τ; η, m = ones(length(z)))
     <span class="c"># x_i = z_i^(1/(1-η)): how much firm i would hire without wedges</span>
@@ -249,7 +249,7 @@ end</code></pre>
 
 <!-- ================= 5 ================= -->
 <h2 id="bellman"><span class="num">PART 5</span>bellman.jl: stay or exit</h2>
-<p>At price $p$, <code>static_decisions</code> gives $n(z_i)$, $y(z_i)$ and $\pi(z_i)$ in closed form (slide 26). The incumbent's Bellman equation then has only a discrete choice (slide 35):</p>
+<p>At price $p$, <code>static_decisions</code> gives $n(z_i)$, $y(z_i)$ and $\pi(z_i)$ in closed form (slides 44 and 45). The incumbent's Bellman equation then has only a discrete choice (slides 58 and 59):</p>
 $$V^{n+1}(z_i) = \pi(z_i) + \beta \max\Big\{\sum_j F_{ij} V^n(z_j),\ 0\Big\} .$$
 <pre><code>function bellman_step!(V1, V0, π, F, β)
     <span class="c"># the continuation value at every z_i: one matrix product, written into V1</span>
@@ -266,7 +266,7 @@ end</code></pre>
 <tr><td><code>π + β * …</code></td><td>profit today, plus the discounted best option</td></tr>
 </tbody>
 </table></div>
-<h3><code>solve_firm</code>: three methods (tutorial slides 5 and 6)</h3>
+<h3><code>solve_firm</code>: three methods (tutorial slides 12 to 14)</h3>
 <pre><code>sol = solve_firm(π, F, β; method = :vfi)                <span class="c"># iterate bellman_step!</span>
 sol = solve_firm(π, F, β; method = :howard)             <span class="c"># n_H evaluations between steps</span>
 sol = solve_firm(π, F, β; method = :policy_iteration)   <span class="c"># evaluate each exit rule exactly</span></code></pre>
@@ -303,7 +303,7 @@ for n in 1:maxiter
     χ_new == χ &amp;&amp; return FirmSolution(V, EV, χ, n, distances)
     χ = χ_new
 end</code></pre>
-<p><code>exit_threshold</code> finds $\tilde z$ between the last grid point that exits and the first that stays, where the continuation value, interpolated linearly in $\log z$, is zero (slide 28):</p>
+<p><code>exit_threshold</code> finds $\tilde z$ between the last grid point that exits and the first that stays, where the continuation value, interpolated linearly in $\log z$, is zero (slide 48):</p>
 <pre><code>function exit_threshold(sol::FirmSolution, z)
     <span class="c"># the first grid point that stays; the one before it is the last that exits</span>
     k = findfirst(.!sol.χ)
@@ -319,7 +319,7 @@ end</code></pre>
 
 <!-- ================= 6 ================= -->
 <h2 id="entry"><span class="num">PART 6</span>entry.jl: the free entry price</h2>
-<p>The value of entry at price $p$ (slide 36), with $g_i$ the probability that an entrant draws $z_i$:</p>
+<p>The value of entry at price $p$ (slides 60 and 61), with $g_i$ the probability that an entrant draws $z_i$:</p>
 $$V^e(p) = -c_e + \beta \sum_i g_i V(z_i;\, p) .$$
 <pre><code>function entry_value(p, ind::Industry, s; method = :vfi, V_start = nothing)
     (; η, β, c_e, c_f) = ind
@@ -346,7 +346,7 @@ end</code></pre>
 
 <!-- ================= 7 ================= -->
 <h2 id="measure"><span class="num">PART 7</span>distribution.jl and equilibrium.jl: how many firms</h2>
-<p>$\hat F$ is $F$ with the rows of exiting firms set to zero, and the stationary measure solves a linear system (slide 37):</p>
+<p>$\hat F$ is $F$ with the rows of exiting firms set to zero, and the stationary measure solves a linear system (slides 62 to 64):</p>
 $$\mu = \hat F' \mu + M g \qquad \Longrightarrow \qquad \mu = M (I - \hat F')^{-1} g .$$
 <pre><code><span class="c"># F̂: the rows of exiting firms set to zero</span>
 exit_transition(F, χ) = (1 .- χ) .* F
@@ -358,7 +358,7 @@ function stationary_measure(F̂, g; M = 1.0, method = :linear, tol = 1e-12, maxi
     …
 end</code></pre>
 <p>Two differences from week 4's $\lambda$. First, the transpose: <code>F[i, j]</code> is the probability of moving from $z_i$ to $z_j$, so mass moves with $\hat F'$. Second, $\mu$ is a <b>measure</b>: it does not sum to one, and doubling $M$ doubles it.</p>
-<p>So $\mu$ is computed once, for $M = 1$, and the goods market gives $M$ in one line (slide 38):</p>
+<p>So $\mu$ is computed once, for $M = 1$, and the goods market gives $M$ in one line (slides 65 and 66):</p>
 $$M = \frac{\bar D / p}{\sum_i y(z_i;\, p)\, \mu_i(p, 1)} .$$
 <pre><code><span class="c"># goods market: D̄ / p = M Σ_i y_i μ1_i, solved for M</span>
 mass_of_entrants(p, y, μ1; D̄) = (D̄ / p) / sum(y .* μ1)</code></pre>
@@ -376,14 +376,14 @@ mass_of_entrants(p, y, μ1; D̄) = (D̄ / p) / sum(y .* μ1)</code></pre>
     μ1 = stationary_measure(F̂, s.g)
     <span class="c"># Step 6: the mass of entrants that clears the goods market</span>
     M = mass_of_entrants(e.p, e.dec.y, μ1; ind.D̄)
-    M &gt; 0 || error("no entry at p = $(e.p): see slide 39")
+    M &gt; 0 || error("no entry at p = $(e.p): see slides 67 to 69")
     <span class="c"># store everything, with the measure scaled up: μ = M μ1</span>
     return Equilibrium(…)
 end</code></pre>
 
 <!-- ================= 8 ================= -->
 <h2 id="lottery"><span class="num">PART 8</span>Exit decisions on a grid: the lottery</h2>
-<p>On the grid, the exit rule can only switch at a grid point. When $c_e$ rises, $\tilde z$ moves smoothly, but the exit rate stays put until $\tilde z$ crosses a grid point, then jumps (tutorial slides 13 to 15).</p>
+<p>On the grid, the exit rule can only switch at a grid point. When $c_e$ rises, $\tilde z$ moves smoothly, but the exit rate stays put until $\tilde z$ crosses a grid point, then jumps (tutorial slides 23 to 28).</p>
 <p>Grid point $z_i$ stands for the cell of $\log z$ within half a step of $\log z_i$: the Tauchen bins. Cells wholly below $\tilde z$ exit, cells wholly above stay, and in the one cell that contains $\tilde z$ the share below it exits:</p>
 <pre><code>function exit_lottery(sol::FirmSolution, z)
     <span class="c"># start from the grid rule: 1 = exit, 0 = stay</span>
@@ -418,7 +418,7 @@ end</code></pre>
 
 <!-- ================= 9 ================= -->
 <h2 id="stats"><span class="num">PART 9</span>statistics.jl: size, turnover, age</h2>
-<p><code>industry_stats(eq)</code> gives the table on tutorial slide 12. Two identities are worth checking yourself: the entry rate $M / \sum_i \mu_i$ equals the exit rate $\sum_i \chi_i \mu_i / \sum_i \mu_i$, because entrants replace exits one for one; and production labour is exactly $\eta \bar D$, because firms pay the share $\eta$ of revenue $pY = \bar D$ to production workers.</p>
+<p><code>industry_stats(eq)</code> gives the table on tutorial slides 21 and 22. Two identities are worth checking yourself: the entry rate $M / \sum_i \mu_i$ equals the exit rate $\sum_i \chi_i \mu_i / \sum_i \mu_i$, because entrants replace exits one for one; and production labour is exactly $\eta \bar D$, because firms pay the share $\eta$ of revenue $pY = \bar D$ to production workers.</p>
 <p>Mean age needs no simulation. The firms of age $a$ are $(\hat F')^a M g$, so</p>
 $$\bar a = \frac{\sum_a a\, (\hat F')^a g}{\sum_a (\hat F')^a g} \quad \text{summed over } i, \qquad \sum_a (\hat F')^a = (I - \hat F')^{-1}, \quad \sum_a a (\hat F')^a = \hat F' (I - \hat F')^{-2} .$$
 <pre><code><span class="c"># A = I - F̂': the sums over all ages, in closed form</span>
@@ -427,7 +427,7 @@ A = I - F̂'
 x = A \ eq.s.g
 <span class="c"># Σ_a a (F̂')^a g = (I - F̂')⁻¹ F̂' x, divided by the number of firms</span>
 mean_age = sum(A \ (F̂' * x)) / sum(x)</code></pre>
-<p><code>cohorts(F̂, g, A)</code> moves one cohort forward year by year, and <code>age_profile(eq, A)</code> turns it into survival, average size and the exit rate by age (slide 45). <code>size_distribution(eq, edges)</code> gives the shares of firms and of employment by size class (tutorial slide 11).</p>
+<p><code>cohorts(F̂, g, A)</code> moves one cohort forward year by year, and <code>age_profile(eq, A)</code> turns it into survival, average size and the exit rate by age (slides 79 and 80). <code>size_distribution(eq, edges)</code> gives the shares of firms and of employment by size class (tutorial slide 20).</p>
 
 <!-- ================= 10 ================= -->
 <h2 id="run"><span class="num">PART 10</span>Run it: scripts, the REPL, tests</h2>

@@ -31,7 +31,7 @@ end
 """
     solve_equilibrium(eco = Economy(); kwargs...)
 
-The stationary equilibrium, in the steps of tutorial slide 6:
+The stationary equilibrium, in the steps of tutorial slides 15 to 18:
 
   1. Solve the firm's problem at a trial price, and
   2. adjust the price by bisection until free entry holds (`solve_price`).

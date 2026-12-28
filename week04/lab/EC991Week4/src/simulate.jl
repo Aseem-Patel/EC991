@@ -2,7 +2,7 @@
 """
     simulate_panel(g, a, y, P; n_households = 50_000, T = 1000, seed = 1)
 
-Method 1 of slide 20, Monte Carlo: follow `n_households` households for `T` periods
+Method 1 of slide 40, Monte Carlo: follow `n_households` households for `T` periods
 under the saving policy `g` on the grid `a`, with a' read off by linear
 interpolation and income drawn from P, and keep the final cross-section. Everyone
 starts at the borrowing limit with income drawn from the stationary distribution,

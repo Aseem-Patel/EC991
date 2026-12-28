@@ -1,5 +1,5 @@
 # The equilibrium by one method, printing Φ(r) at every step of the bisection, then the model
-# statistics of lecture slide 32.
+# statistics of lecture slide 63.
 # Run from the package folder:  julia --project=. run/solve_equilibrium.jl [method] [dense]
 #   method: egm (default), vfi_grid, vfi_fast, vfi_interp, vfi_interp_howard
 #   dense:  add the word to use the grid behind the lecture's figures

@@ -1,7 +1,7 @@
 # EC991 Week 6: what firing taxes do, and how much misallocation they cause.
 #   1. The equilibrium at τ = 0, 0.1 and 1.0, side by side.
 #   2. τ from 0 to 1: misallocation, output, the price and job reallocation (tutorial
-#      slide 17); the graph goes to firing_taxes.png in this folder.
+#      slides 38 and 39); the graph goes to firing_taxes.png in this folder.
 # Run from the package folder (14 equilibria):
 #   julia --project=. run/firing_taxes.jl
 using EC991Week6, Printf, LinearAlgebra

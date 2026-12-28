@@ -1,4 +1,4 @@
-# Equal against growth-rate spacing of the asset grid (slides 6 to 9), both with 300 points on
+# Equal against growth-rate spacing of the asset grid (slides 11 to 16), both with 300 points on
 # [0, 50], at the lab default. Draws the two grids and the two saving policies, and prints the
 # largest gap between the policies and where it occurs. Plots go to output/compare_grids.pdf.
 # Run from the package folder:  julia --project=. run/compare_grids.jl

@@ -2,7 +2,7 @@
 """
     young_weights(a′, a)
 
-The lottery of slide 23: the index k with a[k] ≤ a′ ≤ a[k+1], and the probability
+The lottery of slides 44 and 45: the index k with a[k] ≤ a′ ≤ a[k+1], and the probability
 p = (a[k+1] - a′) / (a[k+1] - a[k]) of going to the point below, so that
 p a[k] + (1 - p) a[k+1] = a′ and the mean of assets is preserved. A choice
 outside the grid goes to the nearest end.
@@ -23,7 +23,7 @@ end
 """
     policy_on_grid(sol, a_dist)
 
-The saving policy on the distribution grid (slide 30, Step 4), read off by linear
+The saving policy on the distribution grid (slides 59 and 60, Step 4), read off by linear
 interpolation and kept inside [a_dist[1], a_dist[end]]. When `a_dist` equals the
 policy grid this only applies that cap.
 """
@@ -43,7 +43,7 @@ end
 """
     build_Q(g, a, P)
 
-The transition function as a matrix (slides 21 and 24), for small grids and for
+The transition function as a matrix (slides 41, 42, 46 and 47), for small grids and for
 learning: Q[s, s′] with the state (a_i, y_j) numbered s = (j - 1) n_a + i. Row s
 has the lottery probabilities times P[j, m], so at most 2 n_y entries are non-zero.
 `stationary_distribution` does the same thing without storing Q.
@@ -67,7 +67,7 @@ end
 """
     stationary_distribution(g, a, P; λ_start = nothing, tol = 1e-10, maxiter = 30_000)
 
-The invariant distribution λ (n_a × n_y) by iteration (slide 24): λ_{t+1} = Q' λ_t
+The invariant distribution λ (n_a × n_y) by iteration (slides 46 and 47): λ_{t+1} = Q' λ_t
 until max |λ_{t+1} - λ_t| < `tol`. Q is the lottery times P, so one step is done
 in those two parts without storing Q: first move the mass in assets within each
 income, then apply the income chain with one matrix product. `g` is the saving

@@ -1,4 +1,4 @@
-# EC991 Week 5: the static economy (lecture slides 7 to 22) in numbers.
+# EC991 Week 5: the static economy (lecture slides 14 to 39) in numbers.
 #   1. two firms, z = (1, 2), η = 2/3, N = 9: the efficient split, Y = Z N^η, and an equal split
 #   2. misallocation: Ω when wedges are random, and when they tax productive firms
 #   3. the planner's choice of the number of firms

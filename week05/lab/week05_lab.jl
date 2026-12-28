@@ -56,7 +56,7 @@ end
 
 # ╔═╡ 63c1a185-0814-50c0-961a-45da097768ca
 md"""
-## 1. The static economy (slides 9 to 22)
+## 1. The static economy (slides 17 to 39)
 
 A fixed set of firms with ``y_i = z_i n_i^{\eta}``. Output is highest when every firm has the same marginal product of labour, so more productive firms hire more:
 
@@ -70,7 +70,7 @@ source("efficient_allocation")
 
 # ╔═╡ 496f92ab-86ea-53b4-8fd4-b20f63a9233d
 md"""
-**The two-firm example on slide 12.** Firms with ``z = (1, 2)``, ``\eta = 2/3`` and ``N = 9`` workers. Firm 2 should hire ``2^3 = 8`` times as many workers as firm 1, so ``n = (1, 8)`` and ``Y = 9``.
+**The two-firm example on slide 22.** Firms with ``z = (1, 2)``, ``\eta = 2/3`` and ``N = 9`` workers. Firm 2 should hire ``2^3 = 8`` times as many workers as firm 1, so ``n = (1, 8)`` and ``Y = 9``.
 """
 
 # ╔═╡ 9a11e5e2-cd02-5902-99f1-1b4f161e62e1
@@ -78,7 +78,7 @@ two_firms = efficient_allocation([1.0, 2.0], 9.0; η = 2 / 3)
 
 # ╔═╡ 603162bd-4d6b-5df4-9d86-b57f1af02e84
 md"""
-Aggregate output has the same form as each firm's technology, ``Y = Z N^{\eta}``. Aggregate TFP ``Z`` is a power mean of firm productivity, so productive firms count for more than their number (slide 11):
+Aggregate output has the same form as each firm's technology, ``Y = Z N^{\eta}``. Aggregate TFP ``Z`` is a power mean of firm productivity, so productive firms count for more than their number (slides 20 and 21):
 
 ```math
 Z \;=\; \Big( \sum_i z_i^{\frac{1}{1-\eta}} \Big)^{1-\eta}.
@@ -94,7 +94,7 @@ end
 
 # ╔═╡ 9829bf0e-4d25-5c0a-ba6e-1afc08a60000
 md"""
-**Wedges (slides 14 to 16).** A firm with wedge ``\tau_i`` hires as if its productivity were ``(1 + \tau_i) z_i``, but produces with ``z_i``. Unequal wedges move workers to the wrong firms, and output falls to ``Y = Z \Omega N^{\eta}`` with ``\Omega \le 1``. With ``x_i = z_i^{1/(1-\eta)}``:
+**Wedges (slides 25 to 30).** A firm with wedge ``\tau_i`` hires as if its productivity were ``(1 + \tau_i) z_i``, but produces with ``z_i``. Unequal wedges move workers to the wrong firms, and output falls to ``Y = Z \Omega N^{\eta}`` with ``\Omega \le 1``. With ``x_i = z_i^{1/(1-\eta)}``:
 
 ```math
 \Omega \;=\; \frac{\sum_i x_i (1+\tau_i)^{\frac{\eta}{1-\eta}}}{\big(\sum_i x_i (1+\tau_i)^{\frac{1}{1-\eta}}\big)^{\eta}\big(\sum_i x_i\big)^{1-\eta}} .
@@ -117,7 +117,7 @@ end
 
 # ╔═╡ 9ae96fc2-c15a-5932-8bab-7b399e0ad58b
 md"""
-**Entry (slides 20 to 22).** Each new firm costs ``c_e`` workers. The planner puts the share ``1 - \eta`` of workers into creating firms and the share ``\eta`` into production:
+**Entry (slides 35 to 39).** Each new firm costs ``c_e`` workers. The planner puts the share ``1 - \eta`` of workers into creating firms and the share ``\eta`` into production:
 
 ```math
 N_p = \eta N, \qquad M = \frac{(1-\eta) N}{c_e}, \qquad Y = Z\, \eta^{\eta} (1-\eta)^{1-\eta} c_e^{-(1-\eta)} N .
@@ -134,7 +134,7 @@ end
 
 # ╔═╡ 692911a3-c4ad-557c-a782-e3621971c184
 md"""
-## 2. The dynamic model: set up once (slides 34 and 41)
+## 2. The dynamic model: set up once (slides 57, 71 and 72)
 
 From here on productivity changes over time. Log productivity is an AR(1) around a mean of 1,
 
@@ -156,7 +156,7 @@ s = setup(ind)
 
 # ╔═╡ da801948-aa4d-5d14-99ba-288e39f004e7
 md"""
-## 3. Step 1: profits at one price (slide 26)
+## 3. Step 1: profits at one price (slides 44 and 45)
 
 Labour is chosen period by period, so the static problem has a closed form. With ``w = 1``, the first-order condition ``\eta p z n^{\eta - 1} = 1`` gives
 
@@ -181,7 +181,7 @@ dec = static_decisions(p0, s.z; η = ind.η, c_f = ind.c_f)
 
 # ╔═╡ eafbf8ad-a0a6-56af-af69-109c6c7cd4b3
 md"""
-## 4. Step 2: stay or exit (slides 27, 28 and 35)
+## 4. Step 2: stay or exit (slides 46 to 48, 58 and 59)
 
 The only dynamic choice is whether to stay. Exit is worth zero, so the incumbent stays when the continuation value is positive:
 
@@ -206,7 +206,7 @@ sol_vfi = solve_firm(dec.π, s.F, ind.β; method = :vfi)
 
 # ╔═╡ beccf1d0-a402-5a8d-98db-60263acb1c26
 md"""
-**Howard and policy iteration (tutorial slides 5 and 6).** Hold the exit rule ``\chi`` fixed and the Bellman equation has no maximum left. It is linear in ``V``, so the value of following one rule forever solves a linear system exactly:
+**Howard and policy iteration (tutorial slides 12 to 14).** Hold the exit rule ``\chi`` fixed and the Bellman equation has no maximum left. It is linear in ``V``, so the value of following one rule forever solves a linear system exactly:
 
 ```math
 \big[ I - \beta\, \mathrm{diag}(1 - \chi)\, F \big]\, V \;=\; \pi .
@@ -236,7 +236,7 @@ The three methods agree. Policy iteration needs the fewest rounds and VFI the mo
 
 # ╔═╡ 1b4f3080-5fb4-5e5c-b0cf-153c59dc6387
 md"""
-**The exit threshold (slide 28).** Firms exit below ``\tilde z``. On the grid the exit rule switches between two neighbouring points; between them we interpolate the continuation value linearly in ``\log z`` and find where it is zero.
+**The exit threshold (slide 48).** Firms exit below ``\tilde z``. On the grid the exit rule switches between two neighbouring points; between them we interpolate the continuation value linearly in ``\log z`` and find where it is zero.
 """
 
 # ╔═╡ 25b47c25-9781-5e2c-a73f-f5e02772014b
@@ -247,7 +247,7 @@ threshold = exit_threshold(sol_vfi, s.z)
 
 # ╔═╡ b63605a8-a98e-5465-83ef-3abccf510cbd
 md"""
-Below ``\tilde z`` the firm produces this period and leaves, so ``V = \pi``. Just above ``\tilde z`` profit is still negative, but the firm stays: ``z`` is persistent, and staying keeps the option of better draws (tutorial slide 9).
+Below ``\tilde z`` the firm produces this period and leaves, so ``V = \pi``. Just above ``\tilde z`` profit is still negative, but the firm stays: ``z`` is persistent, and staying keeps the option of better draws (tutorial slide 18).
 """
 
 # ╔═╡ d9a4a0b8-b03f-54c8-83cc-49ca8a684a2e
@@ -261,7 +261,7 @@ end
 
 # ╔═╡ 34a774cf-e26e-5929-92ff-24bc2e2d289d
 md"""
-## 5. Steps 3 and 4: the free entry price (slides 29 and 36)
+## 5. Steps 3 and 4: the free entry price (slides 49, 50, 60 and 61)
 
 An entrant pays ``c_e``, draws ``z`` from ``g`` and starts producing next period. Free entry with a positive mass of entrants needs the value of entry to be zero:
 
@@ -294,7 +294,7 @@ free_entry, price_history = solve_price(ind, s)
 
 # ╔═╡ bb4dc8ba-65ab-5875-a54b-410984e09ad9
 md"""
-The curve ``V^e(p)`` and the prices bisection tried, which close in on the root (tutorial slide 10):
+The curve ``V^e(p)`` and the prices bisection tried, which close in on the root (tutorial slide 19):
 """
 
 # ╔═╡ 7c6901ea-7da9-5de0-8e7d-ef797fe9e2a3
@@ -308,7 +308,7 @@ end
 
 # ╔═╡ cd7799fe-9396-53bf-8bf5-4f8202622ffa
 md"""
-## 6. Steps 5 and 6: how many firms (slides 30, 37 and 38)
+## 6. Steps 5 and 6: how many firms (slides 51, 52 and 62 to 66)
 
 Survivors move with ``F``, exiters drop out, and entrants arrive with ``g``. ``\hat F`` is ``F`` with the rows of exiting firms set to zero, ``\hat F_{ij} = (1 - \chi(z_i)) F_{ij}``, and the stationary measure solves a linear system:
 
@@ -364,9 +364,9 @@ eq = solve_equilibrium(ind)
 
 # ╔═╡ 03775b92-c81e-521e-9bc4-85130dbc810a
 md"""
-## 7. What the equilibrium delivers (tutorial slides 11 and 12, slide 45)
+## 7. What the equilibrium delivers (tutorial slides 20 to 22, slides 79 and 80)
 
-`industry_stats` gives the table on tutorial slide 12.
+`industry_stats` gives the table on tutorial slides 21 and 22.
 """
 
 # ╔═╡ b3580ff6-0b2a-55c5-a594-0bf56ead9efa
@@ -382,7 +382,7 @@ Two identities to check. The entry rate ``M / B`` equals the exit rate, because 
 
 # ╔═╡ d119916f-e72e-5dc3-9254-c2422b31c8dc
 md"""
-**Firm size (tutorial slide 11).** Most firms are small, but most workers are in large firms. Size means production workers ``n(z)``.
+**Firm size (tutorial slide 20).** Most firms are small, but most workers are in large firms. Size means production workers ``n(z)``.
 """
 
 # ╔═╡ d886851f-287f-50bf-9179-5e2393345518
@@ -393,7 +393,7 @@ end
 
 # ╔═╡ f78c6b06-4f40-573d-a00c-ecebfde7a2cb
 md"""
-**A cohort of entrants (slide 45).** Follow one cohort as it ages: ``(\hat F')^a g`` is the cohort at age ``a``. Survivors grow, but no firm grows on purpose: low draws leave, so the firms that remain are the productive ones.
+**A cohort of entrants (slides 79 and 80).** Follow one cohort as it ages: ``(\hat F')^a g`` is the cohort at age ``a``. Survivors grow, but no firm grows on purpose: low draws leave, so the firms that remain are the productive ones.
 """
 
 # ╔═╡ 91181f7b-a27d-59d6-8256-02b8ce67bb5c
@@ -409,7 +409,7 @@ end
 
 # ╔═╡ b1674b24-2a75-520c-97d4-77f8d85a36a0
 md"""
-## 8. Exit on a grid: the lottery (tutorial slides 13 to 15)
+## 8. Exit on a grid: the lottery (tutorial slides 23 to 28)
 
 On the grid the exit rule can switch only at a grid point. When ``c_e`` rises, ``\tilde z`` falls smoothly, but the computed exit rate stays put until ``\tilde z`` crosses a grid point, then jumps. The fix is to read each grid point as a cell of ``\log z``, within half a step of ``\log z_i``. Cells wholly below ``\tilde z`` exit, cells wholly above stay, and the cell that contains ``\tilde z`` exits in proportion to its part below ``\tilde z``:
 
@@ -428,7 +428,7 @@ end
 
 # ╔═╡ 6280b726-1866-5a6e-9424-3d702a53a917
 md"""
-The exit rate as ``c_e`` rises (tutorial slide 14): the binary rule on 101 points moves in steps, the lottery on the same grid is smooth and close to the binary rule on 1001 points. The price is the same with and without the lottery, because the lottery is used only for the measure.
+The exit rate as ``c_e`` rises (tutorial slides 25 and 27): the binary rule on 101 points moves in steps, the lottery on the same grid is smooth and close to the binary rule on 1001 points. The price is the same with and without the lottery, because the lottery is used only for the measure.
 """
 
 # ╔═╡ 3cfee0a4-8a02-5805-90cf-852c8683a41d
@@ -450,7 +450,7 @@ end
 
 # ╔═╡ a0c462a6-f1c5-5840-8f4d-c2e24f886aeb
 md"""
-## 9. Comparative statics (slides 42 and 43)
+## 9. Comparative statics (slides 73 to 77)
 
 A higher entry cost raises the price, so incumbents survive at lower ``z``: the threshold falls, turnover falls and firms get older. A higher fixed cost also raises the price, but makes staying more costly, so the threshold rises and turnover rises. The price alone cannot tell the two apart; turnover can.
 """
@@ -468,7 +468,7 @@ end
 
 # ╔═╡ 408fb976-2bee-5150-82f0-1eac4247a827
 md"""
-## 10. A simulated panel of firms (tutorial slide 16)
+## 10. A simulated panel of firms (tutorial slides 29 to 31)
 
 The equilibrium gives masses, not firms. To get data shaped like a firm panel, follow individual firms through the same law of motion. Each year entrants arrive and draw ``z`` from ``g``, every firm produces, each exits with probability ``\chi(z)``, and survivors draw ``z'`` from their row of ``F``. With ``N M / B`` entrants a year the industry settles at about ``N`` firms.
 """

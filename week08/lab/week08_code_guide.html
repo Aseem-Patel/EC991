@@ -191,8 +191,8 @@ git pull</code></pre>
 <p>The economy of Part A is week 7's, and so is the question: the economy is in its steady state when productivity jumps 1%, $\log Z_1 = 0.01$, and then dies out, $\log Z_t = 0.9 \log Z_{t-1}$. What changes is how the path of capital is found.</p>
 <ul>
 <li><strong>Part A, week 7's way: shooting.</strong> Guess the path, let households respond, and move the guess a fifth of the way towards what they supply. Each pass is cheap; it takes 61 of them.</li>
-<li><strong>Part A, this week's way: the sequence-space Jacobian.</strong> Compute, once, how the capital households supply at every date responds to prices at every date: a $T \times T$ matrix (lecture slides 9 to 19). It gives the linear response in one linear solve, and the non-linear path in four Newton steps (slides 20 and 21).</li>
-<li><strong>Part B: continuous time.</strong> The growth model's HJB equation (slides 30 and 31), on a grid of 1,000 capital levels with the upwind scheme (slides 36 to 40). The explicit method updates each value directly and needs a tiny step; the implicit method solves one sparse linear system per step and can take huge ones (slides 43 and 44).</li>
+<li><strong>Part A, this week's way: the sequence-space Jacobian.</strong> Compute, once, how the capital households supply at every date responds to prices at every date: a $T \times T$ matrix (lecture slides 13 to 31). It gives the linear response in one linear solve, and the non-linear path in four Newton steps (slides 32 to 34).</li>
+<li><strong>Part B: continuous time.</strong> The growth model's HJB equation (slides 48 and 49), on a grid of 1,000 capital levels with the upwind scheme (slides 58 to 64). The explicit method updates each value directly and needs a tiny step; the implicit method solves one sparse linear system per step and can take huge ones (slides 68 to 72).</li>
 </ul>
 <div class="tbl"><table>
 <thead><tr><th></th><th>The slow way</th><th>The fast way</th></tr></thead>
@@ -218,17 +218,17 @@ im = hjb_implicit(Growth())                     <span class="c"># Part B</span><
 <tr><td><code>tools.jl</code></td><td>the asset grid, <code>LinearInterp</code>, marginal utility, Young's lottery and <code>move_assets!</code></td><td></td></tr>
 <tr><td><code>aiyagari.jl</code></td><td>week 7's <code>Economy</code>, <code>prices</code>, <code>income</code>, <code>egm_backward!</code>, <code>solve_steady_state</code>, unchanged</td><td></td></tr>
 <tr><td colspan="3"><b>Part A: sequence space</b></td></tr>
-<tr><td><code>transition.jl</code></td><td><code>household_backward</code>, <code>household_forward</code>, <code>household_block</code>, <code>price_paths</code>, <code>market_clearing</code>, <code>solve_shooting</code>, <code>mit_shock_path</code></td><td>3–8</td></tr>
-<tr><td><code>ssj.jl</code></td><td><code>jacobian_direct</code>, <code>expectation_step</code>, <code>jacobian_fake_news</code>, <code>ssj_jacobians</code>, <code>linear_irf</code>, <code>solve_newton</code></td><td>9–18</td></tr>
+<tr><td><code>transition.jl</code></td><td><code>household_backward</code>, <code>household_forward</code>, <code>household_block</code>, <code>price_paths</code>, <code>market_clearing</code>, <code>solve_shooting</code>, <code>mit_shock_path</code></td><td>4 to 12, 34</td></tr>
+<tr><td><code>ssj.jl</code></td><td><code>jacobian_direct</code>, <code>expectation_step</code>, <code>jacobian_fake_news</code>, <code>ssj_jacobians</code>, <code>linear_irf</code>, <code>solve_newton</code></td><td>13 to 34</td></tr>
 <tr><td colspan="3"><b>Part B: continuous time</b></td></tr>
-<tr><td><code>hjb.jl</code></td><td><code>Growth</code>, <code>capital_grid</code>, <code>upwind</code>, <code>hjb_residual</code>, <code>hjb_explicit</code>, <code>drift_matrix</code>, <code>hjb_implicit</code>, <code>capital_path</code></td><td>24–42</td></tr>
+<tr><td><code>hjb.jl</code></td><td><code>Growth</code>, <code>capital_grid</code>, <code>upwind</code>, <code>hjb_residual</code>, <code>hjb_explicit</code>, <code>drift_matrix</code>, <code>hjb_implicit</code>, <code>capital_path</code></td><td>45 to 72</td></tr>
 </tbody>
 </table></div>
 <p>Nothing in <code>src/</code> plots, prints or times. In <code>run/</code>, <code>ssj.jl</code> and <code>hjb_growth.jl</code> time the methods and print the tables on this page, <code>plotting.jl</code> holds the plotting helpers, and <code>make_figures.jl</code> draws the figures below.</p>
 
 <!-- ================= 4 ================= -->
 <h2 id="blocks"><span class="num">PART 4</span>transition.jl: blocks and H(Z, K)</h2>
-<p>The lecture splits the economy into blocks (slide 6). The <strong>firm block</strong> is static: capital and productivity at $t$ give prices at $t$,</p>
+<p>The lecture splits the economy into blocks (slide 8). The <strong>firm block</strong> is static: capital and productivity at $t$ give prices at $t$,</p>
 $$r_t = \alpha Z_t \left(\frac{K_t}{N}\right)^{\alpha - 1} - \delta, \qquad w_t = (1-\alpha) Z_t \left(\frac{K_t}{N}\right)^{\alpha} .$$
 <pre><code>function price_paths(K, Z, ss::SteadyState)
     (; α, δ) = ss.eco
@@ -263,17 +263,17 @@ end</code></pre>
     A = [sum(a .* view(λ, :, :, t)) for t in 1:T]
     return A, λ
 end</code></pre>
-<p>An equilibrium path is a $K = (K_1, \ldots, K_T)$ at which the capital households bring into each date is the capital the firms were assumed to use (slide 7):</p>
+<p>An equilibrium path is a $K = (K_1, \ldots, K_T)$ at which the capital households bring into each date is the capital the firms were assumed to use (slides 9 and 10):</p>
 $$H(Z, K) = A(Z, K) - K = 0 .$$
 <pre><code>function market_clearing(K, Z, ss::SteadyState)
     R, w = price_paths(K, Z, ss)
     return household_block(R, w, ss) .- K
 end</code></pre>
-<p>Differentiate around the steady state: $H_Z\, dZ + H_K\, dK = 0$, so $dK = -H_K^{-1} H_Z\, dZ$ (slide 8). Parts 5 to 7 build $H_K$ and $H_Z$.</p>
+<p>Differentiate around the steady state: $H_Z\, dZ + H_K\, dK = 0$, so $dK = -H_K^{-1} H_Z\, dZ$ (slides 11 and 12). Parts 5 to 7 build $H_K$ and $H_Z$.</p>
 
 <!-- ================= 5 ================= -->
 <h2 id="direct"><span class="num">PART 5</span>ssj.jl: the Jacobian, directly</h2>
-<p>The household block needs two Jacobians, $J^{A,r}_{t,s} = \partial A_t / \partial r_s$ and $J^{A,w}_{t,s} = \partial A_t / \partial w_s$ (slides 9 to 17). The direct way follows the definition: raise $r_s$ by $h = 10^{-4}$, run the whole household block, and read off column $s$.</p>
+<p>The household block needs two Jacobians, $J^{A,r}_{t,s} = \partial A_t / \partial r_s$ and $J^{A,w}_{t,s} = \partial A_t / \partial w_s$ (slides 13 to 28). The direct way follows the definition: raise $r_s$ by $h = 10^{-4}$, run the whole household block, and read off column $s$.</p>
 <pre><code>function jacobian_direct(ss::SteadyState, T; input = :r, h = 1e-4)
     R̄, w̄ = fill(1 + ss.r, T), fill(ss.w, T)
     A0 = household_block(R̄, w̄, ss)
@@ -286,11 +286,11 @@ end</code></pre>
     return J
 end</code></pre>
 <p>That is $T$ runs of the household block, each with $T$ EGM steps backwards and $T$ distribution steps forwards: the cost grows with $T^2$. With $T = 300$ it takes about half a minute.</p>
-<figure><img src="week08_code_guide_jacobian.png" alt="Five columns of the household Jacobian, for shocks at s = 1, 26, 51, 76 and 101, over dates 1 to 150. Each line is near zero long before s, rises ever faster as s approaches, jumps at t = s + 1 to between 7 and 14, and then decays slowly."><figcaption>Columns of $J^{A,r}$ (slide 18). A rise in the interest rate at $s$, known at $t = 1$: households save more as $s$ approaches, the extra interest income lifts assets at $s + 1$, and the extra wealth is slowly spent.</figcaption></figure>
+<figure><img src="week08_code_guide_jacobian.png" alt="Five columns of the household Jacobian, for shocks at s = 1, 26, 51, 76 and 101, over dates 1 to 150. Each line is near zero long before s, rises ever faster as s approaches, jumps at t = s + 1 to between 7 and 14, and then decays slowly."><figcaption>Columns of $J^{A,r}$ (slide 29). A rise in the interest rate at $s$, known at $t = 1$: households save more as $s$ approaches, the extra interest income lifts assets at $s + 1$, and the extra wealth is slowly spent.</figcaption></figure>
 
 <!-- ================= 6 ================= -->
 <h2 id="fakenews"><span class="num">PART 6</span>ssj.jl: the fake news algorithm</h2>
-<p>The idea of slide 19: in the steady state, news that the interest rate will rise in $u$ periods has the same effect on a household whatever today's date is. So <strong>one</strong> backward pass with the news at the last date $T$ gives the effect of news at every distance, $u = 0, 1, \ldots, T-1$: the policy at date $T - u$.</p>
+<p>The idea of slides 30 and 31: in the steady state, news that the interest rate will rise in $u$ periods has the same effect on a household whatever today's date is. So <strong>one</strong> backward pass with the news at the last date $T$ gives the effect of news at every distance, $u = 0, 1, \ldots, T-1$: the policy at date $T - u$.</p>
 <ol>
 <li>From that pass: $y_u$, how today's saving moves with news $u$ periods ahead, and $\mathcal{D}_u$, how tomorrow's distribution moves.</li>
 <li>Expectation vectors $\mathcal{E}_k$, from the steady state alone: what a household at each $(a_i, y_j)$ will hold $k$ periods from now. Each comes from the one before by one step of Young's lottery and the income chain:
@@ -373,7 +373,7 @@ end</code></pre>
 <h2 id="chain"><span class="num">PART 7</span>ssj.jl: the chain rule and the linear response</h2>
 <p>The firm block is static, so its Jacobians are diagonal. With $k = K/N$ at the steady state,</p>
 $$\frac{\partial r_t}{\partial K_t} = \frac{\alpha(\alpha-1) k^{\alpha-2}}{N}, \quad \frac{\partial w_t}{\partial K_t} = \frac{(1-\alpha)\alpha k^{\alpha-1}}{N}, \quad \frac{\partial r_t}{\partial Z_t} = \alpha k^{\alpha-1}, \quad \frac{\partial w_t}{\partial Z_t} = (1-\alpha) k^{\alpha},$$
-<p>and the chain rule through the graph is two matrix sums (slides 9 to 14):</p>
+<p>and the chain rule through the graph is two matrix sums (slides 13 to 23):</p>
 $$H_K = J^{A,r} J^{r,K} + J^{A,w} J^{w,K} - I, \qquad H_Z = J^{A,r} J^{r,Z} + J^{A,w} J^{w,Z} .$$
 <pre><code>function ssj_jacobians(ss::SteadyState, T; method = :fake_news)
     (; α) = ss.eco
@@ -388,12 +388,12 @@ $$H_K = J^{A,r} J^{r,K} + J^{A,w} J^{w,K} - I, \qquad H_Z = J^{A,r} J^{r,Z} + J^
     HZ = drdZ .* JAr .+ dwdZ .* JAw
     return SSJ(JAr, JAw, HK, HZ)
 end</code></pre>
-<p>To first order the shock is $dZ_t = \log Z_t$, and the response of capital is one linear solve (slide 20):</p>
+<p>To first order the shock is $dZ_t = \log Z_t$, and the response of capital is one linear solve (slide 32):</p>
 <pre><code>linear_irf(J::SSJ, dZ) = -(J.HK \ (J.HZ * dZ))</code></pre>
 
 <!-- ================= 8 ================= -->
 <h2 id="race"><span class="num">PART 8</span>Shooting against quasi-Newton</h2>
-<p>Both methods solve $H(Z, K) = 0$ for the same shock, start from the steady state, and stop when $\max_t |A_t - K_t| < 10^{-8}$. Shooting is week 7's update. The quasi-Newton method uses the steady state's $H_K$ at every step (slide 21):</p>
+<p>Both methods solve $H(Z, K) = 0$ for the same shock, start from the steady state, and stop when $\max_t |A_t - K_t| < 10^{-8}$. Shooting is week 7's update. The quasi-Newton method uses the steady state's $H_K$ at every step (slides 33 and 34):</p>
 $$\text{shooting:}\;\; K \leftarrow K + \omega H(Z, K), \qquad \text{quasi-Newton:}\;\; K \leftarrow K - H_K^{-1} H(Z, K) .$$
 <pre><code>function solve_shooting(ss::SteadyState, Z; ω = 0.2, tol = 1e-8, maxiter = 2_000)
     K = fill(ss.Ea, length(Z))
@@ -435,9 +435,9 @@ end</code></pre>
 
 <!-- ================= 9 ================= -->
 <h2 id="upwind"><span class="num">PART 9</span>hjb.jl: the grid and the upwind scheme</h2>
-<p>Part B is the neoclassical growth model in continuous time (slides 28 and 31):</p>
+<p>Part B is the neoclassical growth model in continuous time (slides 45 and 49):</p>
 $$\rho V(k) = \max_c \; u(c) + V'(k) \big( F(k) - \delta k - c \big), \qquad u(c) = \frac{c^{1-\gamma}}{1-\gamma}, \quad F(k) = A k^{\alpha},$$
-<p>with $\gamma = 2$, $\alpha = 0.3$, $\delta = 0.05$, $\rho = 0.05$ and $A = 1$. The steady state has $F'(k^*) = \rho + \delta$, so $k^* = (\alpha A/(\rho + \delta))^{1/(1-\alpha)} = 4.8040$. The grid has $I = 1{,}000$ equally spaced points from $0.001 k^*$ to $2 k^*$, with $\Delta k = 0.0096$ (slide 36).</p>
+<p>with $\gamma = 2$, $\alpha = 0.3$, $\delta = 0.05$, $\rho = 0.05$ and $A = 1$. The steady state has $F'(k^*) = \rho + \delta$, so $k^* = (\alpha A/(\rho + \delta))^{1/(1-\alpha)} = 4.8040$. The grid has $I = 1{,}000$ equally spaced points from $0.001 k^*$ to $2 k^*$, with $\Delta k = 0.0096$ (slide 58).</p>
 <pre><code>Base.@kwdef struct Growth
     γ::Float64 = 2.0
     α::Float64 = 0.3
@@ -453,7 +453,7 @@ end</code></pre>
     k = collect(range(m.kmin_share * k̄, m.kmax_share * k̄; length = m.I))
     return k, k[2] - k[1]
 end</code></pre>
-<p>The upwind scheme (slides 36 to 40). The forward and backward differences of $V$ each give a consumption from the first-order condition $u'(c) = V'(k)$, so $c = (V')^{-1/\gamma}$, and a saving $s = F(k) - \delta k - c$. Use the forward difference where saving is positive (capital moves up the grid), the backward one where it is negative, and zero saving where neither applies. At the two ends the missing difference is replaced by the value of zero saving, which keeps capital on the grid.</p>
+<p>The upwind scheme (slides 58 to 64). The forward and backward differences of $V$ each give a consumption from the first-order condition $u'(c) = V'(k)$, so $c = (V')^{-1/\gamma}$, and a saving $s = F(k) - \delta k - c$. Use the forward difference where saving is positive (capital moves up the grid), the backward one where it is negative, and zero saving where neither applies. At the two ends the missing difference is replaced by the value of zero saving, which keeps capital on the grid.</p>
 <pre><code>function upwind(V, k, Δk, m::Growth)
     (; γ, α, δ, A) = m
     I = length(k)
@@ -480,7 +480,7 @@ end</code></pre>
 
 <!-- ================= 10 ================= -->
 <h2 id="explicit"><span class="num">PART 10</span>hjb.jl: the explicit method</h2>
-<p>Slide 43. Start from a guess, the value of keeping capital where it is for ever, $V_i^0 = u(F(k_i) - \delta k_i)/\rho$. At each iteration: the policy from $\mathbf{V}^n$, the HJB discrepancy at each grid point, and a direct update,</p>
+<p>Slides 68 and 69. Start from a guess, the value of keeping capital where it is for ever, $V_i^0 = u(F(k_i) - \delta k_i)/\rho$. At each iteration: the policy from $\mathbf{V}^n$, the HJB discrepancy at each grid point, and a direct update,</p>
 $$R_i^n = u(c_i^n) + (V^n)'(k_i)\, s_i^n - \rho V_i^n, \qquad V_i^{n+1} = V_i^n + h R_i^n,$$
 <p>until the largest $|R_i^n|$ is below $10^{-6}$.</p>
 <pre><code>function hjb_residual(V, k, Δk, m::Growth)
@@ -513,9 +513,9 @@ end</code></pre>
 
 <!-- ================= 11 ================= -->
 <h2 id="implicit"><span class="num">PART 11</span>hjb.jl: the implicit method</h2>
-<p>Slide 44. Hold the policy from $\mathbf{V}^n$ fixed, and put the <em>new</em> values on the right of the update:</p>
+<p>Slides 70 to 72. Hold the policy from $\mathbf{V}^n$ fixed, and put the <em>new</em> values on the right of the update:</p>
 $$\frac{\mathbf{V}^{n+1} - \mathbf{V}^n}{h} = \mathbf{u}^n + \mathbf{A}^n \mathbf{V}^{n+1} - \rho \mathbf{V}^{n+1} \quad\Longleftrightarrow\quad \Big[ \Big(\rho + \frac{1}{h}\Big) \mathbf{I} - \mathbf{A}^n \Big] \mathbf{V}^{n+1} = \mathbf{u}^n + \frac{1}{h} \mathbf{V}^n .$$
-<p>$\mathbf{A}^n$ is the upwind derivative times saving, written as a matrix (slides 41 and 42). Row $i$ has the drift to the point below, $X_i = -\min(s_{i,B}, 0)/\Delta k$, the drift to the point above, $Z_i = \max(s_{i,F}, 0)/\Delta k$, and $-X_i - Z_i$ on the diagonal. Every row sums to zero, and only three diagonals are non-zero, so <code>B \ b</code> on a sparse matrix is fast.</p>
+<p>$\mathbf{A}^n$ is the upwind derivative times saving, written as a matrix (slides 65 to 67). Row $i$ has the drift to the point below, $X_i = -\min(s_{i,B}, 0)/\Delta k$, the drift to the point above, $Z_i = \max(s_{i,F}, 0)/\Delta k$, and $-X_i - Z_i$ on the diagonal. Every row sums to zero, and only three diagonals are non-zero, so <code>B \ b</code> on a sparse matrix is fast.</p>
 <pre><code>function drift_matrix(p, Δk)
     X = -min.(p.sB, 0) .* p.iB ./ Δk
     Z = max.(p.sF, 0) .* p.iF ./ Δk

@@ -2,7 +2,7 @@
 """
     euler_error(c, c′, probs, β, R, γ)
 
-The error ε of slide 18 at one state. `c` is today's consumption and `c′[m]` is
+The error ε of slide 34 at one state. `c` is today's consumption and `c′[m]` is
 tomorrow's in income state m, with probability `probs[m]`. The consumption the
 Euler equation implies is c^EE = u'^(-1)(β R Σ_m probs[m] u'(c′[m])), and
 ε = 1 - c^EE / c. Returns both.
@@ -20,7 +20,7 @@ end
     euler_errors(sol, hh, P; n_test = 2000, a_hi = 50.0)
 
 The Euler errors of a solution on a different grid from the one it was solved on
-(slide 18): `n_test` equally spaced assets on [a_1, a_hi] at every income. The
+(slides 34 and 35): `n_test` equally spaced assets on [a_1, a_hi] at every income. The
 policies are read off by linear interpolation. States where the borrowing
 constraint binds are left out, because the Euler equation holds there only as an
 inequality. Returns the largest and the mean of log10 |ε|, and all the errors.

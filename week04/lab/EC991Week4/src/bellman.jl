@@ -9,7 +9,7 @@ with transition matrix P:
     V1[i, j] = max_k  u(R a_i + w y_j - a_k) + β E[V0(a_k, y') | y_j]
 
 The continuation values for every choice k and every income today j come
-from one matrix product (week 3 slide 23): EV = V0 P', so EV[k, j] = Σ_m V0[k, m] P[j, m].
+from one matrix product (week 3 slides 38 and 39): EV = V0 P', so EV[k, j] = Σ_m V0[k, m] P[j, m].
 Then for every state (a_i, y_j) try every a_k, skip the ones that leave no
 consumption (value -∞), and keep the best. `pol[i, j]` records the index k,
 so the policy function is `a[pol]`. Same loop as week 2, one more state.

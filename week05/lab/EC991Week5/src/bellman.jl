@@ -2,7 +2,7 @@
 """
     bellman_step!(V1, V0, π, F, β)
 
-One application of the incumbent's Bellman operator (lecture slide 35), at
+One application of the incumbent's Bellman operator (lecture slides 58 and 59), at
 every grid point at once:
 
     V1(z_i) = π(z_i) + β max{ Σ_j F_ij V0(z_j), 0 }.
@@ -59,7 +59,7 @@ end
 """
     solve_firm(π, F, β; method = :vfi, n_H = 20, V_start = nothing, tol = 1e-9, maxiter = 5000)
 
-The incumbent's value function and exit rule at one price (lecture slides 34 and 35; Howard and policy iteration, tutorial slides 5 and 6).
+The incumbent's value function and exit rule at one price (lecture slides 57 to 59; Howard and policy iteration, tutorial slides 12 to 14).
 
   :vfi               iterate the Bellman operator until max |V^{n+1} - V^n| < tol max |V^{n+1}|
   :howard            the same, with n_H evaluations of the current exit rule between steps
@@ -136,7 +136,7 @@ end
 """
     exit_threshold(sol, z)
 
-The productivity z̃ at which the continuation value is zero (slide 28). On the
+The productivity z̃ at which the continuation value is zero (slide 48). On the
 grid the exit rule switches between two neighbouring points; between them we
 interpolate EV linearly in log z, the same idea as reading a policy between grid
 points in week 4. Returns z̃, and the index of the first grid point where firms
@@ -164,7 +164,7 @@ Tauchen bins). Every cell wholly below the threshold exits, every cell wholly
 above stays, and the one cell that straddles log z̃ exits in proportion to the
 part of it below log z̃. This is week 4's lottery between grid points, applied
 to a discrete choice: statistics now move smoothly when z̃ moves inside a cell,
-instead of jumping when z̃ crosses a grid point (tutorial slides 13 to 15).
+instead of jumping when z̃ crosses a grid point (tutorial slides 23 to 28).
 """
 function exit_lottery(sol::FirmSolution, z)
     # start from the grid rule: 1 = exit, 0 = stay

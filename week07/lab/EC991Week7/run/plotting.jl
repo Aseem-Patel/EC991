@@ -18,7 +18,7 @@ base(; kwargs...) = plot(; framestyle = :grid, grid = :y, gridlinewidth = 0.8, f
 """
     plot_aggregate_rule(eq)
 
-Lecture slide 24: tomorrow's against today's aggregate capital. The two lines are
+Lecture slide 37: tomorrow's against today's aggregate capital. The two lines are
 the law of motion for each Z (thin dark lines), over the range of K in the
 simulation; the dots are the simulated pairs (K_t, K_{t+1}), coloured by Z_t; the
 dashed line is the 45° line.
@@ -44,10 +44,10 @@ end
 """
     plot_individual_rules(eq)
 
-Lecture slide 25: tomorrow's against today's individual assets, for the employed
+Lecture slide 38: tomorrow's against today's individual assets, for the employed
 and the unemployed, in a boom (solid) and a recession (dashed), at the mean of
 aggregate capital. The right panel zooms in near the borrowing limit, where the
-rules bend (slide 26).
+rules bend (slide 39).
 """
 function plot_individual_rules(eq)
     K̄ = sum(eq.K[eq.eco.T_burn+1:end]) / (length(eq.K) - eq.eco.T_burn)
@@ -107,7 +107,7 @@ withss(x, xss) = [xss; x]
 """
     plot_irf(tr)
 
-Lecture slide 35: the responses to the MIT shock, from t = 0 (the steady state):
+Lecture slide 52: the responses to the MIT shock, from t = 0 (the steady state):
 Z, K, w, Y and C in % deviations, r in percentage points.
 """
 function plot_irf(tr; tmax = 150)
@@ -130,7 +130,7 @@ end
 """
     plot_inequality(tr)
 
-Lecture slide 36: the Gini of wealth for everyone, for the lowest and for the
+Lecture slide 53: the Gini of wealth for everyone, for the lowest and for the
 highest endowment, and the share of households at the borrowing limit, as
 changes from the steady state.
 """
@@ -151,7 +151,7 @@ end
 """
     plot_tax(tr)
 
-Lecture slide 38: the labour tax, then K and w in % from the initial steady
+Lecture slide 55: the labour tax, then K and w in % from the initial steady
 state and r in percentage points, with the final steady state dashed.
 """
 function plot_tax(tr; tmax = 150)
@@ -175,7 +175,7 @@ end
 """
     plot_bkm(K, Y)
 
-Lecture slide 44: capital and output simulated by adding up impulse responses,
+Lecture slide 67: capital and output simulated by adding up impulse responses,
 in % deviations from the steady state.
 """
 function plot_bkm(K, Y)

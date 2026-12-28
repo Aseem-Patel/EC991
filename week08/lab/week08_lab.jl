@@ -56,7 +56,7 @@ end
 md"""
 # Part A: the sequence-space Jacobian
 
-## 1. The economy (slides 3 to 5)
+## 1. The economy (slides 4 to 7)
 
 Week 7's economy, unchanged: ``\beta = 0.96``, ``\gamma = 2``, ``\alpha = 0.33``, ``\delta = 0.05``, seven income states, one period a year, productivity ``Z`` in front of the production function. The steady state is week 7's, with ``r = 0.0377``:
 """
@@ -69,7 +69,7 @@ ss = solve_steady_state(Economy())
 
 # ╔═╡ 09507e30-a09f-5ab9-a569-87ad700fd11d
 md"""
-## 2. Blocks (slides 6 to 8)
+## 2. Blocks (slides 8 to 12)
 
 The economy is two blocks. The **firm block** turns capital and productivity into prices at each date,
 
@@ -114,9 +114,9 @@ dK = -H_K^{-1} H_Z\, dZ .
 
 Everything below is about getting ``H_K`` and ``H_Z``, two ``T \times T`` matrices, quickly.
 
-## 3. The household Jacobian, the direct way (slides 9 to 17)
+## 3. The household Jacobian, the direct way (slides 13 to 28)
 
-The chain rule (slides 9 to 14) needs the household Jacobians, ``J^{A,r}_{t,s} = \partial A_t / \partial r_s``: how the capital households bring into ``t`` responds to the interest rate at ``s``. The direct way raises ``r_s`` by a little and runs the whole household block again, once for each ``s``:
+The chain rule (slides 13 to 23) needs the household Jacobians, ``J^{A,r}_{t,s} = \partial A_t / \partial r_s``: how the capital households bring into ``t`` responds to the interest rate at ``s``. The direct way raises ``r_s`` by a little and runs the whole household block again, once for each ``s``:
 """
 
 # ╔═╡ 20dac4af-386f-52b2-aade-b2170858d8ce
@@ -124,7 +124,7 @@ source("jacobian_direct")
 
 # ╔═╡ ae48bb0a-fec9-5c5e-807b-516df8b1ecef
 md"""
-## 4. The fake news algorithm (slides 18 and 19)
+## 4. The fake news algorithm (slides 29 to 31)
 
 The fake news algorithm gets the same matrix from **one** backward pass. News at date ``s`` that the interest rate will be higher affects households at ``t < s`` only through how far away the news is, ``s - t``. So one pass with the news at the last date ``T`` gives the response to news at every distance. Then:
 
@@ -172,7 +172,7 @@ J = ssj_jacobians(ss, T)
 
 # ╔═╡ 96d56080-e7e4-51b8-a14d-83bd94b295b1
 md"""
-Slide 18's picture: columns of ``J^{A,r}``. A rise in the interest rate at ``s``, known from ``t = 1``. Before ``s``, households start saving in anticipation; at ``s`` the extra interest income jumps assets up; afterwards the extra wealth is slowly spent.
+Slide 29's picture: columns of ``J^{A,r}``. A rise in the interest rate at ``s``, known from ``t = 1``. Before ``s``, households start saving in anticipation; at ``s`` the extra interest income jumps assets up; afterwards the extra wealth is slowly spent.
 """
 
 # ╔═╡ f2bcfbf1-b4f6-5650-86d1-f91cfa256140
@@ -186,7 +186,7 @@ end
 
 # ╔═╡ ed1d3c72-bd27-55c5-bae6-a81cbe128f90
 md"""
-## 5. The chain rule (slides 9 to 14)
+## 5. The chain rule (slides 13 to 23)
 
 The firm block is static, so its Jacobians are diagonal, and the chain rule is two matrix products:
 
@@ -200,7 +200,7 @@ source("ssj_jacobians")
 
 # ╔═╡ 75cb8001-436c-50f8-9ea1-1a1ff8943a48
 md"""
-## 6. The linear impulse response (slide 20)
+## 6. The linear impulse response (slide 32)
 
 Week 7's MIT shock: ``\log Z_1 = \varepsilon``, then ``\log Z_t = \rho_Z \log Z_{t-1}``. To first order ``dZ_t = \log Z_t``, and the response is one linear solve:
 """
@@ -216,7 +216,7 @@ dK = linear_irf(J, log.(Z))
 
 # ╔═╡ 1c359207-8237-593c-ab49-6c4135835852
 md"""
-## 7. The non-linear transition: shooting against Newton (slide 21)
+## 7. The non-linear transition: shooting against Newton (slides 33 and 34)
 
 **Shooting (week 7).** Move the guess part of the way to what households supply, ``K \leftarrow K + \omega H``. Many cheap iterations.
 """
@@ -303,7 +303,7 @@ end
 md"""
 # Part B: continuous time
 
-## 9. The growth model (slides 28, 31 and 35)
+## 9. The growth model (slides 45, 49 and 57)
 
 ```math
 \rho V(k) = \max_c \; u(c) + V'(k) \big( F(k) - \delta k - c \big), \qquad u(c) = \frac{c^{1-\gamma}}{1-\gamma}, \quad F(k) = A k^{\alpha},
@@ -320,7 +320,7 @@ steady_state_capital(m)
 
 # ╔═╡ dbf17912-7afc-5d60-8ba8-a51eac8de55a
 md"""
-## 10. The upwind scheme (slides 36 to 40)
+## 10. The upwind scheme (slides 58 to 64)
 
 Forward and backward differences of ``V`` each give a consumption ``c = (V')^{-1/\gamma}`` and a saving ``s = F(k) - \delta k - c``. Use the forward difference where saving is positive, the backward one where it is negative, and zero saving in between:
 """
@@ -330,7 +330,7 @@ source("upwind")
 
 # ╔═╡ f8baedac-e6d8-5f4b-86fe-e8db89da6d0f
 md"""
-## 11. The explicit method (slide 43)
+## 11. The explicit method (slides 68 and 69)
 
 At each iteration: the policy from ``\mathbf{V}^n``, the HJB discrepancy at each grid point, and a direct update,
 
@@ -355,7 +355,7 @@ source("cfl_step")
 
 # ╔═╡ 27da398a-0f24-5986-8588-da9e446c7266
 md"""
-## 12. The implicit method (slides 41, 42 and 44)
+## 12. The implicit method (slides 65 to 67 and 70 to 72)
 
 Hold the policy fixed and put the new values on the right:
 
@@ -487,7 +487,7 @@ md"""
 2. **Part A.** Set `ρ_Z = 0.97` and `ε_shock = 0.1`. Does the linear error grow or shrink with persistence? Why?
 3. **Part A.** The Jacobian answers any shock to ``Z``. Build a shock that is announced today and arrives in 10 years, `dZ = [zeros(9); 0.01 .* 0.9 .^ (0:T-10)]`, and plot `linear_irf(J, dZ)`. When does capital start to move?
 4. **Part B.** Raise ``\gamma`` to 5 with `Growth(γ = 5.0)`. Does capital converge to ``k^*`` faster or more slowly? Why?
-5. **Part B.** Check the Euler equation of slide 29 on the solution: ``\dot{c}/c = (F'(k) - \delta - \rho)/\gamma``, with ``\dot{c} = c'(k)\, s(k)``. Where on the grid is the error largest?
+5. **Part B.** Check the Euler equation of slides 46 and 47 on the solution: ``\dot{c}/c = (F'(k) - \delta - \rho)/\gamma``, with ``\dot{c} = c'(k)\, s(k)``. Where on the grid is the error largest?
 """
 
 # ╔═╡ Cell order:

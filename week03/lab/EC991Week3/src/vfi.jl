@@ -32,7 +32,7 @@ initial_guess(hh::Household, a, y) = [utility(hh.r * ai + hh.w * yj, hh) / (1 - 
 """
     solve_vfi(hh, a, y, P; step = bellman_step!, tol = 1e-7, maxiter = 1200, kwargs...)
 
-Steps 1 to 4 of VFI (slide 24): start from `initial_guess`, apply `step`
+Steps 1 to 4 of VFI (slide 40): start from `initial_guess`, apply `step`
 (Steps 2 and 3), stop when max |V^{n+1} - V^n| < `tol` (Step 4). `step` is
 `bellman_step!` (grid search) or `bellman_step_interp!` (interpolate, then
 optimise); any keywords are passed on to it. Returns a `Solution`.

@@ -2,7 +2,7 @@
 """
     industry_stats(eq)
 
-The equilibrium's statistics (tutorial slide 12). Prices and the entry margin:
+The equilibrium's statistics (tutorial slides 21 and 22). Prices and the entry margin:
 the price p, the mass of entrants M, the exit threshold z̃. The industry: the
 number of firms Σμ; the entry rate M / Σμ, which equals the exit rate in a
 stationary equilibrium; output Y = Σ y μ, which equals demand D̄ / p; average
@@ -50,7 +50,7 @@ end
 """
     age_profile(eq, A)
 
-What happens to a cohort of entrants as it ages (lecture slides 44 and 45), for a = 0, ..., A:
+What happens to a cohort of entrants as it ages (lecture slides 78 to 80), for a = 0, ..., A:
 `survival`, the share of the cohort still producing at age a; `avg_size`, mean
 production workers of the survivors; `exit_rate`, the share of age-a firms that
 exit at the end of the year.

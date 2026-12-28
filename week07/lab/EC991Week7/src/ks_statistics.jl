@@ -23,7 +23,7 @@ end
 """
     business_cycle_stats(eq)
 
-The columns of slide 30 (Krusell and Smith's Table 2): the mean of K,
+The columns of slide 44 (Krusell and Smith's Table 2): the mean of K,
 corr(C_t, Y_t), the standard deviation of I_t and corr(Y_t, Y_{t-4}), from the
 levels of the simulated series.
 """
@@ -41,7 +41,7 @@ end
 """
     wealth_stats(eq)
 
-The wealth distribution at the end of the simulation (slide 29): the shares of
+The wealth distribution at the end of the simulation (slide 43): the shares of
 wealth held by the top 1, 5, 10, 20 and 30%, the share of households at the
 borrowing limit, and the Gini coefficient. The distribution's mass over assets
 is λ summed over endowments.

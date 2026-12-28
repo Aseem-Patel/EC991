@@ -144,7 +144,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] 
       <li><a href="#household">ks_household.jl: EGM with K in the state</a></li>
       <li><a href="#simulate">ks_simulate.jl: K<sub>t</sub> from a histogram</a></li>
       <li><a href="#loop">ks_equilibrium.jl: a rule that reproduces itself</a></li>
-      <li><a href="#ksresults">Part A results: slides 23 to 30</a></li>
+      <li><a href="#ksresults">Part A results: slides 35 to 44</a></li>
       <li><a href="#shooting">transition.jl: the shooting algorithm</a></li>
       <li><a href="#mit">The MIT shock</a></li>
       <li><a href="#tax">The labour tax reform</a></li>
@@ -187,12 +187,12 @@ git pull</code></pre>
 
 <!-- ================= 2 ================= -->
 <h2 id="idea"><span class="num">PART 2</span>What changes from week 4</h2>
-<p>Production is $Y_t = Z_t K_t^{\alpha} N_t^{1-\alpha}$, so prices depend on $Z_t$ and on capital (lecture slide 3):</p>
+<p>Production is $Y_t = Z_t K_t^{\alpha} N_t^{1-\alpha}$, so prices depend on $Z_t$ and on capital (lecture slides 5 and 6):</p>
 $$r_t + \delta = \alpha Z_t \left(\frac{K_t}{N_t}\right)^{\alpha - 1}, \qquad w_t = (1-\alpha) Z_t \left(\frac{K_t}{N_t}\right)^{\alpha} .$$
-<p>In week 4, $r$ and $w$ were two numbers, fixed for ever. Now a household must know today's prices and forecast tomorrow's, and tomorrow's capital $K_{t+1}$ is the sum of everyone's saving today (slide 10).</p>
+<p>In week 4, $r$ and $w$ were two numbers, fixed for ever. Now a household must know today's prices and forecast tomorrow's, and tomorrow's capital $K_{t+1}$ is the sum of everyone's saving today (slides 15 and 16).</p>
 <ul>
-<li><strong>Part A, the state space (Krusell and Smith).</strong> Put $Z$ and $K$ into the household's state, and let households forecast tomorrow's capital with a log-linear rule (slides 13 and 14). Guess the rule, solve the households, simulate the economy, fit the rule to the simulation, and repeat.</li>
-<li><strong>Part B, the sequence space.</strong> No aggregate uncertainty: the economy is in its steady state when a shock nobody expected arrives (an MIT shock, slide 33). Index prices, policies and the distribution by time, and solve for the whole path at once (slides 39 and 40).</li>
+<li><strong>Part A, the state space (Krusell and Smith).</strong> Put $Z$ and $K$ into the household's state, and let households forecast tomorrow's capital with a log-linear rule (slides 20 to 22). Guess the rule, solve the households, simulate the economy, fit the rule to the simulation, and repeat.</li>
+<li><strong>Part B, the sequence space.</strong> No aggregate uncertainty: the economy is in its steady state when a shock nobody expected arrives (an MIT shock, slide 49). Index prices, policies and the distribution by time, and solve for the whole path at once (slides 56 to 59).</li>
 </ul>
 <div class="tbl"><table>
 <thead><tr><th>Step</th><th>Week 4</th><th>Part A: Krusell–Smith</th><th>Part B: sequence space</th></tr></thead>
@@ -218,30 +218,30 @@ tr = mit_shock(ss; ε = 0.01, ρ_Z = 0.9)         <span class="c"># ... and the 
 <tr><td><code>markov.jl</code></td><td>Rouwenhorst and <code>stationary</code> from week 4; <code>simulate_chain</code></td><td></td></tr>
 <tr><td><code>tools.jl</code></td><td>the asset grid, <code>LinearInterp</code>, <code>bracket</code>, marginal utility, Young's lottery and <code>move_assets!</code>, <code>gini</code>, <code>top_share</code></td><td></td></tr>
 <tr><td colspan="3"><b>Part A: Krusell–Smith</b></td></tr>
-<tr><td><code>ks_economy.jl</code></td><td><code>KSEconomy</code>, <code>employment_transitions</code>, <code>joint_transition</code>, <code>ks_prices</code>, <code>ks_setup</code></td><td>3, 6, 18–22</td></tr>
-<tr><td><code>ks_household.jl</code></td><td><code>forecast_K</code>, <code>ks_egm_step!</code>, <code>solve_ks_household</code>, <code>individual_rule</code></td><td>10, 13, 14, 25</td></tr>
-<tr><td><code>ks_simulate.jl</code></td><td><code>simulate_Z</code>, <code>initial_distribution</code>, <code>simulate_capital</code></td><td>15, 22</td></tr>
-<tr><td><code>ks_equilibrium.jl</code></td><td><code>regress_law_of_motion</code>, <code>solve_krusell_smith</code>, <code>forecast_errors</code></td><td>15–17, 23</td></tr>
-<tr><td><code>ks_statistics.jl</code></td><td><code>aggregate_series</code>, <code>business_cycle_stats</code>, <code>wealth_stats</code></td><td>29, 30</td></tr>
+<tr><td><code>ks_economy.jl</code></td><td><code>KSEconomy</code>, <code>employment_transitions</code>, <code>joint_transition</code>, <code>ks_prices</code>, <code>ks_setup</code></td><td>5, 6, 9, 10, 28 to 33</td></tr>
+<tr><td><code>ks_household.jl</code></td><td><code>forecast_K</code>, <code>ks_egm_step!</code>, <code>solve_ks_household</code>, <code>individual_rule</code></td><td>15, 16, 20 to 22, 38</td></tr>
+<tr><td><code>ks_simulate.jl</code></td><td><code>simulate_Z</code>, <code>initial_distribution</code>, <code>simulate_capital</code></td><td>23, 24, 33</td></tr>
+<tr><td><code>ks_equilibrium.jl</code></td><td><code>regress_law_of_motion</code>, <code>solve_krusell_smith</code>, <code>forecast_errors</code></td><td>23 to 27, 35, 36</td></tr>
+<tr><td><code>ks_statistics.jl</code></td><td><code>aggregate_series</code>, <code>business_cycle_stats</code>, <code>wealth_stats</code></td><td>43, 44</td></tr>
 <tr><td colspan="3"><b>Part B: sequence space</b></td></tr>
-<tr><td><code>aiyagari.jl</code></td><td><code>Economy</code>, <code>prices</code>, <code>income</code>, <code>egm_backward!</code>, <code>solve_steady_state</code></td><td>33, 34, 37</td></tr>
-<tr><td><code>transition.jl</code></td><td><code>backward_pass</code>, <code>forward_pass</code>, <code>solve_transition</code>, <code>mit_shock</code>, <code>tax_reform</code></td><td>33–41</td></tr>
-<tr><td><code>bkm.jl</code></td><td><code>impulse_response</code>, <code>bkm_simulate</code></td><td>42–45</td></tr>
+<tr><td><code>aiyagari.jl</code></td><td><code>Economy</code>, <code>prices</code>, <code>income</code>, <code>egm_backward!</code>, <code>solve_steady_state</code></td><td>49 to 51, 54</td></tr>
+<tr><td><code>transition.jl</code></td><td><code>backward_pass</code>, <code>forward_pass</code>, <code>solve_transition</code>, <code>mit_shock</code>, <code>tax_reform</code></td><td>49 to 61</td></tr>
+<tr><td><code>bkm.jl</code></td><td><code>impulse_response</code>, <code>bkm_simulate</code></td><td>63 to 69</td></tr>
 </tbody>
 </table></div>
 <p>In <code>run/</code>, <code>plotting.jl</code> holds the plotting helpers that the other scripts include.</p>
 
 <!-- ================= 4 ================= -->
 <h2 id="economy"><span class="num">PART 4</span>ks_economy.jl: the 4 × 4 matrix</h2>
-<p>The parameters are the lecture's (slides 18 to 22), one period a quarter: $\beta = 0.99$, log utility, $\alpha = 0.36$, $\delta = 0.025$, $Z \in \{0.99, 1.01\}$ with $P(Z' = Z \mid Z) = 0.875$, and $y \in \{0.25, 1\}$ for the unemployed and the employed. In the code, index 1 is always the low state: <code>z = 1</code> is a recession, <code>j = 1</code> is unemployment.</p>
-<p>The joint chain factors as $P(y', Z' \mid y, Z) = P(y' \mid y, Z, Z')\, P(Z' \mid Z)$. Slides 20 and 21 give the unemployed rows of $P(y' \mid y, Z, Z')$. The employed rows are not given: they follow from aggregate consistency (slide 22). With $u(Z)$ the unemployment rate, 10% in a recession and 4% in a boom, the unemployed tomorrow are the unemployed who stay unemployed plus the employed who lose their jobs:</p>
+<p>The parameters are the lecture's (slides 28 to 33), one period a quarter: $\beta = 0.99$, log utility, $\alpha = 0.36$, $\delta = 0.025$, $Z \in \{0.99, 1.01\}$ with $P(Z' = Z \mid Z) = 0.875$, and $y \in \{0.25, 1\}$ for the unemployed and the employed. In the code, index 1 is always the low state: <code>z = 1</code> is a recession, <code>j = 1</code> is unemployment.</p>
+<p>The joint chain factors as $P(y', Z' \mid y, Z) = P(y' \mid y, Z, Z')\, P(Z' \mid Z)$. Slides 31 and 32 give the unemployed rows of $P(y' \mid y, Z, Z')$. The employed rows are not given: they follow from aggregate consistency (slide 33). With $u(Z)$ the unemployment rate, 10% in a recession and 4% in a boom, the unemployed tomorrow are the unemployed who stay unemployed plus the employed who lose their jobs:</p>
 $$u(Z') = P(y_l \mid y_l, Z, Z')\, u(Z) + P(y_l \mid y_h, Z, Z')\, \big(1 - u(Z)\big) .$$
 <p>That is one equation in one unknown, the job-loss probability:</p>
 <pre><code>function employment_transitions(eco::KSEconomy)
     (; u, stay_unemployed) = eco
     Py = zeros(2, 2, 2, 2)
     for z in 1:2, z′ in 1:2
-        <span class="c"># the unemployed: given on slides 20 and 21</span>
+        <span class="c"># the unemployed: given on slides 31 and 32</span>
         p_ll = stay_unemployed[z, z′]
         Py[1, :, z, z′] = [p_ll, 1 - p_ll]
         <span class="c"># the employed: the job-loss probability that keeps the unemployment rate at u(Z')</span>
@@ -259,7 +259,7 @@ end</code></pre>
 <tr><td>$Z = Z_h$</td><td>$(0.10 - 0.75 \times 0.04) / 0.96 = 0.0729$</td><td>$(0.04 - \tfrac13 \times 0.04) / 0.96 = 0.0278$</td></tr>
 </tbody>
 </table></div>
-<p><code>joint_transition(eco)</code> multiplies the two factors into the $4 \times 4$ matrix of slide 6. The code never uses it, but the tests check the adding-up condition on it: summing a row over $y'$ gives $P(Z' \mid Z)$, whatever $y$ is. Labour depends on $Z$ alone (slide 10): $N(Z_l) = 0.1 \times 0.25 + 0.9 = 0.925$ and $N(Z_h) = 0.97$. Prices come from the firm:</p>
+<p><code>joint_transition(eco)</code> multiplies the two factors into the $4 \times 4$ matrix of slides 9 and 10. The code never uses it, but the tests check the adding-up condition on it: summing a row over $y'$ gives $P(Z' \mid Z)$, whatever $y$ is. Labour depends on $Z$ alone (slides 15 and 16): $N(Z_l) = 0.1 \times 0.25 + 0.9 = 0.925$ and $N(Z_h) = 0.97$. Prices come from the firm:</p>
 <pre><code>function ks_prices(Z, K, N, eco::KSEconomy)
     (; α, δ) = eco
     r = α * Z * (K / N)^(α - 1) - δ
@@ -270,10 +270,10 @@ end</code></pre>
 
 <!-- ================= 5 ================= -->
 <h2 id="household"><span class="num">PART 5</span>ks_household.jl: EGM with K in the state</h2>
-<p>The approximate problem of slide 14 replaces the distribution $\Lambda$ by aggregate capital $K$:</p>
+<p>The approximate problem of slide 22 replaces the distribution $\Lambda$ by aggregate capital $K$:</p>
 $$V(a, y;\, Z, K) = \max_{a' \ge 0} \Big[ u(c) + \beta \sum_{y'} \sum_{Z'} V(a', y';\, Z', K')\, P(y', Z' \mid y, Z) \Big], \qquad \log K' = \theta_{0Z} + \theta_{1Z} \log K .$$
 <pre><code>forecast_K(K, z, θ) = exp(θ[1, z] + θ[2, z] * log(K))</code></pre>
-<p><code>θ</code> is a $2 \times 2$ matrix: column <code>z</code> holds $(\theta_{0Z}, \theta_{1Z})$. The household is solved by week 4's endogenous grid method, with the Euler equation of slide 10:</p>
+<p><code>θ</code> is a $2 \times 2$ matrix: column <code>z</code> holds $(\theta_{0Z}, \theta_{1Z})$. The household is solved by week 4's endogenous grid method, with the Euler equation of slides 15 and 16:</p>
 $$u'(c) = \beta\, \mathbb{E}\Big[ u'(c')\, \big(1 + r(Z', K')\big) \,\Big|\, y, Z \Big] .$$
 <p>The policy now lives on a four-dimensional grid, <code>c[i, j, z, k]</code> at $(a_i, y_j, Z_z, K_k)$: $100 \times 2 \times 2 \times 7$ points. Two things are new. Tomorrow's capital $K'$ comes from the rule and is off the $K$ grid, so tomorrow's consumption is interpolated between the two nearest $K$ points. And tomorrow's return $R'$ depends on $Z'$, so it sits inside the expectation.</p>
 <pre><code>function ks_egm_step!(c1, apol, c0, θ, eco::KSEconomy, s)
@@ -331,7 +331,7 @@ end</code></pre>
 
 <!-- ================= 6 ================= -->
 <h2 id="simulate"><span class="num">PART 6</span>ks_simulate.jl: K<sub>t</sub> from a histogram</h2>
-<p>Slide 15 simulates a panel of households and averages their assets. The code uses week 4's histogram instead: the distribution $\lambda_t$ on a 1,000-point asset grid, moved forward by Young's lottery. It is the panel with infinitely many households. The simulated $K_t$ then has no sampling noise, so the regression sees only the economy's own dynamics, and the unemployment rate is exactly $u(Z_t)$ at every date.</p>
+<p>Slide 23 simulates a panel of households and averages their assets. The code uses week 4's histogram instead: the distribution $\lambda_t$ on a 1,000-point asset grid, moved forward by Young's lottery. It is the panel with infinitely many households. The simulated $K_t$ then has no sampling noise, so the regression sees only the economy's own dynamics, and the unemployment rate is exactly $u(Z_t)$ at every date.</p>
 <pre><code>function simulate_capital(sol::KSSolution, zpath, eco::KSEconomy, s; λ_start)
     (; a_dist, Kgrid, Py) = s
     gd = policy_on_dist(sol, s)
@@ -357,12 +357,12 @@ end</code></pre>
 <ul>
 <li><strong>The shocks are drawn once.</strong> <code>simulate_Z</code> draws 11,000 quarters of $Z_t$ from a fixed seed, and every iteration of the algorithm uses that same path. With new shocks each time, $\theta$ would move with the draws and might never settle.</li>
 <li><strong>The start.</strong> Every simulation starts with all households holding the representative agent's capital, 35.995. The first 1,000 quarters are thrown away, while the wealth distribution spreads out.</li>
-<li><strong>Consistency again.</strong> <code>mul!(λ, μ, view(Py, :, :, z, zpath[t+1]))</code> moves endowments with the probabilities for the pair $(Z_t, Z_{t+1})$. Because the employed rows came from slide 22, the unemployed share lands exactly on $u(Z_{t+1})$. The tests check it at every date.</li>
+<li><strong>Consistency again.</strong> <code>mul!(λ, μ, view(Py, :, :, z, zpath[t+1]))</code> moves endowments with the probabilities for the pair $(Z_t, Z_{t+1})$. Because the employed rows came from slide 33, the unemployed share lands exactly on $u(Z_{t+1})$. The tests check it at every date.</li>
 </ul>
 
 <!-- ================= 7 ================= -->
 <h2 id="loop"><span class="num">PART 7</span>ks_equilibrium.jl: a rule that reproduces itself</h2>
-<p>For each $Z$, regress $\log K_{t+1}$ on $\log K_t$ over the dates with $Z_t = Z$ (slides 15 and 16):</p>
+<p>For each $Z$, regress $\log K_{t+1}$ on $\log K_t$ over the dates with $Z_t = Z$ (slides 23 to 25):</p>
 <pre><code>function regress_law_of_motion(K, zpath, T_burn)
     θ, R2, σ = zeros(2, 2), zeros(2), zeros(2)
     for z in 1:2
@@ -378,7 +378,7 @@ end</code></pre>
     end
     return θ, R2, σ
 end</code></pre>
-<p>The loop of slide 15, with slide 17's first guess, $\theta_{0Z} = \log K_{ss}$ and $\theta_{1Z} = 0$: households first believe capital never moves.</p>
+<p>The loop of slides 23 and 24, with slide 26's first guess, $\theta_{0Z} = \log K_{ss}$ and $\theta_{1Z} = 0$: households first believe capital never moves.</p>
 <pre><code>function solve_krusell_smith(eco::KSEconomy = KSEconomy(); θ_start = nothing, ω = 0.3, tol = 1e-6,
                              maxiter = 200, callback = (n, θ, d) -&gt; nothing)
     s = ks_setup(eco)
@@ -416,8 +416,8 @@ end</code></pre>
 <div class="callout warn"><span class="tag">Dampening</span><p>With $\omega = 0.3$ the rule converges in 30 iterations. With $\omega = 0.5$ it zigzags between two values and needs 60. With $\omega = 0.7$ it does not converge in 200. If the distance stops falling, lower $\omega$.</p></div>
 
 <!-- ================= 8 ================= -->
-<h2 id="ksresults"><span class="num">PART 8</span>Part A results: slides 23 to 30</h2>
-<h3>The law of motion (slide 23)</h3>
+<h2 id="ksresults"><span class="num">PART 8</span>Part A results: slides 35 to 44</h2>
+<h3>The law of motion (slides 35 and 36)</h3>
 <div class="tbl"><table>
 <thead><tr><th></th><th>$\theta_{0Z}$</th><th>$\theta_{1Z}$</th><th>$R^2$</th><th>s.d. of residuals</th></tr></thead>
 <tbody>
@@ -427,14 +427,14 @@ end</code></pre>
 <tr><td>Recession, Krusell and Smith</td><td>0.085</td><td>0.965</td><td>0.999998</td><td>0.0036%</td></tr>
 </tbody>
 </table></div>
-<p>The slopes match theirs to the third decimal; the intercepts differ because $K$ is in different units (Part 4). Quasi-aggregation holds: the rule explains all but a millionth of the variation in $K'$. The rule must also forecast far ahead. <code>forecast_errors(eq)</code> starts from the actual $K$ and iterates the rule forward, looking only at the shocks. One hundred quarters (25 years) ahead, the forecast is off by 0.033% on average and by 0.13% at worst, close to slide 23's 0.1%.</p>
+<p>The slopes match theirs to the third decimal; the intercepts differ because $K$ is in different units (Part 4). Quasi-aggregation holds: the rule explains all but a millionth of the variation in $K'$. The rule must also forecast far ahead. <code>forecast_errors(eq)</code> starts from the actual $K$ and iterates the rule forward, looking only at the shocks. One hundred quarters (25 years) ahead, the forecast is off by 0.033% on average and by 0.13% at worst, close to slide 36's 0.1%.</p>
 <figure><img src="week07_code_guide_aggregate.png" alt="Tomorrow's aggregate capital against today's, for K between 34.3 and 38.2. The simulated pairs for booms lie on a line just above the 45-degree line, and those for recessions on a line just below it. Both law-of-motion lines pass exactly through their dots."></figure>
-<p>Slide 24, from <code>plot_aggregate_rule</code>. In a boom, capital grows at every $K$ in the simulation; in a recession it shrinks. The boom line crosses the 45° line at $K = 38.4$, the level capital would reach if the boom lasted for ever, and the recession line at 33.9: capital moves back and forth between the two, and the simulation stays between 34.3 and 38.2. The dots are the 10,000 simulated pairs $(K_t, K_{t+1})$, and they lie on the lines.</p>
-<h3>Individual decision rules (slide 25)</h3>
+<p>Slide 37, from <code>plot_aggregate_rule</code>. In a boom, capital grows at every $K$ in the simulation; in a recession it shrinks. The boom line crosses the 45° line at $K = 38.4$, the level capital would reach if the boom lasted for ever, and the recession line at 33.9: capital moves back and forth between the two, and the simulation stays between 34.3 and 38.2. The dots are the 10,000 simulated pairs $(K_t, K_{t+1})$, and they lie on the lines.</p>
+<h3>Individual decision rules (slide 38)</h3>
 <p><code>individual_rule(eq.sol, eq.s, j, z, K)</code> reads off $a' = g_a(a, y_j;\, Z_z, K)$ at any $K$:</p>
 <figure><img src="week07_code_guide_individual.png" alt="Two panels of tomorrow's assets against today's. Left, assets up to 80: four almost straight, parallel lines; the employed save more than the unemployed, and recession lines are hard to tell from boom lines. Right, a zoom on assets below 5.4: the employed lines are straight; the unemployed lines are zero below about 0.3 to 0.5 and bend upwards before becoming straight."></figure>
-<p>Away from zero the rules are straight lines with the same slope: every household saves the same share of an extra unit of wealth. Then aggregate saving depends on the distribution only through its mean, which is why $K$ alone forecasts $K'$ so well (slide 26). The bend sits near the borrowing limit, where poor unemployed households run their assets down to zero; they hold too little capital to move the aggregate.</p>
-<h3>Wealth and the business cycle (slides 29 and 30)</h3>
+<p>Away from zero the rules are straight lines with the same slope: every household saves the same share of an extra unit of wealth. Then aggregate saving depends on the distribution only through its mean, which is why $K$ alone forecasts $K'$ so well (slide 39). The bend sits near the borrowing limit, where poor unemployed households run their assets down to zero; they hold too little capital to move the aggregate.</p>
+<h3>Wealth and the business cycle (slides 43 and 44)</h3>
 <div class="tbl"><table>
 <thead><tr><th></th><th>Top 1%</th><th>Top 5%</th><th>Top 10%</th><th>Top 20%</th><th>Top 30%</th><th>Gini</th></tr></thead>
 <tbody>
@@ -450,11 +450,11 @@ end</code></pre>
 <tr><td>Krusell and Smith, incomplete markets</td><td>11.61</td><td>0.701</td><td>0.030</td><td>0.481</td></tr>
 </tbody>
 </table></div>
-<p>Mean capital and the standard deviation of investment are in units of $K$, so they are larger than Krusell and Smith's. The correlations are unit-free and close to theirs. Wealth is far less concentrated than in the data: with one discount factor, income risk alone cannot make anyone very rich. That is the point of the stochastic-$\beta$ model on slide 28.</p>
+<p>Mean capital and the standard deviation of investment are in units of $K$, so they are larger than Krusell and Smith's. The correlations are unit-free and close to theirs. Wealth is far less concentrated than in the data: with one discount factor, income risk alone cannot make anyone very rich. That is the point of the stochastic-$\beta$ model on slides 41 and 42.</p>
 
 <!-- ================= 9 ================= -->
 <h2 id="shooting"><span class="num">PART 9</span>transition.jl: the shooting algorithm</h2>
-<p>Part B uses the week 4 economy as it was ($\beta = 0.96$, $\gamma = 2$, $\alpha = 0.33$, $\delta = 0.05$, seven income states, one period a year), with productivity $Z$ in front of the production function and a labour tax $\tau$ whose revenue goes back as a lump sum (slide 37). In the steady state $Z = 1$ and $\tau = 0$, and <code>solve_steady_state</code> is week 4's bisection on $r$. It gives week 4's answer, $r = 0.037659$, with $K = 7.42486$.</p>
+<p>Part B uses the week 4 economy as it was ($\beta = 0.96$, $\gamma = 2$, $\alpha = 0.33$, $\delta = 0.05$, seven income states, one period a year), with productivity $Z$ in front of the production function and a labour tax $\tau$ whose revenue goes back as a lump sum (slide 54). In the steady state $Z = 1$ and $\tau = 0$, and <code>solve_steady_state</code> is week 4's bisection on $r$. It gives week 4's answer, $r = 0.037659$, with $K = 7.42486$.</p>
 <p>Along a transition, today's return $R_t$ and tomorrow's $R_{t+1}$ differ. That is the one change to week 4's EGM step:</p>
 $$u'(\tilde c) = \beta R_{t+1} \sum_m P[j, m]\, u'\big(c_{t+1}(a'_i, y_m)\big), \qquad \hat a = \frac{\tilde c + a'_i - \big((1 - \tau_t) w_t y_j + \tau_t w_t N\big)}{R_t} .$$
 <pre><code>function egm_backward!(c, apol, c′, R′, R, inc, a, P, β, γ)
@@ -476,7 +476,7 @@ $$u'(\tilde c) = \beta R_{t+1} \sum_m P[j, m]\, u'\big(c_{t+1}(a'_i, y_m)\big), 
     end
     return c, apol
 end</code></pre>
-<p>The algorithm of slides 39 and 40. Step (ii): guess the capital path. $K_1$ is fixed by the initial distribution, because capital is chosen the period before, and $K_T$ is the final steady state's. Prices follow from the guess. Step (iii): households backwards, from the final steady state's policy at $T$:</p>
+<p>The algorithm of slides 56 to 59. Step (ii): guess the capital path. $K_1$ is fixed by the initial distribution, because capital is chosen the period before, and $K_T$ is the final steady state's. Prices follow from the guess. Step (iii): households backwards, from the final steady state's policy at $T$:</p>
 <pre><code>function backward_pass(K, Z, τ, ss1::SteadyState)
     (; β, γ, α, δ) = ss1.eco
     (; y, P, N, a) = ss1.s
@@ -548,19 +548,19 @@ end</code></pre>
 
 <!-- ================= 10 ================= -->
 <h2 id="mit"><span class="num">PART 10</span>The MIT shock</h2>
-<p>At $t = 1$, $\log Z_1 = 0.01$, and the shock dies out at rate $\rho_Z = 0.9$ (slide 33). The transition starts and ends in the same steady state:</p>
+<p>At $t = 1$, $\log Z_1 = 0.01$, and the shock dies out at rate $\rho_Z = 0.9$ (slide 49). The transition starts and ends in the same steady state:</p>
 <pre><code>function mit_shock(ss::SteadyState; ε = 0.01, ρ_Z = 0.9, T = 300, kwargs...)
     Z = ss.eco.Z .* exp.(ε .* ρ_Z .^ (0:T-1))
     τ = fill(ss.eco.τ, T)
     return solve_transition(ss, ss, Z, τ; kwargs...)
 end</code></pre>
 <figure><img src="week07_code_guide_irf.png" alt="Six panels over 150 years. Productivity jumps 1% at t = 1 and decays. Capital starts at zero, rises to a peak of 0.8% at t = 13, then falls back. The interest rate jumps 0.09 percentage points, turns negative near t = 8, reaches -0.03 near t = 20, and returns. The wage and output jump 1% and decay more slowly than productivity. Consumption jumps 0.46% and peaks at 0.55% a few years later."></figure>
-<p>Slide 35, from <code>run/mit_shock.jl</code>. Capital cannot move at $t = 1$: it was chosen at $t = 0$, when nobody expected the shock. Households save part of the extra income, so capital builds up for 13 years, to 0.8% above the steady state. Consumption jumps by less than income (0.46% against 1.0%) and keeps rising while capital does. Once productivity has faded, the extra capital pushes the interest rate below its steady-state value. <code>run/mit_shock.jl</code> also draws slide 36: the Gini of wealth falls by about 0.0014 and the share of households at the borrowing limit by about 0.1 percentage points, because the shock raises everyone's wage.</p>
-<div class="callout warn"><span class="tag">Dampening and the last date (slide 41)</span><p>With $\omega = 0.2$ the transition converges in 61 iterations. With $\omega = 0.5$ the distance cycles between 13.6 and 51 for ever: run <code>run/mit_shock.jl 0.5</code> to see it. Then check the last transition: $K^s_T - K_T = -3 \times 10^{-5}$ at $T = 300$. Capital dips slightly below its steady state after the hump and returns slowly, so the gap halves only about every 55 years. It is 0.0004% of $K$, small enough here. If it is not small, raise $T$.</p></div>
+<p>Slide 52, from <code>run/mit_shock.jl</code>. Capital cannot move at $t = 1$: it was chosen at $t = 0$, when nobody expected the shock. Households save part of the extra income, so capital builds up for 13 years, to 0.8% above the steady state. Consumption jumps by less than income (0.46% against 1.0%) and keeps rising while capital does. Once productivity has faded, the extra capital pushes the interest rate below its steady-state value. <code>run/mit_shock.jl</code> also draws slide 53: the Gini of wealth falls by about 0.0014 and the share of households at the borrowing limit by about 0.1 percentage points, because the shock raises everyone's wage.</p>
+<div class="callout warn"><span class="tag">Dampening and the last date (slide 60)</span><p>With $\omega = 0.2$ the transition converges in 61 iterations. With $\omega = 0.5$ the distance cycles between 13.6 and 51 for ever: run <code>run/mit_shock.jl 0.5</code> to see it. Then check the last transition: $K^s_T - K_T = -3 \times 10^{-5}$ at $T = 300$. Capital dips slightly below its steady state after the hump and returns slowly, so the gap halves only about every 55 years. It is 0.0004% of $K$, small enough here. If it is not small, raise $T$.</p></div>
 
 <!-- ================= 11 ================= -->
 <h2 id="tax"><span class="num">PART 11</span>The labour tax reform</h2>
-<p>Slide 37: the economy is in its steady state with $\tau = 0$, and at $t = 1$ the labour tax rises to 0.2 for ever. The revenue goes back to everyone as the same lump sum, $T = \tau w N$. Now two steady states are needed, and the transition goes from one to the other:</p>
+<p>Slide 54: the economy is in its steady state with $\tau = 0$, and at $t = 1$ the labour tax rises to 0.2 for ever. The revenue goes back to everyone as the same lump sum, $T = \tau w N$. Now two steady states are needed, and the transition goes from one to the other:</p>
 <pre><code>function tax_reform(ss0::SteadyState, ss1::SteadyState; T = 300, kwargs...)
     Z = fill(ss1.eco.Z, T)
     τ = fill(ss1.eco.τ, T)
@@ -575,11 +575,11 @@ end</code></pre>
 </tbody>
 </table></div>
 <figure><img src="week07_code_guide_tax.png" alt="Four panels over 150 years. The labour tax steps from 0 to 0.2 at t = 1. Capital falls smoothly towards -2.35%, the interest rate rises towards +0.14 percentage points, and the wage falls towards -0.78%; each line approaches its new steady state, shown dashed."></figure>
-<p>Slide 38. The tax with a lump-sum transfer is insurance: it takes from high incomes and gives to low ones. Households face less risk, so they save less for precautionary reasons, and capital falls. The economy covers half of the way to the new steady state by year 13 and 90% by year 41.</p>
+<p>Slide 55. The tax with a lump-sum transfer is insurance: it takes from high incomes and gives to low ones. Households face less risk, so they save less for precautionary reasons, and capital falls. The economy covers half of the way to the new steady state by year 13 and 90% by year 41.</p>
 
 <!-- ================= 12 ================= -->
 <h2 id="bkm"><span class="num">PART 12</span>bkm.jl: from one shock to many</h2>
-<p>Slide 43: record the response at each horizon per unit of shock, then add up the effects of a sequence of shocks.</p>
+<p>Slides 65 and 66: record the response at each horizon per unit of shock, then add up the effects of a sequence of shocks.</p>
 <pre><code>impulse_response(x, x̄, ε) = (x .- x̄) ./ ε
 
 function bkm_simulate(h, ε)
@@ -589,7 +589,7 @@ function bkm_simulate(h, ε)
     end
     return x
 end</code></pre>
-<p>This works only if responses scale with the shock and do not depend on its sign (slide 42). <code>run/bkm_simulation.jl</code> solves the MIT shock three times and compares capital's response per unit of shock:</p>
+<p>This works only if responses scale with the shock and do not depend on its sign (slides 63 and 64). <code>run/bkm_simulation.jl</code> solves the MIT shock three times and compares capital's response per unit of shock:</p>
 <div class="tbl"><table>
 <thead><tr><th>Horizon $s$</th><th>$\varepsilon = +0.01$</th><th>$\varepsilon = -0.01$</th><th>$\varepsilon = +0.05$</th></tr></thead>
 <tbody>
@@ -601,17 +601,17 @@ end</code></pre>
 </table></div>
 <p>Close to linear, but not exactly: a five-times-larger shock moves capital 2.3% more per unit. Then 200 years of shocks with $\sigma_\varepsilon = 0.01$:</p>
 <figure><img src="week07_code_guide_bkm.png" alt="Capital and output over 200 years, in % deviations from the steady state. Output is jagged and capital smooth and lagging behind it; both swing between about +4% and -12%."></figure>
-<p>Slide 44. Each path is a weighted sum of past shocks: once the impulse response is known, no further equilibrium has to be solved. That is the strength of the method (slide 45). Its weakness is that the responses come from a world where households expect no more shocks: aggregate risk has no effect on their saving.</p>
+<p>Slide 67. Each path is a weighted sum of past shocks: once the impulse response is known, no further equilibrium has to be solved. That is the strength of the method (slides 68 and 69). Its weakness is that the responses come from a world where households expect no more shocks: aggregate risk has no effect on their saving.</p>
 
 <!-- ================= 13 ================= -->
 <h2 id="run"><span class="num">PART 13</span>Run it: scripts, the REPL, tests</h2>
 <p>From inside <code>ec991-work/week07/EC991Week7</code>:</p>
 <pre><code>julia --project=. -e "using Pkg; Pkg.instantiate()"   <span class="c"># once</span>
-julia --project=. run/solve_krusell_smith.jl          <span class="c"># Part A: slides 23 to 30, graphs for slides 24 and 25</span>
-julia --project=. run/mit_shock.jl                    <span class="c"># Part B: the MIT shock, slides 35 and 36</span>
+julia --project=. run/solve_krusell_smith.jl          <span class="c"># Part A: slides 35 to 44, graphs for slides 37 and 38</span>
+julia --project=. run/mit_shock.jl                    <span class="c"># Part B: the MIT shock, slides 52 and 53</span>
 julia --project=. run/mit_shock.jl 0.5                <span class="c"># the same with ω = 0.5: watch it fail</span>
-julia --project=. run/labour_tax.jl                   <span class="c"># the tax reform, slide 38</span>
-julia --project=. run/bkm_simulation.jl               <span class="c"># linearity, then slide 44</span>
+julia --project=. run/labour_tax.jl                   <span class="c"># the tax reform, slide 55</span>
+julia --project=. run/bkm_simulation.jl               <span class="c"># linearity, then slide 67</span>
 julia --project=. -e "using Pkg; Pkg.test()"          <span class="c"># the checks</span></code></pre>
 <div class="callout warn"><span class="tag">Be patient</span><p><code>run/solve_krusell_smith.jl</code> takes about a minute: 30 household solves and 30 simulations of 11,000 quarters. Each transition in Part B takes several seconds. The scripts print as they go.</p></div>
 <h3>In the REPL</h3>
@@ -641,7 +641,7 @@ tr = tax_reform(ss, solve_steady_state(Economy(τ = 0.4)))</code></pre>
 </table></div>
 <h3>The tests</h3>
 <pre><code>julia --project=. -e "using Pkg; Pkg.test()"</code></pre>
-<p>They check the $4 \times 4$ matrix against slides 20 to 22 (the unemployed rows, an employed row worked by hand, adding up, consistency), that factor payments exhaust output, and that the histogram keeps unemployment at $u(Z_t)$ at every date. For Krusell–Smith, on a shorter simulation: that the rule has converged with $R^2$ near one and slopes below one, that simulated $K$ stays inside its grid, that saving rises with assets and with employment, and that the borrowing limit binds only for poor households. For Part B: that the steady state is week 4's and is a fixed point of the EGM step, that a zero shock gives no transition, that the MIT transition clears the asset and goods markets at every date and returns to the steady state, that capital falls monotonically after the tax reform, and that adding up impulse responses is exact for single shocks and close to the nonlinear answer for a shock of the opposite sign. The last line should say <code>tests passed</code>.</p>
+<p>They check the $4 \times 4$ matrix against slides 31 to 33 (the unemployed rows, an employed row worked by hand, adding up, consistency), that factor payments exhaust output, and that the histogram keeps unemployment at $u(Z_t)$ at every date. For Krusell–Smith, on a shorter simulation: that the rule has converged with $R^2$ near one and slopes below one, that simulated $K$ stays inside its grid, that saving rises with assets and with employment, and that the borrowing limit binds only for poor households. For Part B: that the steady state is week 4's and is a fixed point of the EGM step, that a zero shock gives no transition, that the MIT transition clears the asset and goods markets at every date and returns to the steady state, that capital falls monotonically after the tax reform, and that adding up impulse responses is exact for single shocks and close to the nonlinear answer for a shock of the opposite sign. The last line should say <code>tests passed</code>.</p>
 
 <!-- ================= 14 ================= -->
 <h2 id="checklist"><span class="num">PART 14</span>Checklist and common problems</h2>
@@ -650,7 +650,7 @@ tr = tax_reform(ss, solve_steady_state(Economy(τ = 0.4)))</code></pre>
   <li><input type="checkbox" id="w7-copy"><label for="w7-copy">Copied the lab folder into <code>ec991-work</code> and committed it</label></li>
   <li><input type="checkbox" id="w7-inst"><label for="w7-inst"><code>Pkg.instantiate()</code> finished without errors</label></li>
   <li><input type="checkbox" id="w7-ks"><label for="w7-ks"><code>run/solve_krusell_smith.jl</code> ends with slopes 0.9636 and 0.9654 and $R^2$ above 0.99999</label></li>
-  <li><input type="checkbox" id="w7-fig"><label for="w7-fig"><code>ks_aggregate_rule.png</code> and <code>ks_individual_rules.png</code> look like slides 24 and 25</label></li>
+  <li><input type="checkbox" id="w7-fig"><label for="w7-fig"><code>ks_aggregate_rule.png</code> and <code>ks_individual_rules.png</code> look like slides 37 and 38</label></li>
   <li><input type="checkbox" id="w7-mit"><label for="w7-mit"><code>run/mit_shock.jl</code> starts from $r = 0.037659$ and capital peaks 0.805% above it</label></li>
   <li><input type="checkbox" id="w7-tax"><label for="w7-tax"><code>run/labour_tax.jl</code> shows capital falling 2.35% to the new steady state</label></li>
   <li><input type="checkbox" id="w7-bkm"><label for="w7-bkm"><code>run/bkm_simulation.jl</code> wrote <code>bkm_simulation.png</code></label></li>
@@ -664,7 +664,7 @@ tr = tax_reform(ss, solve_steady_state(Economy(τ = 0.4)))</code></pre>
 <tr><td>The Krusell–Smith distance stops falling and zigzags</td><td>Dampening too weak: lower <code>ω</code>, as in <code>solve_krusell_smith(eco; ω = 0.2)</code>.</td></tr>
 <tr><td>The transition's distance cycles or grows</td><td>The same in Part B: lower <code>ω</code> in <code>mit_shock(ss; ω = 0.1)</code>. It converges more slowly, but it converges.</td></tr>
 <tr><td>A low $R^2$ after you change a parameter</td><td>Check that simulated $K$ stays inside the $K$ grid: outside it the rule is clamped. Widen <code>K_band</code>.</td></tr>
-<tr><td>Your $\theta_{0Z}$ is not 0.095 as on slide 23</td><td>Expected: $K$ is in different units (Part 4). Compare the slopes.</td></tr>
+<tr><td>Your $\theta_{0Z}$ is not 0.095 as on slide 35</td><td>Expected: $K$ is in different units (Part 4). Compare the slopes.</td></tr>
 <tr><td><code>end_gap</code> is not small</td><td>$T$ is too short for the economy to settle. Raise it: <code>mit_shock(ss; T = 500)</code>.</td></tr>
 <tr><td>The first run is much slower than the second</td><td>Julia compiles on first use. Time the second call, in the same REPL session.</td></tr>
 <tr><td>The run scripts are slow on a many-core machine</td><td>Small matrices and many BLAS threads. The scripts call <code>BLAS.set_num_threads(1)</code>; do the same in the REPL.</td></tr>

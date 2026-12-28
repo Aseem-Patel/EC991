@@ -2,7 +2,7 @@
 """
     Industry(; η, β, c_e, c_f, D̄, ρ, σ, logz_mean, n_z, m, entrants, μ_g, σ_g)
 
-The parameters of the dynamic model (lecture slide 41):
+The parameters of the dynamic model (lecture slides 71 and 72):
 technology y = z n^η; firms discount by β; entry costs c_e and the per-period
 fixed cost c_f, both in units of labour; demand D(p) = D̄ / p; log productivity
 an AR(1), log z' - logz_mean = ρ (log z - logz_mean) + σ ε, discretised by
@@ -32,7 +32,7 @@ end
 """
     setup(ind)
 
-The objects that stay fixed as the price is updated (slide 34): the productivity
+The objects that stay fixed as the price is updated (slide 57): the productivity
 grid z, the transition matrix F (F[i, j] = Pr(z' = z_j | z = z_i)) and the
 entrants' probabilities g over the same grid.
 """
@@ -49,7 +49,7 @@ end
 """
     static_decisions(p, z; η, c_f, w = 1.0)
 
-The incumbent's static problem at price p (slide 26): π = max_n p z n^η - w n - w c_f.
+The incumbent's static problem at price p (slides 44 and 45): π = max_n p z n^η - w n - w c_f.
 The first-order condition η p z n^(η-1) = w gives
 
     n = (η p z / w)^(1/(1-η)),   y = z n^η,   π = p y - w n - w c_f.

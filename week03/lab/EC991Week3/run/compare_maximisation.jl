@@ -1,4 +1,4 @@
-# The maximisation done two ways (slides 25 to 33), at the lab default: brute-force grid
+# The maximisation done two ways (slides 41 to 55), at the lab default: brute-force grid
 # search, and interpolate-then-optimise with linear or cubic spline interpolation and Brent's
 # method. Draws one column of V interpolated both ways, the objective φ(a') at one state with
 # the two choices marked, and the three saving policies; prints the gaps between them and the
@@ -17,7 +17,7 @@ sol_cub = solve_vfi(hh, a, y, P; step = bellman_step_interp!, interp = :cubic)
 
 # ---------------------------------------------------------------- one column of V, two interpolants
 # Seven stored points of V(·, y_1) on [0, 6], read off the converged 300-point solution, which
-# stands in for the truth between them (slides 28 and 29).
+# stands in for the truth between them (slides 45 to 48).
 truth = CubicSpline(a, sol_cub.V[:, 1])
 xs = collect(range(0, 6; length = 7))
 vs = truth.(xs)

@@ -127,7 +127,7 @@ window.MathJax = { tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] 
 
 <div class="wrap">
 <div class="prose">
-<div class="eyebrow">EC991 week 2 lab, finite horizon: slides 14 to 16</div>
+<div class="eyebrow">EC991 week 2 lab, finite horizon: slides 20 to 26</div>
 <h1>Backward induction, one period at a time</h1>
 
 <p>The household now lives for $T$ periods and income $y_t$ can change with the date. The problem looks different at every date, because the horizon gets shorter, so the value function carries a date:</p>
@@ -267,7 +267,7 @@ cpol = [y[t] + R * a[i] - apol[i, t] for i in 1:na, t in 1:T]   # c_t(a_i)</pre>
   const PROBLEMS = {
     const:  { beta: 1 / 1.05, R: 1.03, gamma: 2, phi: 0.02, amin: -0.02, amax: 3, inc: T => Array(T).fill(1), text: '$\\beta = 1/1.05$, $R = 1.03$, $\\gamma = 2$, $y_t = 1$ at every date, grid on $[-0.02, 3]$.' },
     retire: { beta: 1 / 1.05, R: 1.03, gamma: 2, phi: 0.02, amin: -0.02, amax: 3, inc: T => Array.from({ length: T }, (_, t) => t === T - 1 ? 0.2 : 1), text: '$\\beta = 1/1.05$, $R = 1.03$, $\\gamma = 2$, $y_t = 1$ until $T-1$ and $y_T = 0.2$, grid on $[-0.02, 3]$. Watch the household save for the last period.' },
-    cake:   { beta: 0.95, R: 1, gamma: 1, phi: 0, amin: 0, amax: 1, inc: T => Array(T).fill(0), text: '$\\beta = 0.95$, $R = 1$, $u = \\log$, $y_t = 0$, grid on $[0, 1]$. The closed form is $c_t = \\frac{1-\\beta}{1-\\beta^{T-t+1}}\\, a_t$ (slide 16).' }
+    cake:   { beta: 0.95, R: 1, gamma: 1, phi: 0, amin: 0, amax: 1, inc: T => Array(T).fill(0), text: '$\\beta = 0.95$, $R = 1$, $u = \\log$, $y_t = 0$, grid on $[0, 1]$. The closed form is $c_t = \\frac{1-\\beta}{1-\\beta^{T-t+1}}\\, a_t$ (slide 25).' }
   };
   let prob = 'const', na = 7, T = 4, P, a = [], y = [], V = [], pol = [], cells = null, tcur = null, sel = null, i0 = 6;
 

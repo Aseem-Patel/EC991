@@ -256,7 +256,7 @@ savefig(p, joinpath(figdir, "week03_interp_nodes.pdf"))
 # The lab default solved by interpolate-then-optimise (linear + Brent): the value function,
 # the saving policy and the consumption policy, one line per income level, as PNGs next to
 # the code guide (Week-3/Tutorial/). Grid search gives the same shapes with jumps where the
-# grid is coarse (slide 25), which would hide them here.
+# grid is coarse (slide 41), which would hide them here.
 guidedir = normpath(joinpath(@__DIR__, "..", ".."))
 hh = Household()
 a = asset_grid(300, 50.0)

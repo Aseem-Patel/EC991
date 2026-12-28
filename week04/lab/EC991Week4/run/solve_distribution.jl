@@ -1,5 +1,5 @@
 # The joint distribution of wealth and income at a fixed interest rate, computed two ways (lecture
-# slides 20 to 26): Young's histogram, and a Monte Carlo panel of households under the same policy.
+# slides 40 to 52): Young's histogram, and a Monte Carlo panel of households under the same policy.
 # Prints the time each takes, the moments side by side, and the joint table.
 # Run from the package folder:  julia --project=. run/solve_distribution.jl
 # or in the REPL:               include("run/solve_distribution.jl")

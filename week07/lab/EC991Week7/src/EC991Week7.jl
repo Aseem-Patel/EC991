@@ -10,9 +10,9 @@ Shared tools, from weeks 3 and 4:
   tools.jl           the asset grid, linear interpolation, CRRA marginal utility,
                      Young's lottery, the Gini coefficient and top shares
 
-Part A, the state-space method of Krusell and Smith (slides 3 to 30):
+Part A, the state-space method of Krusell and Smith (slides 5 to 44):
 
-  ks_economy.jl      the parameters of slides 18 to 22, the 4 × 4 transition
+  ks_economy.jl      the parameters of slides 28 to 33, the 4 × 4 transition
                      matrix and aggregate consistency, factor prices
   ks_household.jl    the perceived law of motion and the household's problem by
                      EGM over (a, y, Z, K)
@@ -20,7 +20,7 @@ Part A, the state-space method of Krusell and Smith (slides 3 to 30):
   ks_equilibrium.jl  the regression, the update of the rule, forecast accuracy
   ks_statistics.jl   aggregate time series, the business-cycle and wealth tables
 
-Part B, the sequence-space method (slides 31 to 45):
+Part B, the sequence-space method (slides 46 to 69):
 
   aiyagari.jl        week 4's economy with Z and a labour tax; one EGM step
                      backwards in time; the steady state

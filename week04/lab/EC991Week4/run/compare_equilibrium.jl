@@ -1,4 +1,4 @@
-# The full equilibrium by every method, from the same bracket: the race (lecture slides 28 to 30).
+# The full equilibrium by every method, from the same bracket: the race (lecture slides 55 to 60).
 # Only Step 3 of the loop differs. Default: the lab grid. With EC991_FULL=1 also the dense grid,
 # which takes some minutes for the two methods without speed-ups.
 # Times are one thread, after a warm-up on a small grid, one run each; they depend on your machine.

@@ -2,13 +2,13 @@
 """
     mass_of_entrants(p, y, μ1; D̄)
 
-Step 6 (lecture slide 38). The measure is linear in M, μ = M μ1 with μ1 the
+Step 6 (lecture slides 65 and 66). The measure is linear in M, μ = M μ1 with μ1 the
 measure for one unit of entrants, so goods market clearing D(p) = Σ_i y_i μ_i
 gives M directly:
 
     M = D(p) / Σ_i y(z_i; p) μ1_i,   D(p) = D̄ / p.
 
-With this demand M is always positive, so the no-entry case of slide 39 does not
+With this demand M is always positive, so the no-entry case of slides 67 to 69 does not
 arise; `solve_equilibrium` still checks.
 """
 mass_of_entrants(p, y, μ1; D̄) = (D̄ / p) / sum(y .* μ1)
@@ -47,7 +47,7 @@ end
 """
     solve_equilibrium(ind = Industry(); method = :vfi, exit = :grid, kwargs...)
 
-The stationary equilibrium in two blocks (slide 32): first the price from free
+The stationary equilibrium in two blocks (slides 54 and 55): first the price from free
 entry alone (Steps 1 to 4, `solve_price`), then the mass of entrants from the
 goods market (Steps 5 and 6). The price block never needs M or μ: that is what
 makes the model easy to solve. `method` is passed to `solve_firm`; other keywords
@@ -68,7 +68,7 @@ function solve_equilibrium(ind::Industry = Industry(); method = :vfi, exit = :gr
     μ1 = stationary_measure(F̂, s.g)
     # Step 6: the mass of entrants that clears the goods market
     M = mass_of_entrants(e.p, e.dec.y, μ1; ind.D̄)
-    M > 0 || error("no entry at p = $(e.p): see slide 39")
+    M > 0 || error("no entry at p = $(e.p): see slides 67 to 69")
     # store everything, with the measure scaled up: μ = M μ1
     return Equilibrium(ind, method, exit, e.p, M, M .* μ1, e.sol, χ, e.dec.n, e.dec.y, e.dec.π,
                        exit_threshold(e.sol, s.z).z̃, e.Ve, s, history)

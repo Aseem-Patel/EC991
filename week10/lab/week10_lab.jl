@@ -55,7 +55,7 @@ end
 md"""
 # Part A: one product line
 
-## 1. The economy (slides 3 to 7 and 31)
+## 1. The economy (slides 4 to 9, 57 and 58)
 
 A mass ``L`` of individuals each work in manufacturing or in research, ``y + z = L``. One worker makes one engine, and final output is ``Y = A y^\alpha``. The best design has quality ``A_k = A_0 \gamma^k`` after ``k`` innovations. Each researcher discovers a new design at rate ``\lambda`` per year, so new designs arrive at rate ``\lambda z``.
 
@@ -70,7 +70,7 @@ m = AghionHowitt()
 
 # ╔═╡ e440f09b-ce46-5a46-8282-fc0ab695af36
 md"""
-## 2. Prices, wages and profits (slides 11 to 21)
+## 2. Prices, wages and profits (slides 17 to 36)
 
 The buyer pays its marginal product for the ``y`` engines, ``p = \alpha A y^{\alpha - 1}``. The incumbent would like to charge the monopoly price ``w/\alpha``. It cannot charge more than the limit price ``\gamma^{1/\alpha} w``, at which the buyer is indifferent between the new engine and the old one sold at cost:
 
@@ -115,7 +115,7 @@ end
 
 # ╔═╡ f3cf1eff-e5fd-59f6-a406-daac769092ab
 md"""
-## 3. Innovations arrive at random (slides 6, 7 and 23)
+## 3. Innovations arrive at random (slides 8, 9, 39 and 40)
 
 Week 9 built a Poisson process from short periods: in each period of length ``\Delta t`` an event arrives with probability ``\text{rate} \times \Delta t``. Here the rate is ``\lambda z``. There is a second way to simulate it, with no ``\Delta t``. The lecture's survival probability says how long we wait for the next innovation:
 
@@ -165,7 +165,7 @@ end
 
 # ╔═╡ e364429f-b4ed-5797-bf4f-17a295cfe300
 md"""
-## 4. The value of an innovation (slides 22 to 26)
+## 4. The value of an innovation (slides 38 to 46)
 
 A blueprint pays ``\pi`` per year until the next innovation. Discount the profits at ``\rho`` and weight them by the probability of still being the incumbent:
 
@@ -201,7 +201,7 @@ end
 
 # ╔═╡ 5e144dac-25e1-5f55-9c00-5d3b31c6c500
 md"""
-## 5. Who does research? (slides 27 to 31)
+## 5. Who does research? (slides 48 to 58)
 
 An individual is indifferent between the two occupations when the wage equals the expected payoff from research, ``w_k = \lambda V_{k+1}``. The next incumbent's profit is ``\pi_{k+1} = \varphi\, w_k (L - z)`` with ``\varphi = \frac{1 - \alpha}{\alpha} \gamma``, so the return to research relative to the wage is
 
@@ -258,7 +258,7 @@ end
 
 # ╔═╡ 756ea1ec-4505-5151-8ce7-ecde0c61e468
 md"""
-## 6. Growth comes in steps (slides 32, 33 and 37)
+## 6. Growth comes in steps (slides 59 to 62, 71 and 72)
 
 Output is ``Y_t = Y_0 \gamma^{N_t}``, where ``N_t`` counts the innovations up to ``t``. It is flat between innovations and jumps by the factor ``\gamma`` at each one. Two growth rates follow, and they differ:
 
@@ -293,7 +293,7 @@ end
 md"""
 **Growth and turnover.** Every innovation displaces the incumbent, so the turnover rate is ``\lambda z^*`` and ``g = \log \gamma / \mathbb{E}[T]``: with ``\mathbb{E}[T] = 50`` years, ``g = \log(1.5)/50 = 0.81\%``.
 
-## 7. Your turn: what moves growth? (slides 34 and 35)
+## 7. Your turn: what moves growth? (slides 63 to 67)
 
 Edit the parameters of `my_economy`.
 """
@@ -325,7 +325,7 @@ end
 
 # ╔═╡ 753ee7e5-9835-540c-9aa1-809f15a46643
 md"""
-## 8. The planner (slides 36 to 40)
+## 8. The planner (slides 69 to 77)
 
 With a constant number ``z`` of researchers, expected productivity grows at ``\lambda z (\gamma - 1)``, so expected lifetime utility is
 
@@ -382,7 +382,7 @@ end
 md"""
 # Part B: many product lines
 
-## 9. From one product line to many (slides 41 and 44)
+## 9. From one product line to many (slides 78, 79, 82 and 83)
 
 Read the note `week10_klette_kortum.html` first. It sits next to this notebook and derives, step by step, every equation that Part B uses. Each of its sections names the function that computes it. This section is a summary.
 

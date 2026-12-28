@@ -54,11 +54,11 @@ end
 md"""
 # Part A: Krusell and Smith
 
-## 1. The economy (slides 18 to 22)
+## 1. The economy (slides 28 to 33)
 
 One period is a quarter. ``\beta = 0.99``, log utility, ``\alpha = 0.36``, ``\delta = 0.025``; ``Z \in \{0.99, 1.01\}`` with ``P(Z' = Z \mid Z) = 0.875``; the unemployed have ``y_l = 0.25``, the employed ``y_h = 1``. Index 1 is always the low state: a recession, or unemployment.
 
-Slides 20 and 21 give the probability that the unemployed stay unemployed. The probability that the employed lose their job follows from **consistency** (slide 22): with ``u(Z)`` the unemployment rate (10% in a recession, 4% in a boom),
+Slides 31 and 32 give the probability that the unemployed stay unemployed. The probability that the employed lose their job follows from **consistency** (slide 33): with ``u(Z)`` the unemployment rate (10% in a recession, 4% in a boom),
 
 ```math
 u(Z') = P(y_l \mid y_l, Z, Z')\, u(Z) + P(y_l \mid y_h, Z, Z')\, \big(1 - u(Z)\big),
@@ -75,7 +75,7 @@ eco = KSEconomy()
 
 # ╔═╡ 15931561-ec01-5ab3-b382-e2c8d60268c1
 md"""
-The ``4 \times 4`` matrix ``P(y', Z' \mid y, Z)`` of slide 6, with the states in the order ``(y_l, Z_l), (y_h, Z_l), (y_l, Z_h), (y_h, Z_h)``:
+The ``4 \times 4`` matrix ``P(y', Z' \mid y, Z)`` of slides 9 and 10, with the states in the order ``(y_l, Z_l), (y_h, Z_l), (y_l, Z_h), (y_h, Z_h)``:
 """
 
 # ╔═╡ aa80f9b4-3073-5d6b-bb17-4b6e2158dddb
@@ -93,7 +93,7 @@ end
 
 # ╔═╡ 72e3d690-f0d4-5142-9fe9-3d4bdca30a26
 md"""
-## 2. The household (slides 10, 13 and 14)
+## 2. The household (slides 15, 16 and 20 to 22)
 
 The distribution is replaced by aggregate capital ``K``, and households forecast tomorrow's with the rule
 
@@ -101,7 +101,7 @@ The distribution is replaced by aggregate capital ``K``, and households forecast
 \log K' = \theta_{0Z} + \theta_{1Z} \log K .
 ```
 
-The household is solved by week 4's endogenous grid method, with the Euler equation of slide 10,
+The household is solved by week 4's endogenous grid method, with the Euler equation of slides 15 and 16,
 
 ```math
 u'(c) = \beta\, \mathbb{E}\Big[ u'(c')\, \big(1 + r(Z', K')\big) \,\Big|\, y, Z \Big],
@@ -115,9 +115,9 @@ source("ks_egm_step!")
 
 # ╔═╡ 3a463b10-44a4-5ddb-9aac-24f1d08cc251
 md"""
-## 3. Simulate, regress, repeat (slides 15 to 17)
+## 3. Simulate, regress, repeat (slides 23 to 27)
 
-Slide 15 simulates a panel of households. The code moves a histogram instead, week 4's distribution on a fine asset grid: a panel with infinitely many households, and so no sampling noise.
+Slide 23 simulates a panel of households. The code moves a histogram instead, week 4's distribution on a fine asset grid: a panel with infinitely many households, and so no sampling noise.
 """
 
 # ╔═╡ a937050f-ea51-52d1-be16-65c205f51be8
@@ -133,7 +133,7 @@ source("regress_law_of_motion")
 
 # ╔═╡ aa5bca9c-6153-555a-a313-691c0ee8d364
 md"""
-And the loop, starting from slide 17's guess ``\theta_{0Z} = \log K_{ss}``, ``\theta_{1Z} = 0``, with dampening ``\theta \leftarrow \omega \theta^{\text{new}} + (1 - \omega) \theta``:
+And the loop, starting from slide 26's guess ``\theta_{0Z} = \log K_{ss}``, ``\theta_{1Z} = 0``, with dampening ``\theta \leftarrow \omega \theta^{\text{new}} + (1 - \omega) \theta``:
 """
 
 # ╔═╡ 1ac519ad-e27a-5070-aec2-8f69e691aac2
@@ -141,7 +141,7 @@ source("solve_krusell_smith")
 
 # ╔═╡ 8cabdb2a-7197-53a0-8e89-cee827117387
 md"""
-## 4. The approximate equilibrium (slide 23)
+## 4. The approximate equilibrium (slides 35 and 36)
 
 Edit `ω` and the equilibrium is solved again. With ``\omega = 0.3`` it takes 30 iterations; try 0.5 and 0.7.
 """
@@ -171,9 +171,9 @@ forecast_errors(eq)[(:dynamic_mean, :dynamic_max, :horizon, :horizon_mean, :hori
 
 # ╔═╡ 062b097d-40a2-5118-8a24-e3151f19ff0f
 md"""
-## 5. Your turn: the graphs on slides 24 and 25
+## 5. Your turn: the graphs on slides 37 and 38
 
-**Slide 24.** Tomorrow's against today's aggregate capital: the rule for each ``Z``, the simulated pairs, and the 45° line.
+**Slide 37.** Tomorrow's against today's aggregate capital: the rule for each ``Z``, the simulated pairs, and the 45° line.
 """
 
 # ╔═╡ 3723b561-47a3-5068-9e2d-c4ba7f543c73
@@ -193,7 +193,7 @@ end
 
 # ╔═╡ 67e4a842-8885-592f-89f3-fe94e313983e
 md"""
-**Slide 25.** Tomorrow's against today's individual assets, for the employed and the unemployed, in a boom (solid) and a recession (dashed), at aggregate capital `K_at`. Lower `a_top` to zoom in on the borrowing limit, where the rules bend.
+**Slide 38.** Tomorrow's against today's individual assets, for the employed and the unemployed, in a boom (solid) and a recession (dashed), at aggregate capital `K_at`. Lower `a_top` to zoom in on the borrowing limit, where the rules bend.
 """
 
 # ╔═╡ 0bc1232d-a6ac-59c2-a50e-a20d56a002c8
@@ -217,9 +217,9 @@ end
 
 # ╔═╡ 1bf53099-c12e-54b3-a2ac-1bdfe87e376f
 md"""
-Away from the borrowing limit the rules are straight and parallel: every household saves the same share of an extra unit of wealth. So aggregate saving depends on the distribution only through its mean, and ``K`` alone forecasts ``K'`` (slide 26).
+Away from the borrowing limit the rules are straight and parallel: every household saves the same share of an extra unit of wealth. So aggregate saving depends on the distribution only through its mean, and ``K`` alone forecasts ``K'`` (slide 39).
 
-## 6. Wealth and the business cycle (slides 29 and 30)
+## 6. Wealth and the business cycle (slides 43 and 44)
 """
 
 # ╔═╡ 7de128cc-afa7-5741-b7d5-7ffd7686a0bd
@@ -230,14 +230,14 @@ business_cycle_stats(eq)
 
 # ╔═╡ 22721e59-9a4e-5c56-961c-42c838e5bfac
 md"""
-Krusell and Smith's benchmark: top 1% hold 3%, top 10% hold 19%, Gini 0.25, against 30%, 64% and 0.79 in the data. With one discount factor, income risk alone does not make anyone very rich (slide 28). Their incomplete-markets economy has corr``(C_t, Y_t) = 0.701`` and corr``(Y_t, Y_{t-4}) = 0.481``.
+Krusell and Smith's benchmark: top 1% hold 3%, top 10% hold 19%, Gini 0.25, against 30%, 64% and 0.79 in the data. With one discount factor, income risk alone does not make anyone very rich (slides 41 and 42). Their incomplete-markets economy has corr``(C_t, Y_t) = 0.701`` and corr``(Y_t, Y_{t-4}) = 0.481``.
 """
 
 # ╔═╡ cb93de4d-c517-5396-aece-82095aa046e1
 md"""
 # Part B: the sequence space
 
-## 7. The steady state (slides 33 and 34)
+## 7. The steady state (slides 49 to 51)
 
 Part B uses the week 4 economy (``\beta = 0.96``, ``\gamma = 2``, ``\alpha = 0.33``, ``\delta = 0.05``, seven income states, one period a year), with productivity ``Z`` in front of the production function and a labour tax ``\tau`` paid back as a lump sum. With ``Z = 1`` and ``\tau = 0`` it is exactly week 4's economy, and the steady state should give week 4's ``r = 0.0377``:
 """
@@ -250,7 +250,7 @@ ss = solve_steady_state(Economy())
 
 # ╔═╡ 4f55a956-7de1-58d3-92a8-43674aa82698
 md"""
-## 8. The shooting algorithm (slides 39 to 41)
+## 8. The shooting algorithm (slides 56 to 61)
 
 Along a transition, today's return ``R_t`` and tomorrow's ``R_{t+1}`` differ. That is the one change to week 4's EGM step:
 """
@@ -284,7 +284,7 @@ source("solve_transition")
 
 # ╔═╡ 63f45b8d-c7bd-5b5a-adb5-639933766617
 md"""
-## 9. Your turn: an MIT shock (slides 33, 35 and 36)
+## 9. Your turn: an MIT shock (slides 49, 52 and 53)
 
 At ``t = 1``, ``\log Z_1 = \varepsilon``, and then ``\log Z_t = \rho_Z \log Z_{t-1}``. Nobody expected it, and nobody expects another. Edit the shock and its persistence:
 """
@@ -314,7 +314,7 @@ end
 md"""
 Capital cannot move at ``t = 1``: it was chosen before the shock. Households save part of the extra income, so capital builds up, then pushes the interest rate below its steady state once productivity has faded.
 
-**Slide 41: check the last date.** If ``T`` is long enough, the capital households supply at ``T`` is the final steady state's. `end_gap` is ``K^s_T - K_T``; `iterations` is how many passes the algorithm took.
+**Slide 60: check the last date.** If ``T`` is long enough, the capital households supply at ``T`` is the final steady state's. `end_gap` is ``K^s_T - K_T``; `iterations` is how many passes the algorithm took.
 """
 
 # ╔═╡ bef71f02-517b-5316-9020-3dd4bf26b6de
@@ -322,7 +322,7 @@ Capital cannot move at ``t = 1``: it was chosen before the shock. Households sav
 
 # ╔═╡ 2e69f4c3-9d91-587b-aae6-a2fa55fe57ce
 md"""
-Slide 36: inequality along the transition, as changes from the steady state.
+Slide 53: inequality along the transition, as changes from the steady state.
 """
 
 # ╔═╡ 45ba22be-0bcb-535f-a11f-0c6fe0777f6e
@@ -336,7 +336,7 @@ end
 
 # ╔═╡ ac440984-04c4-552a-8ccd-b612a0359d35
 md"""
-## 10. Your turn: a labour tax reform (slides 37 and 38)
+## 10. Your turn: a labour tax reform (slides 54 and 55)
 
 The economy is in its steady state with ``\tau = 0``; at ``t = 1`` the tax rises for ever to `τ_new`, and the revenue goes back to everyone as the same lump sum, ``T = \tau w N``. Two steady states now, and the transition between them:
 """
@@ -366,7 +366,7 @@ end
 md"""
 The tax with a lump-sum transfer is insurance: it takes from high incomes and gives to low ones. Households face less risk, save less for precautionary reasons, and capital falls.
 
-## 11. From one shock to many (slides 42 to 45)
+## 11. From one shock to many (slides 63 to 69)
 
 Record capital's response at each horizon per unit of shock, ``h_s = (K_{s+1} - \bar K) / \varepsilon``, then add up the effects of a sequence of shocks:
 """
@@ -391,7 +391,7 @@ end
 
 # ╔═╡ 6355a7f7-1748-5b3c-9322-5e227e593f06
 md"""
-Now draw `years` innovations with standard deviation `σ_ε` and simulate capital and output by adding up their effects (slide 44). Change `seed` for another history.
+Now draw `years` innovations with standard deviation `σ_ε` and simulate capital and output by adding up their effects (slide 67). Change `seed` for another history.
 """
 
 # ╔═╡ 1689fea7-c9f1-5b3e-aedc-40262e6c436b
@@ -417,7 +417,7 @@ md"""
 ## 12. Try
 
 1. In Part A, set `ω = 0.7`. What happens to the distance at each iteration, and why does dampening help?
-2. Solve `KSEconomy(γ = 2.0)` (more risk aversion). Does mean capital rise, as on slide 30? Does the ``R^2`` of the rule stay as high?
+2. Solve `KSEconomy(γ = 2.0)` (more risk aversion). Does mean capital rise, as on slide 44? Does the ``R^2`` of the rule stay as high?
 3. Set `ρ_Z = 0.5` and then `ρ_Z = 0.99`. How does the timing of capital's peak change? At `ρ_Z = 0.99` look at `end_gap`: is ``T = 300`` still long enough?
 4. Call `mit_shock(ss; ω = 0.5)`. Then try `ω = 0.1`: slower, but does it converge?
 5. Set `ε_shock = 0.05`. How large is the gap between the responses to ``+\varepsilon`` and ``-\varepsilon`` now? What does that say about the BKM simulation for large shocks?

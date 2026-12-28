@@ -1,9 +1,9 @@
-# EC991 Week 7, Part B: an MIT shock to the week 4 Aiyagari economy (lecture slides 33
-# to 36). Solves the steady state, then the transition after a 1% rise in productivity
+# EC991 Week 7, Part B: an MIT shock to the week 4 Aiyagari economy (lecture slides 49
+# to 53). Solves the steady state, then the transition after a 1% rise in productivity
 # at t = 1 that dies out at rate ρ_Z = 0.9, printing the distance at each iteration of
-# the shooting algorithm (slides 39 and 40). Writes two graphs to this folder:
-#   mit_shock_irf.png          Z, K, r, w, Y, C           (slide 35)
-#   mit_shock_inequality.png   Gini of wealth, constrained (slide 36)
+# the shooting algorithm (slides 56 to 59). Writes two graphs to this folder:
+#   mit_shock_irf.png          Z, K, r, w, Y, C           (slide 52)
+#   mit_shock_inequality.png   Gini of wealth, constrained (slide 53)
 # Run from the package folder:
 #   julia --project=. run/mit_shock.jl          # dampening ω = 0.2
 #   julia --project=. run/mit_shock.jl 0.5      # any other ω: try it, and watch it fail
