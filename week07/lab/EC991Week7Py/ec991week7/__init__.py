@@ -1,0 +1,46 @@
+"""
+EC991 week 7 lab: aggregate shocks and transition dynamics. Two ways to put
+aggregate productivity Z_t into a heterogeneous-agent economy. Slide numbers in
+the source are pages of the week 7 lecture, *Aggregate Shocks and Transition
+Dynamics*.
+
+Shared tools, from weeks 3 and 4:
+
+  markov.py          Rouwenhorst, the stationary distribution, a simulated chain
+  tools.py           the asset grid, linear interpolation, CRRA marginal utility,
+                     Young's lottery, the Gini coefficient and top shares
+
+Part A, the state-space method of Krusell and Smith (slides 5 to 44):
+
+  ks_economy.py      the parameters of slides 28 to 33, the 4 x 4 transition
+                     matrix and aggregate consistency, factor prices
+  ks_household.py    the perceived law of motion and the household's problem by
+                     EGM over (a, y, Z, K)
+  ks_simulate.py     the shocks, and K_t simulated with a histogram
+  ks_equilibrium.py  the regression, the update of the rule, forecast accuracy
+  ks_statistics.py   aggregate time series, the business-cycle and wealth tables
+
+Part B, the sequence-space method (slides 46 to 69):
+
+  aiyagari.py        week 4's economy with Z and a labour tax; one EGM step
+                     backwards in time; the steady state
+  transition.py      the shooting algorithm: households backwards, the
+                     distribution forwards; the MIT shock and the tax reform
+  bkm.py             impulse responses per unit of shock and the simulation of
+                     Boppart, Krusell and Mitman
+
+Nothing here plots or prints. Plotting lives in the run scripts.
+"""
+from .markov import rouwenhorst, stationary, simulate_chain
+from .tools import (asset_grid, LinearInterp, linear_eval, bracket, marginal_utility, inverse_marginal_utility,
+                    young_weights, move_assets, gini, top_share)
+from .ks_economy import KSEconomy, employment_transitions, joint_transition, ks_prices, ks_setup
+from .ks_household import forecast_K, KSSolution, ks_egm_step, solve_ks_household, individual_rule
+from .ks_simulate import simulate_Z, policy_on_dist, initial_distribution, simulate_capital
+from .ks_equilibrium import regress_law_of_motion, KSEquilibrium, solve_krusell_smith, forecast_errors
+from .ks_statistics import aggregate_series, business_cycle_stats, wealth_stats
+from .aiyagari import (Economy, setup, prices, income, egm_backward, stationary_distribution, SteadyState,
+                       solve_steady_state)
+from .transition import (backward_pass, forward_pass, Transition, solve_transition, transition_paths, mit_shock,
+                         tax_reform)
+from .bkm import impulse_response, bkm_simulate

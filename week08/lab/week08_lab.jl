@@ -31,7 +31,7 @@ This notebook follows the week 8 lecture, *Sequence-Space Jacobians and Continuo
 | the fast way | Jacobians once, then Newton steps | implicit: one sparse linear solve per step, large ``h`` |
 | what we check | same path, a fraction of the time | same ``V``, a fraction of the time |
 
-**Open this file in Pluto**, not as a script. Cells are reactive, each name is defined in exactly one cell, and several lines in one cell go inside `begin ... end` or `let ... end`. Section 3 builds a Jacobian the slow way on purpose, so that cell takes a while.
+**Open this file in Pluto**, not as a script. Cells are reactive, each name is defined in exactly one cell, and several lines in one cell go inside `begin ... end` or `let ... end`. Section 4 builds a Jacobian the slow way on purpose, so that cell takes a while.
 
 **Timings.** Every timed cell runs its method once on a tiny problem first, so the times below are run time, not Julia compiling the code. Your numbers will differ from your neighbour's; the ratios will not.
 """

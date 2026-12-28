@@ -696,7 +696,7 @@ md"""
 6. **Part B.** Plot `economy.firms` against `economy.years`. How long does the number of firms take to settle? Start the argument from the rate ``x - z = z_e`` at which a firm's expected size shrinks.
 7. **Part B.** Change `simulate_economy` so that it also returns the year in which each firm alive at ``T`` entered. Are older firms larger? Compare with the right panel of the cohort figure in section 13.
 8. **Part B.** Solve `solve_firm_value(k, b.ω, b.x; N = 20)`. Where does ``V_n / n`` leave ``v``, and why does the top of the grid matter less as ``N`` grows?
-9. **Part B.** Set ``\eta = 3`` in `KletteKortum`. Which of ``z``, ``z_e`` and ``g`` change, and in which direction? Read the answer from the four conditions of section 11 first.
+9. **Part B.** Set ``\eta = 2.5`` in `KletteKortum`. Which of ``z``, ``z_e`` and ``g`` change, and in which direction? Read the answer from the four conditions of section 11 first.
 """
 
 # ╔═╡ Cell order:

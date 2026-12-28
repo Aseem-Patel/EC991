@@ -1,0 +1,9 @@
+# Python packages for the Python versions of the labs:  python -m pip install -r requirements.txt
+# The next line makes pip take the newest Numba that is ready-made for your computer (older Macs need it).
+--only-binary numba,llvmlite
+numpy
+scipy
+numba
+matplotlib
+jupyterlab
+pytest

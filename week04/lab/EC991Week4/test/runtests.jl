@@ -232,11 +232,14 @@ end
     @test sum(μ) ≈ 1
     @test sum(a .* sum(μ; dims = 2)) ≈ sum(g .* λ)
     @test sum(a .* sum(μ * P; dims = 2)) ≈ sum(a .* sum(λ; dims = 2)) atol = 1e-6     # stationarity
-    # Monte Carlo finds the same distribution
+    # Monte Carlo finds the same distribution. After 600 periods from the borrowing limit the mean is
+    # still 1% below its long-run value, so compare with the histogram after the same 600 periods.
+    # With 20,000 households the sampling error of the mean is 0.6%: the tolerance is three times that.
     panel = simulate_panel(g, a, y, P; n_households = 20_000, T = 600)
-    @test sum(panel.a) / length(panel.a) ≈ sum(a .* sum(λ; dims = 2)) rtol = 0.02
+    λ_600 = stationary_distribution(g, a, P; maxiter = 600).λ
+    @test sum(panel.a) / length(panel.a) ≈ sum(a .* sum(λ_600; dims = 2)) rtol = 0.02
     edges = [0.0, 1.0, 5.0, 10.0, 20.0, Inf]
-    @test maximum(abs.(joint_table(λ, a, edges) .- panel_table(panel, edges, length(y)))) < 0.01
+    @test maximum(abs.(joint_table(λ_600, a, edges) .- panel_table(panel, edges, length(y)))) < 0.01
     @test sum(joint_table(λ, a, edges)) ≈ 1
     # a policy on the grid has absorbing states; the same economy off the grid has none
     abs_k = absorbing_states(sol_grid)
